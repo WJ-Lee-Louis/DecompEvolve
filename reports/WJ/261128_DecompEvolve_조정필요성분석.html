@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DecompEvolve 조정 필요성 분석 · 후보 #8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#202f30;font:17px/1.75 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:1000px;margin:auto;background:#fff;padding:54px clamp(20px,5vw,65px) 60px}header{border-top:6px solid #226659;border-bottom:1px solid #bfccc7;padding:18px 0 22px}small,figcaption{color:#4d6461}h1,h2,h3{line-height:1.35;letter-spacing:-.035em}h1{font-size:clamp(30px,4.4vw,46px);margin:15px 0}h2{margin:38px 0 12px;font-size:25px}p{margin:10px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #d6dfdd;padding:9px 10px;text-align:left;vertical-align:top}th{background:#edf3ee}figure{margin:20px 0}img{width:100%;display:block}blockquote{margin:15px 0;padding:12px 18px;background:#edf3ee;border-left:4px solid #226659}footer{margin-top:36px;padding-top:12px;border-top:1px solid #ccd6d2;font-size:14px;overflow-wrap:anywhere}code{font-size:.88em}a{color:#195e50}@media(max-width:600px){main{padding:22px 16px}th,td{padding:6px 4px;font-size:14px}}@media print{main{max-width:none;padding:0}figure,table{break-inside:avoid}}
+</style>
+<main><header><small>2026.11.28　·　gpt-5.4-nano　·　seed 42</small>
+<h1>세 개의 생산 문제가 어떻게<br>“거의 항상 이익 최대화”라는 지침이 되었나</h1>
+<p>45번째 반복에서 기본 프롬프트를 수정한 후보 #8은 train 배치에서 2/3을 3/3으로, validation에서 15/20을 16/20으로 높였다. 최종 test에서는 23/30에서 22/30으로 한 문항 감소했다. 이 기록은 지침이 생겨난 경로와 점수 하락의 원인 가설을 구분해 읽는다.</p></header>
+<h2>#8을 작성한 모델이 본 세 문항</h2>
+<p>반영된 세 사례를 <code>reflections.jsonl</code>의 실제 지침 생성 입력에서 복원했다. 세 문항 모두 원본 train 문제였고, 목적은 모두 생산 이익 최대화였다. 이 반복의 사례 편중은 합성 문제 없이도 발생했다.</p>
+<table><thead><tr><th>Train ID</th><th>문제의 목표와 요청</th><th>부모 프롬프트 출력 → 참조값</th></tr></thead><tbody>
+<tr><td>#44</td><td>세 제품의 판매 구간별 이익을 고려해 생산계획 결정</td><td>712 → 712</td></tr>
+<tr><td>#58</td><td>이익을 최대화하는 사탕 세 브랜드의 월별 생산량 결정</td><td>6160 → 6160</td></tr>
+<tr><td>#9</td><td>이익 최대화 조건에서 생산할 장난감의 <strong>종류 수</strong> 질문</td><td>1 → 623</td></tr></tbody></table>
+<p>#9에 등장하는 장난감은 네 종류이므로 623은 종류 수가 될 수 없다. 부모의 풀이에는 이미 “기차 89개, 이익 7 × 89 = 623”이 정확히 적혀 있다. 마지막에 질문이 요구한 종류 수인 1을 답하면서 0점을 받았다. 목재 한 단위당 이익은 기차가 0.7로 가장 높고, 목재 890단위를 기차에 모두 쓸 수 있으므로 623은 달성 가능한 이익 상한이기도 하다. 진단은 근거 부족으로 <code>unknown</code>을 반환했다. 이 사례에서 최적화 계산은 성공했고 출력 대상이 채점값과 달랐다.</p>
+<h2>한 배치의 채점 피드백이 일반 지침이 된 과정</h2>
+<p>지침 작성 요청은 세 사례에서 과제의 상세한 성격을 추론하고 분야에 특화된 정보를 포함하도록 했다. #8은 판매 구간별 이익과 생산 논리 제약을 다루는 절차를 배웠고, 다음 문구까지 추가했다.</p>
+<blockquote lang="en">“almost always ‘maximize profit’”<br>“If the question wording asks something like ‘how many types…’, still compute the maximum profit”</blockquote>
+<p>같은 세 문항으로 다시 평가했을 때 #8이 모두 맞혀 후보 등록 조건을 충족했다. Validation에서는 base가 틀린 두 문항을 맞히고 맞혔던 한 문항을 놓쳤다. 이 배치에는 최소화 사례가 없었고, 20문항의 validation 총점도 상승했으므로 두 단계 모두 과도한 표현을 걸러내지 못했다.</p>
+<h2>다음 분기 #11은 무엇을 바꾸었나</h2>
+<p>53번째 반복에서는 #8이 부모였다. 버스 교대 인원 최소화(#51), 유산 분할의 가치 차이 최소화(#32), 편의점 교대 인원 최소화(#25)를 보고 새 지침을 작성했다. #11은 이익 최대화와 근무 인원 최소화를 함께 언급하고 교대 근무 절차를 추가했다. 같은 배치의 점수는 1/3에서 3/3으로 올랐다. 한편 세 사례 중 유산 분할의 목적은 첫 문장의 두 목적에 포함되지 않았다.</p>
+<p>Validation은 #8과 #11 모두 16/20이지만 서로 다른 문항을 맞혔다. #11은 #8에 비해 validation 위치 6번을 회복하고 5번을 놓쳤다. 트리에서 세로로 같은 열을 따라가면 이 변화를 볼 수 있다.</p>
+<figure><a href="261128_DecompEvolve_genetic_tree.png"><img src="261128_DecompEvolve_genetic_tree.png" alt="후보 23개의 부모 관계와 validation 20문항의 정오 행렬"></a><figcaption>후보 번호와 validation 위치는 별도 번호 체계를 사용한다. 이미지를 누르면 원본 크기로 열린다.</figcaption></figure>
+<h2>Test에서 확인된 변화</h2>
+<table><thead><tr><th>Test</th><th>Base</th><th>#8 · 최종 선택</th><th>#11 · 사후 평가</th></tr></thead><tbody><tr><td>Easy</td><td>8/11</td><td>9/11</td><td>10/11</td></tr><tr><td>Medium</td><td>12/15</td><td>11/15</td><td>12/15</td></tr><tr><td>Hard</td><td>3/4</td><td>2/4</td><td>4/4</td></tr><tr><td>전체</td><td>23/30</td><td>22/30</td><td>26/30</td></tr></tbody></table><p>#8 대비 #11이 새로 맞힌 test 문항은 #6, #17, #18, #27, #59, #77, 새로 놓친 문항은 #40, #66이다. #11은 같은 모델·평가 코드·문항을 사용해 최대 5개 병렬 호출로 채점했다. 사후 비교로 기록하며 원래 선택된 #8의 공식 결과는 22/30이다. 같은 프롬프트의 반복 실행 자료가 없어 문항별 차이에는 모델 응답 변동도 포함될 수 있다.</p>
+<p>#8이 base 대비 새로 놓친 #17(직물), #59(외판원), #77(매장 인력)은 모두 문제 본문이 모형 수립을 요청한다. #59에서는 실제로 모형을 출력하고 수치 채점에 실패했다. 이 세 오답이 모두 이익 최대화 문구 때문에 생겼다고 단정할 수는 없다. 프롬프트의 다른 절차도 동시에 바뀌었고, 문항이 요청한 답과 수치 채점 규칙 사이에도 차이가 있다.</p>
+<h2>오류 진단이 실제 지침을 바꾼 사례</h2>
+<p><strong>원본 train #1 · 훈련 기간과 인력 복귀.</strong> 풀이에서는 1주 차에 시작한 훈련 때문에 3주 차 가용 인력도 줄어든 것으로 계산했다. 진단은 “훈련 기간은 2주”라는 원문의 조건과 3주 차 계산을 직접 대조하고, 주별 가용 인력을 다시 세도록 지적했다. 40번째 반복의 수정안에는 “t주에 시작한 훈련자는 t주와 t+1주에 생산에서 빠지고 t+2주에 복귀한다”는 규칙이 실제로 들어갔다. 진단 내용이 실행 가능한 점검 절차로 옮겨간 사례다. 다만 배치 정답 수는 수정 전후 1/3으로 같아 후보는 채택되지 않았다.</p>
+<h2>합성이 새 오류를 드러낸 사례</h2>
+<p><strong>원본 #50 → 합성 −6 → 후보 #4.</strong> 원본 간호사 배치 문제에서 모델은 정규직이 더 싸므로 계약직이 필요 없다고 판단했다. 진단은 두 인력 유형을 서로 대체해도 모든 제약이 유지되는지 점검하도록 했다. 출제기는 두 변수를 함께 써야 최적이 되는 정수 문제를 만들었다. 원본에서 실제로 혼합 고용이 최적이었는지는 이 진단만으로 확정되지 않는다.</p>
+<table><thead><tr><th>단계</th><th>실행 기록과 해석</th></tr></thead><tbody>
+<tr><td>출제 검증</td><td>합성 −6은 배터리 b와 태양광 s의 이익 2b+5s를 최대화한다. 각각 12개 이하이고, b+s≥12, 2b+s≤23, b≤2s이다. 최적해 (5,12)의 이익은 70이고 한 종류만 쓰면 최대 60이다. 두 유형을 함께 고려할 이유가 수치로 확인된다.</td></tr>
+<tr><td>오류 국소화</td><td>부모 후보 #2는 82를 답했다. 진단은 실제 풀이의 b+s≤23을 문제에 명시된 2b+s≤23과 대조해 배터리 계수 누락을 짚었다. 혼합해 탐색을 위해 생성한 문제에서 또 다른 취약점인 제약식 전사 오류가 드러났다.</td></tr>
+<tr><td>수정 후 같은 문제</td><td>후보 #4의 지침에 “서로 다른 자원 조건의 단위당 계수를 재사용하지 말라”는 점검이 생겼고 재평가에서 70을 답했다. 28번째 반복의 배치 정답 수도 1/3 → 2/3으로 올랐다. 같은 문항의 수정 전후 비교이므로 새로운 문제에 대한 전이 효과는 별도 측정이 필요하다.</td></tr>
+<tr><td>독립 문항에서의 성능</td><td>Validation에서는 부모 #2가 13/20, 자식 #4가 11/20이었다. #4는 최종 #8의 조상이 아니다. 원본 #50도 이 합성 문항 출제 뒤 기록된 부모 평가에서 10회 중 1회만 맞혔다. 이때 선택된 부모들은 서로 다를 수 있다.</td></tr></tbody></table>
+<p><strong>실행 전체에서의 빈도.</strong> 진단 기록 87건 중 71건(81.6%)은 원인 미상, 나머지는 형식 8건, 제약 4건, 최적성 2건, 변수 도메인과 계산이 각각 1건이었다. 출제 시도 21건 중 7문항이 채택됐고, 목표 오류를 적용해도 정답이 같아 탈락한 시도가 6건이었다. 채택된 7문항 중 부모가 처음부터 맞힌 문제가 6개였고, 4개는 배치 전체가 정답이라 해당 반복의 지침 수정이 생략됐다. 합성 문항 7개 모두 최대화였다.</p>
+<p><strong>후속 측정.</strong> 현재 로그로 확인되는 성과는 근거 있는 오류 지적, 합성 반례의 구성, 같은 문제에서의 수정이다. 일반화 효과를 측정하려면 진단과 지침 생성에 노출하지 않은 동일 기술의 원본·변형 문제를 남겨 두고 부모와 자식을 짝지어 평가한다. 출제 채택률, 부모 오답률, 같은 문제 수정률, 미노출 문제 개선률을 따로 기록하면 어느 단계에서 효과가 줄어드는지 구별할 수 있다.</p>
+<h2>다음 실험에서 구분할 두 가지 원인</h2>
+<p><strong>배치 크기.</strong> 3문항과 5문항을 같은 1,200회 풀이 예산에서 비교한다. 배치마다 실제로 포함된 최대화·최소화 등 목표의 수, 작성된 지침에 새로 등장한 단정적 표현, 원본 문항에서 얻고 잃은 정답을 함께 기록한다. 다섯 문항 모두 같은 목표일 수 있으므로 문항 수만으로 다양성을 판단하기 어렵다.</p>
+<p><strong>피드백의 일반화 방식.</strong> 별도의 비교에서는 배치 크기를 고정하고 지침 작성 요청만 바꾼다. 예를 들어 “문제에서 목적 방향과 반환할 양을 각각 식별한다. 구간별 이익이 명시된 경우에만 해당 절차를 쓴다”처럼 적용 조건을 붙인다. 질문의 요구량과 참조값이 충돌하면 그 사례를 표시해, 단일 참조값에서 전체 과제의 출력 규칙을 추론하는 빈도가 줄어드는지 확인한다.</p>
+<footer>근거 자료 · Modal 볼륨 <code>decompevolve-results/decompevolve/nano-authored-1200-s42</code>의 <code>reflections.jsonl</code>, <code>optimizer/run_log.txt</code>, <code>optimization.json</code>, <code>diagnoses.jsonl</code>, <code>authoring.jsonl</code>, <code>synthetic.jsonl</code>, <code>train_batches.jsonl</code>, <code>rollouts.jsonl</code>, <code>test/</code>, <code>posthoc/candidate-11/test/</code>. 기본 프롬프트 비교 실행은 <code>baseline/nano-base-test30-s42</code>.</footer></main></html>

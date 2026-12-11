@@ -9,10 +9,14 @@ def summarize(run_dir):
     roles = {role: dict(calls=0, missing_usage=0, input_tokens=0, output_tokens=0,
                         cached_input_tokens=0, reasoning_tokens=0)
              for role in ("optimization_task", "mutation", "diagnosis", "author", "test")}
-    for filename, default_role in [("rollouts.jsonl", "optimization_task"),
+    if manifest.get("method") == "DecompEvolveV2":
+        roles["review"] = roles["author"].copy()
+    files = [("rollouts.jsonl", "optimization_task"),
                                    ("reflections.jsonl", "mutation"),
                                    ("authoring.jsonl", "author"),
-                                   ("test/predictions.jsonl", "test")]:
+                                   ("test/predictions.jsonl", "test")]
+    files.extend((p.relative_to(run_dir), "test") for p in run_dir.glob("finalists/node-*/predictions.jsonl"))
+    for filename, default_role in files:
         path = run_dir / filename
         if not path.exists():
             continue
@@ -21,7 +25,8 @@ def summarize(run_dir):
                 record = json.loads(line)
                 if default_role == "author" and record["status"] == "reserved":
                     continue
-                row = roles[record.get("purpose", default_role)]
+                role = record.get("role", default_role) if default_role == "author" else default_role
+                row = roles[record.get("purpose", role)]
                 row["calls"] += 1
                 usage = record.get("usage") or {}
                 if usage.get("input_tokens") is None or usage.get("output_tokens") is None:
