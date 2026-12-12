@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GEPA 1800회 실행 상세 보고서</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: "Malgun Gothic", "Noto Sans KR", Arial, sans-serif; color:#172033; font-size:10.5pt; line-height:1.55; margin:0; }
+h1 { font-size:24pt; margin:0 0 4mm; color:#123b27; }
+h2 { font-size:15pt; color:#176b2b; border-bottom:1px solid #b8d5bd; padding-bottom:2mm; margin:8mm 0 3mm; page-break-after:avoid; }
+h3 { font-size:11.5pt; color:#265b37; margin:5mm 0 2mm; page-break-after:avoid; }
+p { margin:2mm 0; }
+.cover { border-left:6px solid #176b2b; padding:7mm 8mm; margin-bottom:7mm; background:#f3faf4; }
+.muted { color:#667085; font-size:9pt; }
+.lead { font-size:12pt; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin:4mm 0; }
+.stat { border:1px solid #cfd8d2; border-radius:7px; padding:3mm 4mm; background:#fbfdfb; }
+.stat .label { color:#667085; font-size:8.5pt; }
+.stat .value { font-size:17pt; font-weight:700; color:#176b2b; }
+table { width:100%; border-collapse:collapse; margin:3mm 0 5mm; font-size:9pt; page-break-inside:avoid; }
+th, td { border-bottom:1px solid #dfe7e1; padding:2mm 2.5mm; vertical-align:top; text-align:left; }
+th { width:25%; background:#f0f7f1; color:#245a31; }
+code { font-family:Consolas, monospace; font-size:8.5pt; background:#f3f4f6; padding:0.5mm 1mm; border-radius:3px; }
+.ok { color:#176b2b; font-weight:700; }
+.warn { color:#a15c00; font-weight:700; }
+.pagebreak { page-break-before:always; }
+.tree { width:100%; max-height:220mm; object-fit:contain; object-position:top left; border:1px solid #d9e3db; }
+.small { font-size:8.7pt; }
+ul { margin-top:1mm; }
+li { margin:1mm 0; }
+.footer { margin-top:6mm; border-top:1px solid #dfe7e1; padding-top:2mm; color:#667085; font-size:8pt; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <h1>GEPA 1800회 실행 상세 보고서</h1>
+  <p class="lead"><strong>실행 ID:</strong> <code>seobin-gepa-nano-1800-s42</code></p>
+  <p>윤서빈 담당 조건의 GEPA 프롬프트 진화 실행을 단독으로 정리한 보고서입니다. 기존 1200회 실행과 비교하지 않고, 1800회 실행의 설정·후보 진화·최종 평가·산출물만 기록했습니다.</p>
+  <p class="muted">작성 기준: Modal 결과 Volume의 manifest.json, optimization.json, test/summary.json, optimizer/run_log.txt</p>
+</section>
+
+<div class="grid">
+  <div class="stat"><div class="label">최종 테스트 정확도</div><div class="value">24 / 30</div><div>80.0%</div></div>
+  <div class="stat"><div class="label">생성된 프롬프트 후보</div><div class="value">38개</div><div>C0 ~ C37</div></div>
+  <div class="stat"><div class="label">최종 Validation best</div><div class="value">C19</div><div>validation 0.80</div></div>
+  <div class="stat"><div class="label">기록된 Task API 호출</div><div class="value">1,775회</div><div>설정 상한 1,800회</div></div>
+</div>
+
+<h2>1. 실행 식별 정보</h2>
+<table>
+<tr><th>담당자</th><td>윤서빈</td></tr>
+<tr><th>Modal 프로필</th><td><code>yunseobin04</code></td></tr>
+<tr><th>작업공간</th><td>DecompEvolve</td></tr>
+<tr><th>Git commit</th><td><code>b7795a0a9170b47077cddf1335a07a0720107f39</code></td></tr>
+<tr><th>Modal App ID</th><td><code>ap-AGdfVQgIamZG6MjnBRLUar</code></td></tr>
+<tr><th>결과 Volume</th><td><code>decompevolve-results</code></td></tr>
+<tr><th>결과 경로</th><td><code>/gepa/seobin-gepa-nano-1800-s42</code></td></tr>
+</table>
+
+<h2>2. 실행 설정 검증</h2>
+<table>
+<tr><th>Method</th><td><code>gepa</code></td></tr>
+<tr><th>Provider / 모델</th><td>OpenAI / <code>gpt-5.4-nano</code></td></tr>
+<tr><th>Seed</th><td><code>42</code></td></tr>
+<tr><th>Max metric calls</th><td><code>1800</code></td></tr>
+<tr><th>Parallelism</th><td><code>4</code></td></tr>
+<tr><th>Train / Validation / Test</th><td><code>35 / 20 / 30</code></td></tr>
+<tr><th>풀이 모델</th><td><code>gpt-5.4-nano</code></td></tr>
+<tr><th>반성 모델</th><td><code>gpt-5.4-nano</code></td></tr>
+<tr><th>max synthetic replacements</th><td><code>0</code></td></tr>
+<tr><th>Secret</th><td><span class="ok">decompevolve-api-keys 사용 확인</span> (키 값은 보고서에 기록하지 않음)</td></tr>
+</table>
+
+<h2>3. 실행 방식</h2>
+<p>GEPA는 하나의 프롬프트를 1800번 복사하는 방식이 아니라, 현재 후보 프롬프트를 선택하고 평가한 뒤, 오류·반성 피드백을 이용해 새로운 후보를 제안하는 방식으로 작동했습니다.</p>
+<ul>
+  <li>후보 선택 → 풀이 실행 및 metric 평가 → 반성/개선안 생성</li>
+  <li>개선안이 생성될 때만 새로운 후보 번호가 부여됨</li>
+  <li>개선안이 생성되지 않거나 채택되지 않은 반복은 새 트리 노드를 만들지 않음</li>
+  <li>따라서 1,800회 metric budget과 프롬프트 후보 38개는 서로 다른 수치임</li>
+</ul>
+
+<h2>4. 프롬프트 후보 진화 결과</h2>
+<p>전체 후보는 <strong>C0~C37, 38개</strong>이며 부모-자식 진화 연결은 37개입니다. 마지막으로 생성된 후보는 C37이고, validation aggregate 기준 최종 best는 C19입니다.</p>
+<table>
+<tr><th>Validation 점수</th><th>후보 수</th><th>후보 번호</th></tr>
+<tr><td>0.65</td><td>2</td><td>C29, C35</td></tr>
+<tr><td>0.70</td><td>11</td><td>C0, C1, C2, C5, C8, C10, C16, C20, C21, C28, C36</td></tr>
+<tr><td>0.75</td><td>8</td><td>C3, C9, C12, C14, C26, C27, C32, C34</td></tr>
+<tr><td>0.80</td><td>12</td><td>C4, C6, C7, C11, C13, C15, C17, C19, C22, C25, C30, C31</td></tr>
+<tr><td>0.85</td><td>4</td><td>C18, C23, C24, C33</td></tr>
+<tr><td>점수 미기록</td><td>1</td><td>C37</td></tr>
+</table>
+
+<h3>최종 best 후보로 이어지는 계보</h3>
+<p><code>C0 → C1 → C5 → C7 → C12 → C16 → C19</code></p>
+<p class="small">C19 이후에도 C22, C23, C24, C25 등의 후속 후보가 생성됐지만, 최종 validation best는 C19로 유지됐습니다.</p>
+
+<div class="pagebreak"></div>
+<h2>5. 프롬프트 진화 트리</h2>
+<img class="tree" src="seobin_prompt_evolution_tree.svg" alt="GEPA 1800회 실행 프롬프트 후보 진화 트리">
+<p class="muted">범례: 색상은 validation 점수, 굵은 초록색 연결선은 C19로 이어지는 최종 best 계보입니다.</p>
+
+<h2>6. 최종 테스트 평가</h2>
+<table>
+<tr><th>구분</th><th>정답 / 전체</th><th>정확도</th></tr>
+<tr><td>전체</td><td>24 / 30</td><td><strong>80.00%</strong></td></tr>
+<tr><td>Easy</td><td>8 / 11</td><td>72.73%</td></tr>
+<tr><td>Medium</td><td>13 / 15</td><td>86.67%</td></tr>
+<tr><td>Hard</td><td>3 / 4</td><td>75.00%</td></tr>
+</table>
+<p>최종 테스트 결과는 결과 Volume의 <code>test/summary.json</code>과 <code>test/predictions.jsonl</code>을 기준으로 기록했습니다. Validation 점수와 test 정확도는 서로 다른 데이터 분할의 지표이므로 동일한 값으로 해석하지 않습니다.</p>
+
+<h2>7. 결과 산출물</h2>
+<table>
+<tr><th>파일</th><th>용도</th></tr>
+<tr><td><code>manifest.json</code></td><td>실행 설정, 분할, 모델, metric budget 기록</td></tr>
+<tr><td><code>optimization.json</code></td><td>GEPA 최적화 상태와 후보/호출 기록</td></tr>
+<tr><td><code>best_prompt.txt</code></td><td>최종 선택 프롬프트</td></tr>
+<tr><td><code>test/summary.json</code></td><td>최종 테스트 요약</td></tr>
+<tr><td><code>test/predictions.jsonl</code></td><td>테스트별 예측 결과</td></tr>
+<tr><td><code>rollouts.jsonl</code></td><td>풀이 실행 기록</td></tr>
+<tr><td><code>reflections.jsonl</code></td><td>반성 및 개선 제안 기록</td></tr>
+<tr><td><code>optimizer/run_log.txt</code></td><td>후보 선택·생성·평가 로그</td></tr>
+</table>
+
+<h2>8. 결론 및 재현성 메모</h2>
+<ul>
+  <li>1800회 설정의 GEPA 실행은 완료되었고, 결과 파일이 Volume에 저장되어 있습니다.</li>
+  <li>프롬프트 후보 진화의 최종 validation best는 C19이며, 독립 test 정확도는 80.0%입니다.</li>
+  <li>실행이 완료된 상태이므로 Modal 앱을 계속 켜둘 필요가 없습니다. PC를 꺼도 원격 결과에는 영향이 없습니다.</li>
+  <li>재현 시에는 동일한 Git commit, seed 42, 모델, 분할, Volume 경로를 함께 고정해야 합니다.</li>
+</ul>
+
+<div class="footer">GEPA 1800회 실행 상세 보고서 · seobin-gepa-nano-1800-s42 · 민감한 API 키 값은 포함하지 않음</div>
+</body>
+</html>

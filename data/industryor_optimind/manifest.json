@@ -12,7 +12,7 @@
   },
   "integer_subset": {
     "file": "datasets_IndustryOR_OptiMind_int.csv",
-    "sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+    "sha256": "46e75e0ff288bd379777de0b8f9404de215993961f87992b85f7f4ca9ee172b9",
     "index": "1-based data record number in the upstream CSV, excluding the header.",
     "question": "Upstream question text with the documented correction below.",
     "answer": "Single finite scalar parsed as Decimal, kept only if exactly integral, and written as a base-10 integer without rounding.",
@@ -113,7 +113,7 @@
   "splits": "splits/manifest.json",
   "difficulty": {
     "file": "difficulty.csv",
-    "sha256": "ff73c24961e703268dc91dd223fe5d98c5515484eca9c6b34cd3a858a6d51153",
+    "sha256": "e033453cb96d32052a482d03955e872fe0efebe034e1112090aebcb7d1ba31af",
     "source": "https://huggingface.co/datasets/chenyitian-shanshu/ORLMBenchmark/resolve/54ca621042b4619b90ce23ba3edd710611822e02/IndustryOR_fixedV2.json",
     "source_sha256": "756549264386d9c28f3bf15b442e4d45e345f809155f7c7951c9b7edfd25ee8b",
     "crosswalk_source": "https://github.com/microsoft/OptiGuide/blob/7b9947be2f50e2051601baba516c5d03dc3c0baa/optimind/data/comparisons/industryOR_original_vs_ours.html",

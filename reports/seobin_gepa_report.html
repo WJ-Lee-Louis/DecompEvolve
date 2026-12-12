@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>GEPA 실행 결과 보고서 - 윤서빈</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm; }
+body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color:#202938; line-height:1.55; font-size:10.5pt; }
+h1 { color:#163b65; font-size:25pt; margin:0 0 5px; }
+h2 { color:#1b527f; border-bottom:2px solid #d6e4f0; padding-bottom:4px; margin-top:24px; }
+h3 { color:#285f86; margin-bottom:4px; }
+.subtitle { color:#596777; margin-bottom:18px; }
+.hero { background:#eef6fc; border-left:6px solid #2e78a8; padding:14px 16px; margin:12px 0 20px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.card { border:1px solid #d5dee8; border-radius:6px; padding:10px 12px; background:#fff; }
+.label { color:#637386; font-size:9pt; }
+.value { font-size:16pt; font-weight:bold; color:#163b65; }
+table { width:100%; border-collapse:collapse; margin:9px 0 15px; }
+th { background:#e9f2f8; color:#183d5d; text-align:left; }
+th, td { border:1px solid #cbd7e2; padding:7px 8px; vertical-align:top; }
+code { background:#f2f4f6; padding:1px 4px; border-radius:3px; }
+.muted { color:#657384; font-size:9pt; }
+.good { color:#167447; font-weight:bold; }
+.warn { color:#a25a00; font-weight:bold; }
+.pagebreak { page-break-before:always; }
+ul { margin-top:5px; }
+.footer { margin-top:28px; border-top:1px solid #d5dee8; padding-top:8px; color:#687786; font-size:8.5pt; }
+</style>
+</head>
+<body>
+<h1>GEPA 실행 결과 보고서</h1>
+<div class="subtitle">윤서빈 · “기존 피드백으로 풀이 지침 개선” · 2026-11-30</div>
+
+<div class="hero">
+<h3>요약 결론</h3>
+<p>GEPA 최적화와 최종 Test 평가가 모두 완료되었습니다. 기존 실행은 Test 30문제 중 26문제를 맞혔고(86.67%), 600회 확장 실행은 24문제를 맞혔습니다(80.00%).</p>
+</div>
+
+<div class="grid">
+<div class="card"><div class="label">최종 실행 상태</div><div class="value good">완료</div></div>
+<div class="card"><div class="label">추가 실행 결과</div><div class="value">24 / 30</div></div>
+<div class="card"><div class="label">추가 실행 정확도</div><div class="value">80.00%</div></div>
+<div class="card"><div class="label">추가 실행 예산</div><div class="value">1,800 calls</div></div>
+</div>
+
+<h2>1. 실행 정보</h2>
+<table>
+<tr><th>항목</th><th>내용</th></tr>
+<tr><td>작업공간 / Modal 프로필</td><td><code>yunseobin04</code></td></tr>
+<tr><td>Git 커밋</td><td><code>b7795a0a9170b47077cddf1335a07a0720107f39</code></td></tr>
+<tr><td>Provider</td><td>OpenAI</td></tr>
+<tr><td>풀이 모델</td><td><code>gpt-5.4-nano</code></td></tr>
+<tr><td>반성 모델</td><td><code>gpt-5.4-nano</code></td></tr>
+<tr><td>Seed</td><td><code>42</code></td></tr>
+<tr><td>Parallelism</td><td><code>4</code></td></tr>
+<tr><td>데이터 분할</td><td>Train 35 / Validation 20 / Test 30</td></tr>
+</table>
+
+<h2>2. 실행별 결과 비교</h2>
+<table>
+<tr><th>구분</th><th>기존 실행</th><th>600회 확장 실행</th></tr>
+<tr><td>실행 ID</td><td><code>seobin-gepa-nano-1200-s42</code></td><td><code>seobin-gepa-nano-1800-s42</code></td></tr>
+<tr><td>Modal App ID</td><td><code>ap-Grf5MWrWhEDVZ2zyDQAhyb</code></td><td><code>ap-AGdfVQgIamZG6MjnBRLUar</code></td></tr>
+<tr><td>설정 예산</td><td>1,200 metric calls</td><td>1,800 metric calls</td></tr>
+<tr><td>최적화 기록</td><td>1,175 calls logged</td><td>1,775 calls logged</td></tr>
+<tr><td>최종 Test</td><td>26 / 30</td><td>24 / 30</td></tr>
+<tr><td>정확도</td><td>86.67%</td><td>80.00%</td></tr>
+</table>
+<p class="muted">확장 실행은 기존 GEPA 체크포인트에서 이어졌지만 모델 호출의 확률적 특성 때문에 Test 정확도가 반드시 단조롭게 증가하지는 않습니다. 따라서 추가 호출 수와 정확도는 별도로 해석해야 합니다.</p>
+
+<h2>3. GEPA가 수행한 작업</h2>
+<ol>
+<li>Train 35개 중 Easy·Medium·Hard 문제를 샘플링해 풀이를 생성했습니다.</li>
+<li>정답 여부와 풀이 결과를 피드백으로 모아 반성 모델에 전달했습니다.</li>
+<li>반성 결과로 풀이 지침의 <code>instructions</code> 프롬프트 후보를 생성했습니다.</li>
+<li>Validation 20개로 후보를 비교하고, Pareto front와 개선 후보를 유지했습니다.</li>
+<li>최종 지침으로 Test 30개를 평가했습니다.</li>
+</ol>
+<p>최종 지침에는 최적화 문제의 구조 파악, 변수 도메인 구분, 고정비·논리 제약, 혼합/비율 제약, 교대근무 커버리지, 수식 검증과 정답 형식 준수 규칙이 강화되었습니다.</p>
+
+<h2>4. 최종 Test 상세</h2>
+<table>
+<tr><th>난이도</th><th>문항 수</th><th>정답</th><th>정확도</th></tr>
+<tr><td>Easy</td><td>11</td><td>8</td><td>72.73%</td></tr>
+<tr><td>Medium</td><td>15</td><td>13</td><td>86.67%</td></tr>
+<tr><td>Hard</td><td>4</td><td>3</td><td>75.00%</td></tr>
+<tr><th>전체</th><th>30</th><th>24</th><th>80.00%</th></tr>
+</table>
+
+<h2>5. 결과 파일 위치</h2>
+<table>
+<tr><th>파일</th><th>설명</th></tr>
+<tr><td><code>optimization.json</code></td><td>GEPA 후보·최적화 결과 및 metric call 기록</td></tr>
+<tr><td><code>best_prompt.txt</code></td><td>최종 선택된 풀이 지침</td></tr>
+<tr><td><code>test/summary.json</code></td><td>Test 전체 및 난이도별 정확도</td></tr>
+<tr><td><code>test/predictions.jsonl</code></td><td>Test 문항별 모델 출력과 판정</td></tr>
+<tr><td><code>reflections.jsonl</code></td><td>반성 모델의 피드백·지침 개선 기록</td></tr>
+</table>
+<p>Modal Volume: <code>decompevolve-results:/gepa/seobin-gepa-nano-1800-s42</code></p>
+
+<h2>6. 해석 및 주의사항</h2>
+<ul>
+<li>이번 결과는 “풀이 지침 개선” 실험의 결과이며, 모델 자체를 학습한 결과가 아닙니다.</li>
+<li>Test 정확도는 정답 label agreement이며, 30개 Test 세트 기준입니다.</li>
+<li>추가 실행에서 정확도가 낮아진 것은 오류라기보다 GEPA 후보 선택과 모델 응답의 확률성에 따른 결과일 수 있습니다.</li>
+<li>실행 과정에서 발생한 일시적 API 400 오류는 체크포인트 재개로 처리되었고, 최종 결과 파일은 정상적으로 생성되었습니다.</li>
+</ul>
+
+<div class="footer">DecompEvolve · GEPA experiment report · Generated from Modal Volume results</div>
+</body>
+</html>

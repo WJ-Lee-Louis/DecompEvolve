@@ -4,7 +4,7 @@ import os
 import time
 from pathlib import Path
 
-from openai import APITimeoutError
+from openai import APIConnectionError, APITimeoutError, RateLimitError
 
 from .evaluation import build_request, evaluate_one, parse_answer, task_instructions
 
@@ -12,6 +12,9 @@ EXAONE_URL = "https://api.exaone.ai/v1"
 KEY_NAMES = {"openai": "OPENAI_API_KEY", "exaone": "EXAONE_API_KEY"}
 EFFORTS = {"openai": ("low", "medium", "high", "xhigh", "max"), "exaone": ("low", "high", "max")}
 REQUEST_TIMEOUTS = (asyncio.TimeoutError, APITimeoutError)
+TRANSIENT_ERRORS = (APIConnectionError, APITimeoutError, RateLimitError)
+MAX_TRANSIENT_RETRIES = 5
+RETRY_BACKOFF_SECONDS = 5
 
 
 class DeadlineClient:
@@ -142,7 +145,15 @@ async def evaluate_new_task(client, row, config, prompt):
     record = {"index": row["index"], "question": row["question"], "expected_answer": row["answer"]}
     provider = config["provider"]
     try:
-        response = await client.request(provider, task_request(row["question"], config, prompt))
+        request = task_request(row["question"], config, prompt)
+        for attempt in range(MAX_TRANSIENT_RETRIES):
+            try:
+                response = await client.request(provider, request)
+                break
+            except TRANSIENT_ERRORS:
+                if attempt == MAX_TRANSIENT_RETRIES - 1:
+                    raise
+                await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
         decode = exaone_response if provider == "exaone" else openai_response
         raw, text, usage, status = decode(response)
     except Exception as exc:

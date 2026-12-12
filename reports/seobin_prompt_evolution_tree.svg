@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2232" viewBox="0 0 1800 2232">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>
+  .title { font: 700 25px Arial, sans-serif; fill: #1f2937; }
+  .subtitle { font: 14px Arial, sans-serif; fill: #4b5563; }
+  .node-title { font: 700 13px Arial, sans-serif; fill: #111827; }
+  .node-text { font: 12px Arial, sans-serif; fill: #111827; }
+  .edge { fill: none; stroke: #b7c2cc; stroke-width: 1.4; }
+  .edge-best { fill: none; stroke: #176b2b; stroke-width: 3.5; }
+  .legend { font: 12px Arial, sans-serif; fill: #374151; }
+</style>
+<text x="900.0" y="35" text-anchor="middle" class="title">GEPA 프롬프트 진화 트리 · seobin-gepa-nano-1800-s42</text>
+<text x="900.0" y="58" text-anchor="middle" class="subtitle">노드: 후보 번호 / validation 점수 / 생성 반복 · 왼쪽에서 오른쪽으로 프롬프트가 진화함</text>
+
+<rect x="18" y="82" width="145" height="210" rx="10" fill="#fff" stroke="#cbd5e1"/>
+<text x="31" y="105" class="node-title">Validation 점수</text>
+<rect x="30" y="120" width="72" height="24" rx="8" fill="#f4b6b6" stroke="#64748b"/>
+<text x="66" y="136" text-anchor="middle" class="legend">0.65</text>
+<rect x="30" y="151" width="72" height="24" rx="8" fill="#e8eef2" stroke="#64748b"/>
+<text x="66" y="167" text-anchor="middle" class="legend">0.70</text>
+<rect x="30" y="182" width="72" height="24" rx="8" fill="#c5e4c7" stroke="#64748b"/>
+<text x="66" y="198" text-anchor="middle" class="legend">0.75</text>
+<rect x="30" y="213" width="72" height="24" rx="8" fill="#79c77f" stroke="#64748b"/>
+<text x="66" y="229" text-anchor="middle" class="legend">0.80</text>
+<rect x="30" y="244" width="72" height="24" rx="8" fill="#2d873b" stroke="#64748b"/>
+<text x="66" y="260" text-anchor="middle" class="legend">0.85</text>
+<line x1="31" y1="286" x2="75" y2="286" class="edge-best"/>
+<text x="83" y="290" class="legend">최종 best 계보</text>
+<path d="M 289.0 1117.0 C 300.0 1117.0, 300.0 1117.0, 311.0 1117.0" class="edge-best"/>
+<path d="M 469.0 1117.0 C 480.0 1117.0, 480.0 105.0, 491.0 105.0" class="edge"/>
+<path d="M 469.0 1117.0 C 480.0 1117.0, 480.0 193.0, 491.0 193.0" class="edge"/>
+<path d="M 469.0 1117.0 C 480.0 1117.0, 480.0 281.0, 491.0 281.0" class="edge"/>
+<path d="M 469.0 1117.0 C 480.0 1117.0, 480.0 1249.0, 491.0 1249.0" class="edge-best"/>
+<path d="M 649.0 1249.0 C 660.0 1249.0, 660.0 369.0, 671.0 369.0" class="edge"/>
+<path d="M 649.0 1249.0 C 660.0 1249.0, 660.0 985.0, 671.0 985.0" class="edge-best"/>
+<path d="M 649.0 1249.0 C 660.0 1249.0, 660.0 1865.0, 671.0 1865.0" class="edge"/>
+<path d="M 829.0 1865.0 C 840.0 1865.0, 840.0 1601.0, 851.0 1601.0" class="edge"/>
+<path d="M 829.0 1865.0 C 840.0 1865.0, 840.0 1689.0, 851.0 1689.0" class="edge"/>
+<path d="M 829.0 1865.0 C 840.0 1865.0, 840.0 1777.0, 851.0 1777.0" class="edge"/>
+<path d="M 829.0 985.0 C 840.0 985.0, 840.0 985.0, 851.0 985.0" class="edge-best"/>
+<path d="M 829.0 1865.0 C 840.0 1865.0, 840.0 1865.0, 851.0 1865.0" class="edge"/>
+<path d="M 829.0 1865.0 C 840.0 1865.0, 840.0 2041.0, 851.0 2041.0" class="edge"/>
+<path d="M 1009.0 985.0 C 1020.0 985.0, 1020.0 457.0, 1031.0 457.0" class="edge"/>
+<path d="M 1009.0 985.0 C 1020.0 985.0, 1020.0 1029.0, 1031.0 1029.0" class="edge-best"/>
+<path d="M 1009.0 2041.0 C 1020.0 2041.0, 1020.0 1953.0, 1031.0 1953.0" class="edge"/>
+<path d="M 1009.0 2041.0 C 1020.0 2041.0, 1020.0 2085.0, 1031.0 2085.0" class="edge"/>
+<path d="M 1189.0 1029.0 C 1200.0 1029.0, 1200.0 1029.0, 1211.0 1029.0" class="edge-best"/>
+<path d="M 1189.0 2085.0 C 1200.0 2085.0, 1200.0 2041.0, 1211.0 2041.0" class="edge"/>
+<path d="M 1189.0 2085.0 C 1200.0 2085.0, 1200.0 2129.0, 1211.0 2129.0" class="edge"/>
+<path d="M 1369.0 1029.0 C 1380.0 1029.0, 1380.0 545.0, 1391.0 545.0" class="edge"/>
+<path d="M 1369.0 1029.0 C 1380.0 1029.0, 1380.0 1073.0, 1391.0 1073.0" class="edge"/>
+<path d="M 1549.0 1073.0 C 1560.0 1073.0, 1560.0 765.0, 1571.0 765.0" class="edge"/>
+<path d="M 1549.0 1073.0 C 1560.0 1073.0, 1560.0 1117.0, 1571.0 1117.0" class="edge"/>
+<path d="M 1549.0 1073.0 C 1560.0 1073.0, 1560.0 1337.0, 1571.0 1337.0" class="edge"/>
+<path d="M 1729.0 765.0 C 1740.0 765.0, 1740.0 633.0, 1751.0 633.0" class="edge"/>
+<path d="M 1729.0 765.0 C 1740.0 765.0, 1740.0 721.0, 1751.0 721.0" class="edge"/>
+<path d="M 1729.0 765.0 C 1740.0 765.0, 1740.0 809.0, 1751.0 809.0" class="edge"/>
+<path d="M 1729.0 765.0 C 1740.0 765.0, 1740.0 897.0, 1751.0 897.0" class="edge"/>
+<path d="M 1729.0 1117.0 C 1740.0 1117.0, 1740.0 985.0, 1751.0 985.0" class="edge"/>
+<path d="M 1729.0 1117.0 C 1740.0 1117.0, 1740.0 1073.0, 1751.0 1073.0" class="edge"/>
+<path d="M 1729.0 1117.0 C 1740.0 1117.0, 1740.0 1161.0, 1751.0 1161.0" class="edge"/>
+<path d="M 1729.0 1117.0 C 1740.0 1117.0, 1740.0 1249.0, 1751.0 1249.0" class="edge"/>
+<path d="M 1549.0 1073.0 C 1560.0 1073.0, 1560.0 1425.0, 1571.0 1425.0" class="edge"/>
+<path d="M 1549.0 1073.0 C 1560.0 1073.0, 1560.0 1513.0, 1571.0 1513.0" class="edge"/>
+<path d="M 1909.0 1249.0 C 1920.0 1249.0, 1920.0 1249.0, 1931.0 1249.0" class="edge"/>
+<rect x="131.0" y="1084.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#176b2b" stroke-width="3"/>
+<text x="210.0" y="1104.0" text-anchor="middle" class="node-title">후보 0</text>
+<text x="210.0" y="1122.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="210.0" y="1138.0" text-anchor="middle" class="node-text">초기 후보</text>
+<rect x="311.0" y="1084.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#176b2b" stroke-width="3"/>
+<text x="390.0" y="1104.0" text-anchor="middle" class="node-title">후보 1</text>
+<text x="390.0" y="1122.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="390.0" y="1138.0" text-anchor="middle" class="node-text">반복 5</text>
+<rect x="491.0" y="72.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="570.0" y="92.0" text-anchor="middle" class="node-title">후보 2</text>
+<text x="570.0" y="110.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="570.0" y="126.0" text-anchor="middle" class="node-text">반복 16</text>
+<rect x="491.0" y="160.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="570.0" y="180.0" text-anchor="middle" class="node-title">후보 3</text>
+<text x="570.0" y="198.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="570.0" y="214.0" text-anchor="middle" class="node-text">반복 18</text>
+<rect x="491.0" y="248.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="570.0" y="268.0" text-anchor="middle" class="node-title">후보 4</text>
+<text x="570.0" y="286.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="570.0" y="302.0" text-anchor="middle" class="node-text">반복 24</text>
+<rect x="491.0" y="1216.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#176b2b" stroke-width="3"/>
+<text x="570.0" y="1236.0" text-anchor="middle" class="node-title">후보 5</text>
+<text x="570.0" y="1254.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="570.0" y="1270.0" text-anchor="middle" class="node-text">반복 39</text>
+<rect x="671.0" y="336.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="750.0" y="356.0" text-anchor="middle" class="node-title">후보 6</text>
+<text x="750.0" y="374.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="750.0" y="390.0" text-anchor="middle" class="node-text">반복 55</text>
+<rect x="671.0" y="952.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#176b2b" stroke-width="3"/>
+<text x="750.0" y="972.0" text-anchor="middle" class="node-title">후보 7</text>
+<text x="750.0" y="990.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="750.0" y="1006.0" text-anchor="middle" class="node-text">반복 61</text>
+<rect x="671.0" y="1832.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="750.0" y="1852.0" text-anchor="middle" class="node-title">후보 8</text>
+<text x="750.0" y="1870.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="750.0" y="1886.0" text-anchor="middle" class="node-text">반복 71</text>
+<rect x="851.0" y="1568.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="930.0" y="1588.0" text-anchor="middle" class="node-title">후보 9</text>
+<text x="930.0" y="1606.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="930.0" y="1622.0" text-anchor="middle" class="node-text">반복 73</text>
+<rect x="851.0" y="1656.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="930.0" y="1676.0" text-anchor="middle" class="node-title">후보 10</text>
+<text x="930.0" y="1694.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="930.0" y="1710.0" text-anchor="middle" class="node-text">반복 76</text>
+<rect x="851.0" y="1744.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="930.0" y="1764.0" text-anchor="middle" class="node-title">후보 11</text>
+<text x="930.0" y="1782.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="930.0" y="1798.0" text-anchor="middle" class="node-text">반복 84</text>
+<rect x="851.0" y="952.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#176b2b" stroke-width="3"/>
+<text x="930.0" y="972.0" text-anchor="middle" class="node-title">후보 12</text>
+<text x="930.0" y="990.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="930.0" y="1006.0" text-anchor="middle" class="node-text">반복 85</text>
+<rect x="851.0" y="1832.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="930.0" y="1852.0" text-anchor="middle" class="node-title">후보 13</text>
+<text x="930.0" y="1870.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="930.0" y="1886.0" text-anchor="middle" class="node-text">반복 88</text>
+<rect x="851.0" y="2008.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="930.0" y="2028.0" text-anchor="middle" class="node-title">후보 14</text>
+<text x="930.0" y="2046.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="930.0" y="2062.0" text-anchor="middle" class="node-text">반복 90</text>
+<rect x="1031.0" y="424.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1110.0" y="444.0" text-anchor="middle" class="node-title">후보 15</text>
+<text x="1110.0" y="462.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1110.0" y="478.0" text-anchor="middle" class="node-text">반복 91</text>
+<rect x="1031.0" y="996.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#176b2b" stroke-width="3"/>
+<text x="1110.0" y="1016.0" text-anchor="middle" class="node-title">후보 16</text>
+<text x="1110.0" y="1034.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="1110.0" y="1050.0" text-anchor="middle" class="node-text">반복 106</text>
+<rect x="1031.0" y="1920.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1110.0" y="1940.0" text-anchor="middle" class="node-title">후보 17</text>
+<text x="1110.0" y="1958.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1110.0" y="1974.0" text-anchor="middle" class="node-text">반복 109</text>
+<rect x="1031.0" y="2052.0" width="158" height="66" rx="12" fill="#2d873b" stroke="#64748b" stroke-width="1.2"/>
+<text x="1110.0" y="2072.0" text-anchor="middle" class="node-title">후보 18</text>
+<text x="1110.0" y="2090.0" text-anchor="middle" class="node-text">val 0.85</text>
+<text x="1110.0" y="2106.0" text-anchor="middle" class="node-text">반복 114</text>
+<rect x="1211.0" y="996.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#176b2b" stroke-width="3"/>
+<text x="1290.0" y="1016.0" text-anchor="middle" class="node-title">후보 19 (최종 best)</text>
+<text x="1290.0" y="1034.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1290.0" y="1050.0" text-anchor="middle" class="node-text">반복 115</text>
+<rect x="1211.0" y="2008.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="1290.0" y="2028.0" text-anchor="middle" class="node-title">후보 20</text>
+<text x="1290.0" y="2046.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="1290.0" y="2062.0" text-anchor="middle" class="node-text">반복 117</text>
+<rect x="1211.0" y="2096.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="1290.0" y="2116.0" text-anchor="middle" class="node-title">후보 21</text>
+<text x="1290.0" y="2134.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="1290.0" y="2150.0" text-anchor="middle" class="node-text">반복 142</text>
+<rect x="1391.0" y="512.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470.0" y="532.0" text-anchor="middle" class="node-title">후보 22</text>
+<text x="1470.0" y="550.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1470.0" y="566.0" text-anchor="middle" class="node-text">반복 151</text>
+<rect x="1391.0" y="1040.0" width="158" height="66" rx="12" fill="#2d873b" stroke="#64748b" stroke-width="1.2"/>
+<text x="1470.0" y="1060.0" text-anchor="middle" class="node-title">후보 23</text>
+<text x="1470.0" y="1078.0" text-anchor="middle" class="node-text">val 0.85</text>
+<text x="1470.0" y="1094.0" text-anchor="middle" class="node-text">반복 154</text>
+<rect x="1571.0" y="732.0" width="158" height="66" rx="12" fill="#2d873b" stroke="#64748b" stroke-width="1.2"/>
+<text x="1650.0" y="752.0" text-anchor="middle" class="node-title">후보 24</text>
+<text x="1650.0" y="770.0" text-anchor="middle" class="node-text">val 0.85</text>
+<text x="1650.0" y="786.0" text-anchor="middle" class="node-text">반복 157</text>
+<rect x="1571.0" y="1084.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1650.0" y="1104.0" text-anchor="middle" class="node-title">후보 25</text>
+<text x="1650.0" y="1122.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1650.0" y="1138.0" text-anchor="middle" class="node-text">반복 159</text>
+<rect x="1571.0" y="1304.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1650.0" y="1324.0" text-anchor="middle" class="node-title">후보 26</text>
+<text x="1650.0" y="1342.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="1650.0" y="1358.0" text-anchor="middle" class="node-text">반복 163</text>
+<rect x="1751.0" y="600.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="620.0" text-anchor="middle" class="node-title">후보 27</text>
+<text x="1830.0" y="638.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="1830.0" y="654.0" text-anchor="middle" class="node-text">반복 167</text>
+<rect x="1751.0" y="688.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="708.0" text-anchor="middle" class="node-title">후보 28</text>
+<text x="1830.0" y="726.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="1830.0" y="742.0" text-anchor="middle" class="node-text">반복 170</text>
+<rect x="1751.0" y="776.0" width="158" height="66" rx="12" fill="#f4b6b6" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="796.0" text-anchor="middle" class="node-title">후보 29</text>
+<text x="1830.0" y="814.0" text-anchor="middle" class="node-text">val 0.65</text>
+<text x="1830.0" y="830.0" text-anchor="middle" class="node-text">반복 181</text>
+<rect x="1751.0" y="864.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="884.0" text-anchor="middle" class="node-title">후보 30</text>
+<text x="1830.0" y="902.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1830.0" y="918.0" text-anchor="middle" class="node-text">반복 186</text>
+<rect x="1751.0" y="952.0" width="158" height="66" rx="12" fill="#79c77f" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="972.0" text-anchor="middle" class="node-title">후보 31</text>
+<text x="1830.0" y="990.0" text-anchor="middle" class="node-text">val 0.80</text>
+<text x="1830.0" y="1006.0" text-anchor="middle" class="node-text">반복 215</text>
+<rect x="1751.0" y="1040.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="1060.0" text-anchor="middle" class="node-title">후보 32</text>
+<text x="1830.0" y="1078.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="1830.0" y="1094.0" text-anchor="middle" class="node-text">반복 222</text>
+<rect x="1751.0" y="1128.0" width="158" height="66" rx="12" fill="#2d873b" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="1148.0" text-anchor="middle" class="node-title">후보 33</text>
+<text x="1830.0" y="1166.0" text-anchor="middle" class="node-text">val 0.85</text>
+<text x="1830.0" y="1182.0" text-anchor="middle" class="node-text">반복 223</text>
+<rect x="1751.0" y="1216.0" width="158" height="66" rx="12" fill="#c5e4c7" stroke="#64748b" stroke-width="1.2"/>
+<text x="1830.0" y="1236.0" text-anchor="middle" class="node-title">후보 34</text>
+<text x="1830.0" y="1254.0" text-anchor="middle" class="node-text">val 0.75</text>
+<text x="1830.0" y="1270.0" text-anchor="middle" class="node-text">반복 225</text>
+<rect x="1571.0" y="1392.0" width="158" height="66" rx="12" fill="#f4b6b6" stroke="#64748b" stroke-width="1.2"/>
+<text x="1650.0" y="1412.0" text-anchor="middle" class="node-title">후보 35</text>
+<text x="1650.0" y="1430.0" text-anchor="middle" class="node-text">val 0.65</text>
+<text x="1650.0" y="1446.0" text-anchor="middle" class="node-text">반복 237</text>
+<rect x="1571.0" y="1480.0" width="158" height="66" rx="12" fill="#e8eef2" stroke="#64748b" stroke-width="1.2"/>
+<text x="1650.0" y="1500.0" text-anchor="middle" class="node-title">후보 36</text>
+<text x="1650.0" y="1518.0" text-anchor="middle" class="node-text">val 0.70</text>
+<text x="1650.0" y="1534.0" text-anchor="middle" class="node-text">반복 240</text>
+<rect x="1931.0" y="1216.0" width="158" height="66" rx="12" fill="#f3f4f6" stroke="#64748b" stroke-width="1.2"/>
+<text x="2010.0" y="1236.0" text-anchor="middle" class="node-title">후보 37</text>
+<text x="2010.0" y="1254.0" text-anchor="middle" class="node-text">val 미기록</text>
+<text x="2010.0" y="1270.0" text-anchor="middle" class="node-text">반복 245</text>
+<text x="18" y="2190" class="subtitle">총 1,800 metric calls · 생성 후보 38개 · 최종 validation best: 후보 19 (0.80) · 최종 test: 24/30 (0.80)</text>
+<text x="18" y="2212" class="subtitle">참고: 후보 37은 반복 245에 마지막으로 생성됐지만 validation 점수 기록이 없어 회색으로 표시했습니다.</text>
+</svg>
