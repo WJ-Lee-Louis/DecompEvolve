@@ -20,6 +20,7 @@ from experiments.api_baseline import evaluate, evaluation, providers
 from experiments.decompevolve import curriculum
 from experiments.gepa import optimize as common
 
+from . import budget as spending
 from . import policy
 
 CONFIG = "experiments/api_baseline/configs/optimind_nano.json"
@@ -33,6 +34,70 @@ def write_json(path, data):
     temp.replace(path)
 
 
+class CallHealth:
+    """Track consecutive technical failures per role at iteration boundaries."""
+
+    def __init__(self, path):
+        self.path = path
+        self.offsets = {}
+        self.streaks = {}
+
+    def reason(self):
+        for name in ("rollouts", "diagnoses", "reflections", "synthesis_decisions"):
+            path = self.path / (name + ".jsonl")
+            if not path.exists():
+                continue
+            with path.open(encoding="utf-8") as log:
+                log.seek(self.offsets.get(name, 0))
+                for line in log:
+                    row = json.loads(line)
+                    if name == "diagnoses":
+                        diagnosis = row["diagnosis"]
+                        status = diagnosis["status"]
+                        if status not in ("grounded", "partial", "unknown", "label_conflict",
+                                          "unsupported_conflict", "invalid_diagnosis", "diagnosis_limit"):
+                            continue
+                        if diagnosis.get("reason") == "answer_only":
+                            continue
+                        failed = status in ("invalid_diagnosis", "diagnosis_limit")
+                    elif name == "reflections":
+                        if row["purpose"] != "mutation":
+                            continue
+                        failed = row["status"] != "completed"
+                    elif name == "synthesis_decisions":
+                        if row.get("reason") in ("author token budget", "previous request interrupted or rejected"):
+                            continue
+                        failed = row.get("technical_failure", False)
+                    else:
+                        failed = row["status"] in ("timeout", "token_limit", "api_error")
+                    self.streaks[name] = self.streaks.get(name, 0) + 1 if failed else 0
+                self.offsets[name] = log.tell()
+        for name, count in self.streaks.items():
+            if count >= 5:
+                return f"{name}: {count} consecutive technical failures"
+        return None
+
+
+def search_budget_reason(ledger, spec, state, val_count):
+    """Keep room for a full iteration and every possible validation winner's test."""
+    if ledger.limit is None:
+        return None
+    scores = state.program_full_scores_val_set
+    tied = scores.count(max(scores))
+    # One iteration can register at most one child (no merges). Bound every
+    # individual request by the short-context limit enforced by RunBudget.
+    task = spending.max_request_cost(spec["task"])
+    tests = len(spec["split_ids"]["test"]) * (tied + 1) * task
+    iteration = (6 + val_count) * task + spending.max_request_cost(spec["reflection"])
+    if spec["condition"] != "reflection-only":
+        iteration += 3 * spending.max_request_cost(spec["diagnosis"])
+    if spec["condition"] in ("full", "full-once"):
+        iteration += spending.max_request_cost(spec["author"])
+    if ledger.charged + iteration + tests > ledger.limit:
+        return "remaining allowance reserved for validation finalists' tests"
+    return None
+
+
 def search(path, spec, train, val, checkpoint, deadline):
     state = path / "optimizer"
     state.mkdir(exist_ok=True)
@@ -42,7 +107,7 @@ def search(path, spec, train, val, checkpoint, deadline):
     reserve_seconds = (
         (2 * ceil(3 / parallelism) + ceil(len(val) / parallelism))
         * task["timeout_seconds"]
-        + 4 * 60
+        + 3 * spec["diagnosis"]["timeout_seconds"] + spec["reflection"]["timeout_seconds"]
         + spec["author"]["timeout_seconds"]
         + 120
     )
@@ -53,24 +118,27 @@ def search(path, spec, train, val, checkpoint, deadline):
     if time_short():
         return evaluate.PAUSED
     paused = False
-    failure = None
+    early_stop_reason = None
     with ExitStack() as stack:
         client = stack.enter_context(providers.create_client(task))
         critic = stack.enter_context(providers.create_client(spec["reflection"]))
+        diagnostician = stack.enter_context(providers.create_client(spec["diagnosis"]))
         writer = stack.enter_context(providers.create_client(spec["author"]))
 
+        ledger = spending.RunBudget(path, spec["max_api_usd"], checkpoint)
+        for session in (client, critic, diagnostician, writer):
+            session.budget = ledger
+
         def aux(prompt, purpose):
-            nonlocal failure
-            config = spec["reflection"]
+            config = spec["diagnosis"] if purpose == "diagnosis" else spec["reflection"]
             try:
-                text, usage = providers.reflect(critic, config, prompt)
+                text, usage = providers.reflect(diagnostician if purpose == "diagnosis" else critic, config, prompt)
             except RuntimeError as exc:
                 common.append_log(
                     path / "reflections.jsonl",
-                    {"purpose": purpose, "status": "error", "error": str(exc)},
+                    {"purpose": purpose, "status": "error", "error": str(exc),
+                     "usage": getattr(exc, "usage", None)},
                 )
-                if not isinstance(exc, providers.ReflectionLimit):
-                    failure = exc
                 raise
             common.append_log(
                 path / "reflections.jsonl",
@@ -98,7 +166,7 @@ def search(path, spec, train, val, checkpoint, deadline):
                     return ReflectionProposal(
                         new_texts={common.COMPONENT: text.strip()}
                     ), self
-                except RuntimeError:
+                except providers.ReflectionLimit:
                     return ReflectionProposal(new_texts={}), self
 
         class Validation(FullEvaluationPolicy):
@@ -148,9 +216,15 @@ def search(path, spec, train, val, checkpoint, deadline):
                 ask=lambda prompt: aux(prompt, "diagnosis"),
             )
 
+        health = CallHealth(path)
+
         def stop(state):
-            nonlocal paused
-            if failure or adapter.calls + 6 + len(val) > spec["max_metric_calls"]:
+            nonlocal paused, early_stop_reason
+            early_stop_reason = health.reason()
+            if early_stop_reason or adapter.calls + 6 + len(val) > spec["max_metric_calls"]:
+                return True
+            early_stop_reason = search_budget_reason(ledger, spec, state, len(val))
+            if early_stop_reason:
                 return True
             paused = time_short()
             return paused
@@ -175,13 +249,11 @@ def search(path, spec, train, val, checkpoint, deadline):
             callbacks=[Persist()] if checkpoint else None,
             seed=spec["seed"],
         )
-    if failure:
-        raise failure
     if paused:
         return evaluate.PAUSED
     write_json(
         path / "optimization.json",
-        dict(result.to_dict(), task_api_calls_logged=adapter.calls),
+        dict(result.to_dict(), task_api_calls_logged=adapter.calls, search_end_note=early_stop_reason),
     )
     tmp = path / "best_prompt.tmp"
     tmp.write_text(result.best_candidate[common.COMPONENT] + "\n")
@@ -194,6 +266,7 @@ def search(path, spec, train, val, checkpoint, deadline):
 def main(argv=None, checkpoint=None, deadline=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir")
+    parser.add_argument("--max-api-usd", type=float, help="OpenAI Standard token allowance for this run, including finalist tests")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
@@ -214,12 +287,17 @@ def main(argv=None, checkpoint=None, deadline=None):
         or args.author_token_budget < 1
     ):
         parser.error("invalid budget or concurrency")
+    if args.max_api_usd is not None and not 0 < args.max_api_usd < float("inf"):
+        parser.error("--max-api-usd must specify the available budget for this run including test")
+    if args.author_model not in spending.RATES:
+        parser.error("author model has no configured token price")
     task = common.read_config(CONFIG)
     if task["model"] != "gpt-5.4-nano" or task["provider"] != "openai":
         parser.error("V2 requires the nano configuration")
     modules = [
         Path(__file__),
         Path(policy.__file__),
+        Path(spending.__file__),
         Path(common.__file__),
         Path(curriculum.__file__),
         Path(providers.__file__),
@@ -234,10 +312,13 @@ def main(argv=None, checkpoint=None, deadline=None):
         "parallelism": args.parallelism,
         "task": task,
         "reflection": dict(task, timeout_seconds=60, max_output_tokens=8192),
+        "diagnosis": dict(task, timeout_seconds=120, reasoning_effort="low", max_output_tokens=8192,
+                          response_format=policy.DIAGNOSIS_FORMAT),
         "synthesis_protocol": "author_self_check",
-        "author": dict(task, model=args.author_model, timeout_seconds=180, max_output_tokens=16384),
+        "author": dict(task, model=args.author_model, response_format=policy.AUTHOR_FORMAT, timeout_seconds=180, max_output_tokens=16384),
         "author_token_budget": args.author_token_budget,
         "max_metric_calls": args.max_metric_calls,
+        "max_api_usd": args.max_api_usd,
         "split_manifest": split_manifest,
         "split_ids": splits,
         "seed_prompt": evaluation.optimind_solving_instructions(
@@ -255,6 +336,7 @@ def main(argv=None, checkpoint=None, deadline=None):
                         "method",
                         "condition",
                         "max_metric_calls",
+                        "max_api_usd",
                         "author",
                         "synthesis_protocol",
                         "author_token_budget",
@@ -280,7 +362,13 @@ def main(argv=None, checkpoint=None, deadline=None):
         path.mkdir(parents=True, exist_ok=False)
         write_json(manifest, spec)
     load_environment()
-    if not (path / "best_prompt.txt").exists():
+    best_prompt = path / "best_prompt.txt"
+    if not best_prompt.exists() and (path / "optimization.json").exists():
+        frozen = json.loads((path / "optimization.json").read_text())
+        temp = best_prompt.with_suffix(".tmp")
+        temp.write_text(frozen["candidates"][frozen["best_idx"]][common.COMPONENT] + "\n")
+        temp.replace(best_prompt)
+    if not best_prompt.exists():
 
         def subset(name):
             return [
@@ -293,6 +381,31 @@ def main(argv=None, checkpoint=None, deadline=None):
         ):
             return evaluate.PAUSED
     return evaluate_finalists(path, checkpoint, deadline)
+
+
+def completed_test(test, spec, prompt):
+    """Reuse a completed test only when its recorded inputs and scores match this run."""
+    summary_file = test / "summary.json"
+    if not summary_file.exists():
+        return None
+    summary = json.loads(summary_file.read_text())
+    if not summary["completed"]:
+        return None
+    manifest = json.loads((test / "manifest.json").read_text())
+    predictions = list(curriculum.read_log(test / "predictions.jsonl"))
+    expected = spec["split_ids"]["test"]
+    correct = sum(row["correct"] for row in predictions)
+    if not (
+        manifest["split"] == "test"
+        and manifest["split_manifest"] == spec["split_manifest"]
+        and manifest["request_template"] == providers.task_request("<QUESTION>", spec["task"], prompt)
+        and set(expected) == set(manifest["selected_ids"]) == {r["index"] for r in predictions}
+        and len(predictions) == len(expected) == summary["records_written"] == summary["total_selected"]
+        and correct == summary["correct"] and correct / len(expected) == summary["accuracy"]
+        and all(row["status"] != "api_error" for row in predictions)
+    ):
+        raise ValueError(f"Saved test does not match frozen candidate or split: {test}")
+    return summary
 
 
 def evaluate_finalists(path, checkpoint=None, deadline=None):
@@ -321,12 +434,17 @@ def evaluate_finalists(path, checkpoint=None, deadline=None):
             "--config", CONFIG, "--split", "test", "--prompt-file", str(prompt_file),
             "--parallelism", str(spec["parallelism"]), "--run-dir", str(test),
         ]
-        if (test / "manifest.json").exists():
-            opts.append("--resume")
-        status = evaluate.main(opts, checkpoint=checkpoint, deadline=deadline)
-        if status:
-            return status
-        summary = json.loads((test / "summary.json").read_text())
+        summary = completed_test(test, spec, prompt)
+        if summary is None:
+            if (test / "manifest.json").exists():
+                opts.append("--resume")
+            ledger = spending.RunBudget(path, spec["max_api_usd"], checkpoint) if "max_api_usd" in spec else None
+            if ledger is None:
+                raise RuntimeError("Historical run has no dollar allowance for additional tests")
+            status = evaluate.main(opts, checkpoint=checkpoint, deadline=deadline, budget=ledger)
+            if status:
+                return status
+            summary = json.loads((test / "summary.json").read_text())
         if not summary["completed"] or summary["records_written"] != len(spec["split_ids"]["test"]):
             raise ValueError(f"Incomplete test for validation finalist {node}")
         finalists.append({

@@ -1,0 +1,80 @@
+\section{Introduction}\label{sec:intro}
+
+% Sources: reports/WJ/GEPA와_DecompEvolve.html, reports/WJ/261128_DecompEvolve_v2.html,
+%          Notion 산업공학캡스톤PBL > DecompEvolve, Preliminaries
+
+Many capable language models are available only through APIs, so their weights cannot be updated.
+A deployed model can still improve if the \emph{context} it reads is updated: the system prompt, accumulated memory, or reusable natural-language skills~\citep{gao2025survey}.
+Reflective prompt optimizers are a simple form of this.
+They run the model with a candidate instruction, score the outputs with an external verifier, ask a language model to reflect on the traces, and propose a revised instruction~\citep{pryzant2023protegi,yuksekgonul2025textgrad,agrawal2026gepa}.
+\gepa{}~\citep{agrawal2026gepa} combines this reflective mutation with Pareto-based candidate selection and is reported to match or exceed reinforcement learning with far fewer rollouts.
+Its premise is that a rollout serialized as natural language carries far more learning signal than a scalar reward, and that a language model can use this signal for \emph{implicit credit assignment}: it decides by reading the trace which part of the instruction to change.
+
+In reflective optimizers the reflection step reads the verifier's verdict together with the trace.
+On tasks with a single verifiable answer, that verdict is usually one bit (correct or incorrect) plus the reference value.
+We argue that this creates two problems, which we study on natural-language optimization modeling.
+In this task a model reads a word problem about production, staffing, or procurement, formulates a linear or mixed-integer program, and reports the optimal objective value~\citep{ramamonjison2023nl4opt,huang2024orlm}.
+The task decomposes naturally into stages (quantities and units, decision variables, variable domains, objective, constraints, optimality, arithmetic), and an error at any stage yields the same wrong number.
+
+\paragraph{Outcome-only feedback does not locate the error.}
+Two incorrect answers can have different causes.
+One solution drops a proportionality constraint between two products; another writes the right model but miscounts during enumeration.
+Given only the reference value, the reflection model must infer the cause from a long trace.
+It may produce a generic rule (``double-check your arithmetic''), a rule that encodes an incidental regularity of the current minibatch (``always maximize profit''), or a rule tied to the specific instance.
+Prior work finds that language models are unreliable at identifying their own reasoning errors without external signal~\citep{huang2024cannot}, and step-level error localization is a hard problem in its own right~\citep{lightman2024verify,zheng2025processbench}.
+In other words, the credit assignment that \gepa{} leaves implicit is hardest precisely when a single response passes through many formulation stages.
+
+We observed both kinds of misleading rule in a preliminary run (Appendix~\ref{app:history}).
+One accepted instruction was written after a minibatch of three profit-maximization problems.
+It asserted that the objective is ``almost always `maximize profit''' and that the solver should report the maximum profit even when the question asks ``how many types''.
+The child solved all three problems and raised the validation score by one, so both of \gepa{}'s filters accepted it.
+On the test set it scored one problem lower than the seed instruction.
+The ``how many types'' rule came from a single training item whose question asks for a count but whose reference value is a profit.
+No amount of reflection on the reference value alone could reveal that the item, not the solver, was inconsistent.
+
+\paragraph{A fixed training pool revisits a weakness only by chance.}
+\gepa{} draws small minibatches (three problems in our setting) from a fixed training set.
+When the optimizer observes a specific failure, it can revise the instruction, but a revision is accepted if it improves the score on that same minibatch.
+Whether the revision also fixes the underlying weakness is tested only when a structurally similar problem happens to be sampled later.
+With a small training pool, as is typical for expert-curated benchmarks, this may never occur within the budget.
+Adding more problems is not a solution either.
+In \gepa{} most rollouts already go to validation, and extra training problems that the model already solves consume budget without producing feedback.
+What is missing is more problems \emph{of the kind the model currently fails}.
+
+\paragraph{Inspiration: how students learn from mistakes.}
+\method{} started from a familiar study strategy.
+A student who gets a problem wrong does not learn much from a mark that says only ``incorrect''.
+Learning starts when a teacher grades the written work against a rubric and points to the step that went wrong.
+For example, the teacher might note that the setup was right but one condition was never turned into an equation.
+Over several such corrections, the student learns which concepts and problem types are weak.
+The student then practices many problems of those types until the same mistake stops recurring.
+Two familiar ideas from education describe this strategy: feedback that locates errors, as in formative assessment~\citep{black1998assessment}, and practice concentrated on known weaknesses, as in deliberate practice~\citep{ericsson1993deliberate}.
+Reflective prompt optimization already resembles self-study with an answer key.
+The two problems above are exactly the two parts that the answer key lacks: rubric-based grading of the solution, and a supply of similar problems on which to practice the weak type.
+
+\paragraph{Our approach.}
+We propose \method{}, which adds these two parts to the reflective loop of \gepa{} while keeping its search, acceptance, and selection rules.
+The diagnosis plays the role of the rubric, and the synthesized problems play the role of targeted practice.
+\begin{enumerate}
+  \item \textbf{Diagnostic decomposition.}
+  A diagnosis model compares each failed training trace with the problem statement.
+  It reports the earliest discrepancy that the visible work supports, the mechanism by which it changes the answer, and a reusable check.
+  It may also report a partial diagnosis, an unknown cause, or a conflict between the problem and its reference label.
+  The reflection model receives this diagnosis in addition to the usual feedback.
+  \item \textbf{Failure-guided subproblem synthesis.}
+  When a diagnosis is specific enough to reproduce, a stronger author model writes a new training problem of the same family, structure, and scale as the source.
+  The author chooses the data so that repeating the diagnosed mistake changes the optimal value, and it certifies the integer answer by solving its own final wording.
+  Accepted problems join a synthetic pool, and an exposure policy replaces at most one slot of later minibatches with one of them, so the number of rollouts per iteration is unchanged.
+  The optimizer can then test whether an instruction has fixed the weakness, while most of each minibatch still comes from the original data.
+\end{enumerate}
+Solving, diagnosis, and reflection all use the same small model, so the model grades and revises its own work; only the author is a stronger model, in the role of the teacher who writes practice problems.
+Synthetic problems are used only for training.
+Candidate selection uses the original validation set, and the final instruction is evaluated on the original test set.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item We identify two limitations of reflective prompt evolution on verifiable multi-stage reasoning tasks: outcome-only feedback, and a fixed, slowly revisited training distribution.
+  \item We introduce \method{}, which addresses both within the \gepa{} loop: evidence-grounded failure diagnosis with explicit abstention and label-conflict detection, and the synthesis of discriminative, author-certified practice problems that are exposed under an explicit, budget-matched policy.
+  \item We compare five conditions that share one harness, mutation prompt, and rollout budget (seed instruction, reflection only, diagnosis only, and \method{} with persistent or once exposure), and add a post-hoc paired transfer test on held-out variants that separates the effect of diagnosis from that of targeted practice.
+  \todo{Summarize the main empirical findings on OptiMind-corrected IndustryOR once the final runs are fixed.}
+\end{itemize}

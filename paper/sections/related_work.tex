@@ -1,0 +1,64 @@
+\section{Related Work}\label{sec:related}
+
+% Sources: Notion 산업공학캡스톤PBL > Survey List > Self-Evolving Agents DB,
+%          reports/WJ/GEPA와_DecompEvolve.html
+
+\paragraph{Automatic prompt optimization.}
+Early methods treat the instruction as a discrete search variable.
+APE samples and ranks candidate instructions~\citep{zhou2023ape}.
+OPRO uses a language model as the optimizer over a history of scored prompts~\citep{yang2024opro}.
+EvoPrompt and Promptbreeder apply evolutionary operators to populations of prompts~\citep{guo2024evoprompt,fernando2024promptbreeder}.
+A second line uses natural-language critiques as a substitute for gradients.
+ProTeGi edits prompts with textual ``gradients'' and beam search~\citep{pryzant2023protegi}.
+TextGrad backpropagates language-model feedback through computation graphs~\citep{yuksekgonul2025textgrad}.
+DSPy and MIPRO optimize the instructions and demonstrations of multi-stage programs~\citep{khattab2024dspy,opsahlong2024mipro}.
+\gepa{} combines reflective mutation from execution traces with per-instance Pareto selection of candidates.
+It reports gains over GRPO-based reinforcement learning with up to $35\times$ fewer rollouts~\citep{agrawal2026gepa}.
+Later work extends this paradigm to groups of prompts with consensus voting~\citep{li2026cevolve}, to optimization without ground-truth labels~\citep{xiang2025spo}, and to self-referential optimization of the prompt agent itself~\citep{tao2026sepo}.
+TextReg shows that feedback-driven optimizers produce longer prompts that overfit the training distribution and proposes regularizing the text update~\citep{fu2026textreg}.
+\method{} keeps the \gepa{} search and changes two inputs to it: the content of the feedback and the composition of the training minibatches.
+
+\paragraph{Self-evolving agents and experience reuse.}
+Self-evolving agents improve their prompts, memory, skills, tools, or code from experience~\citep{gao2025survey}.
+Reflexion stores verbal self-reflections in an episodic memory~\citep{shinn2023reflexion}, and Self-Refine iterates on a single output with self-feedback~\citep{madaan2023selfrefine}.
+These methods benefit from an external correctness signal, since intrinsic self-correction often fails on reasoning tasks~\citep{huang2024cannot}.
+ACE maintains an evolving playbook of strategies through generation, reflection, and curation~\citep{zhang2026ace}.
+SCOPE evolves agent prompts from execution traces~\citep{pei2025scope}.
+MemAPO keeps a dual memory of successful templates and recurring error patterns for prompt optimization~\citep{liang2026memapo}.
+DIVE evolves populations of natural-language skills from verifier-labeled experience and selects a complementary set~\citep{xiong2026dive}.
+The Darwin G\"odel Machine evolves an agent's own code with an archive of variants~\citep{zhang2025dgm}.
+Like MemAPO, \method{} represents failures explicitly.
+It differs in using each diagnosed failure for two purposes: as feedback for the immediate revision, and as a seed for new training data.
+
+\paragraph{Error localization in reasoning.}
+Process supervision labels the correctness of individual reasoning steps~\citep{lightman2024verify}.
+ProcessBench evaluates whether models can identify the earliest erroneous step in a mathematical solution~\citep{zheng2025processbench}.
+Our diagnosis step is a lightweight, task-specific form of this idea.
+It uses no trained process reward model.
+Instead, it asks a language model to name the earliest discrepancy that the visible solution supports.
+It allows the model to abstain (partial or unknown), because an unsupported diagnosis could mislead the reflection model.
+
+\paragraph{Curriculum and targeted data synthesis.}
+Curriculum learning orders training examples to ease optimization~\citep{bengio2009curriculum}.
+Self-Instruct and Evol-Instruct synthesize instruction data with language models~\citep{wang2023selfinstruct,xu2024wizardlm}.
+LLM2LLM is closest to our synthesis step.
+It generates new training examples from the examples a student model answers incorrectly and uses them for fine-tuning~\citep{lee2024llm2llm}.
+LeMa fine-tunes on corrected mistakes~\citep{an2023lema}.
+TRACE evolves a benchmark itself: agents explore harder variants of existing tasks, and a variant is kept only if its trajectory can be reproduced and validated~\citep{guo2026trace}.
+We borrow its premise that synthesized tasks are useful only when their answers are validated.
+These methods update model weights.
+In \method{} the targeted data instead shapes the minibatches of a prompt optimizer, and the model weights stay frozen.
+This setting adds two requirements.
+First, each synthetic problem must be \emph{discriminative}: repeating the diagnosed mistake must change its answer, or a correct score tells the optimizer nothing about the weakness.
+Second, the exposure policy must keep synthetic problems from displacing the original data distribution.
+
+\paragraph{LLMs for optimization modeling.}
+Translating natural-language problems into mathematical programs has been studied since NL4Opt~\citep{ramamonjison2023nl4opt}.
+Prompting and multi-agent approaches include Chain-of-Experts~\citep{xiao2024chainofexperts} and OptiMUS~\citep{ahmaditeshnizi2024optimus}.
+Training-based approaches include ORLM, which introduced the IndustryOR benchmark~\citep{huang2024orlm}, and LLMOPT, which defines a five-element formulation (sets, parameters, variables, objective, constraints) and learns to produce it~\citep{jiang2025llmopt}.
+OptiMind uses class-based error analysis to clean training data and to provide class-specific hints at inference time.
+It also releases corrected versions of several benchmarks, including the IndustryOR version we use~\citep{chen2025optimind}.
+Our diagnostic stages follow the structure of these formulations.
+Unlike OptiMind's hints, which are derived offline from human analysis, \method{} produces diagnoses and checks during the search and from the model's own failures.
+We use optimization modeling as a testbed because answers are exactly verifiable and errors decompose into recognizable stages.
+The method itself does not depend on a solver at inference time.

@@ -17,7 +17,8 @@ DecompEvolve/
 │   ├── icml/           # ICML 372문항, 그룹 설정, 고정 train/val/test 분할
 │   ├── industryor/     # 기존 IndustryOR CSV 85문항
 │   └── industryor_optimind/  # OptiMind 교정판 99문항, 정수 라벨 85문항 중 84문항 사용
-├── reports/
+├── reports/            # 팀원별 분석 보고서 (WJ/, SB/)
+├── paper/              # 논문 LaTeX 원고
 ├── scripts/            # 데이터 분할 및 Modal 실행
 ├── runs/               # 로컬 원본과 재개용 체크포인트
 ├── results/            # Git으로 공유하는 완료 결과

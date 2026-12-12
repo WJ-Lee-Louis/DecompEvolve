@@ -16,7 +16,7 @@ from .providers import create_client, evaluate_task, evaluate_wave, task_request
 PAUSED = 75
 
 
-def main(argv=None, checkpoint=None, deadline=None):
+def main(argv=None, checkpoint=None, deadline=None, budget=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="experiments/api_baseline/configs/optimind_nano.json", help="Config JSON path, relative to the project root")
     parser.add_argument("--model", help="Override the model ID within the selected provider")
@@ -80,7 +80,9 @@ def main(argv=None, checkpoint=None, deadline=None):
         resume_spec = spec.copy()
         # Reconstruct historical path values while hashing the current evaluation inputs.
         previous_prompt = manifest.get("config", {}).get("prompt_file")
-        if config["prompt_file"] == "experiments/api_baseline/prompts/baseline.txt" and previous_prompt in (
+        if args.prompt_file and previous_prompt and manifest.get("request_template") == spec["request_template"]:
+            resume_spec["config"] = {**config, "prompt_file": previous_prompt}
+        elif config["prompt_file"] == "experiments/api_baseline/prompts/baseline.txt" and previous_prompt in (
             "prompts/baseline.txt", "experiments/baseline/prompts/baseline.txt",
         ):
             resume_spec["config"] = {**config, "prompt_file": previous_prompt}
@@ -100,6 +102,8 @@ def main(argv=None, checkpoint=None, deadline=None):
             parser.error("Invalid recorded IDs in resume directory")
     try:
         client = create_client(config)
+        if budget is not None:
+            client.budget = budget
     except ValueError as exc:
         parser.error(str(exc))
     if not args.resume:

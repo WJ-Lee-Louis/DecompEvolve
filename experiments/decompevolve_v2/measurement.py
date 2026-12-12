@@ -139,10 +139,13 @@ class Audit:
         return r
 
     def reflect(self, key, role, prompt):
+        config = self.spec["reflection"]
+        if role == "audit_diagnosis":
+            config = self.spec.get("diagnosis", config)
         return self.call(
             key,
             role,
-            lambda: providers.reflect(self.critic, self.spec["reflection"], prompt),
+            lambda: providers.reflect(self.critic, config, prompt),
             prompt=prompt,
         )
 
@@ -163,7 +166,7 @@ class Audit:
             )
             if d["status"] == "label_conflict":
                 annotated = None
-            else:
+            elif d["status"] not in policy.DIAGNOSIS_FAILURES:
                 annotated["Feedback"] += "\nDiagnosis: " + json.dumps(d)
         return raw, annotated, attempt["correct"]
 

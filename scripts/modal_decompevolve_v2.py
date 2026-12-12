@@ -43,6 +43,7 @@ def run(
     resume: bool = False,
     condition: str = "full",
     author_model: str = "gpt-5.4",
+    max_api_usd: float | None = None,
 ):
     from experiments.api_baseline.evaluate import PAUSED
     from experiments.decompevolve_v2.optimize import main
@@ -65,6 +66,8 @@ def run(
         "--parallelism",
         str(parallelism),
     ]
+    if max_api_usd is not None:
+        args.extend(["--max-api-usd", str(max_api_usd)])
     if resume:
         args.append("--resume")
     try:
@@ -83,6 +86,7 @@ def run(
                 True,
                 condition,
                 author_model,
+                max_api_usd,
             ).object_id,
         )
     elif status:
@@ -137,7 +141,7 @@ def finish_finalists(run_id: str, search_call: str):
         try:
             call.get(timeout=60)
             break
-        except TimeoutError:
+        except (TimeoutError, modal.exception.ConnectionError):
             if monotonic() >= deadline:
                 return finish_finalists.spawn(run_id, search_call).object_id
     path = Path("/results") / run_id

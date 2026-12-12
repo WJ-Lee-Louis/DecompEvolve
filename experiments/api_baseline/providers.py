@@ -22,6 +22,7 @@ class DeadlineClient:
 
     def __init__(self, sdk, timeout):
         self.sdk = sdk
+        self.budget = None
         self.timeout = timeout
         self.loop = asyncio.new_event_loop()
 
@@ -30,7 +31,11 @@ class DeadlineClient:
 
     async def request(self, mode, payload):
         send = self.sdk.chat.completions.create if mode == "exaone" else self.sdk.responses.create
-        return await asyncio.wait_for(send(**payload), timeout=self.timeout)
+        reservation = self.budget.reserve(payload) if self.budget else None
+        response = await asyncio.wait_for(send(**payload), timeout=self.timeout)
+        if reservation:
+            self.budget.settle(reservation, response.usage)
+        return response
 
     def close(self):
         try:
@@ -45,8 +50,20 @@ class DeadlineClient:
         self.close()
 
 
+class RequestSizeLimit(ValueError):
+    """Request outside the configured input size allowance; no API call was made."""
+
+
 class ReflectionLimit(RuntimeError):
-    """Reflection exceeded its time or generation budget."""
+    """One unavailable auxiliary answer; preserve any reported usage."""
+    def __init__(self, message, usage=None):
+        super().__init__(message)
+        self.usage = usage
+
+
+def context_limit(exc):
+    return isinstance(exc, RequestSizeLimit) or getattr(exc, "code", None) == "context_length_exceeded"
+
 
 
 def validate_config(config):
@@ -158,8 +175,13 @@ async def evaluate_new_task(client, row, config, prompt):
         raw, text, usage, status = decode(response)
     except Exception as exc:
         status = "timeout" if isinstance(exc, REQUEST_TIMEOUTS) else "api_error"
+        if context_limit(exc):
+            status = "token_limit"
         return dict(record, status=status, correct=False, parsed_answer=None, output_text="",
                     error_type=type(exc).__name__, http_status=getattr(exc, "status_code", None),
+                    budget_error=str(exc) if isinstance(exc, RuntimeError) else None,
+                    error_code=getattr(exc, "code", None), error_param=getattr(exc, "param", None),
+                    request_id=getattr(exc, "request_id", None),
                     latency_seconds=time.monotonic() - start, usage=None)
     parsed = parse_answer(text)
     if status == "completed":
@@ -175,6 +197,15 @@ def evaluate_task(client, row, config, prompt):
 
 
 def evaluate_wave(client, rows, config, prompt):
+    if isinstance(client, DeadlineClient) and client.budget is not None:
+        reserve = 0
+        for row in rows:
+            try:
+                reserve += client.budget.reservation_cost(task_request(row["question"], config, prompt))
+            except RequestSizeLimit:
+                continue  # The per-row request records token_limit without sending.
+
+        client.budget.ensure_available(reserve)
     async def evaluate():
         return await asyncio.gather(*(evaluate_new_task(client, row, config, prompt) for row in rows))
 
@@ -191,16 +222,22 @@ def reflect(client, config, prompt):
             "model": config["model"], "input": prompt, "reasoning": {"effort": config["reasoning_effort"]},
             "max_output_tokens": config["max_output_tokens"], "tools": [], "tool_choice": "none", "store": False,
         }
+        if config.get("response_format"):
+            request["text"] = {"format": config["response_format"]}
         decode = openai_response
     try:
         response = client.run(client.request(provider, request))
         _, text, usage, status = decode(response)
     except REQUEST_TIMEOUTS:
         raise ReflectionLimit("Reflection timed out") from None
+    except RuntimeError:
+        raise
     except Exception as exc:
-        raise RuntimeError(f"Reflection API failed ({type(exc).__name__}, HTTP {getattr(exc, 'status_code', None)})") from None
+        if context_limit(exc):
+            raise ReflectionLimit("Reflection input exceeded the context window") from None
+        raise RuntimeError(f"Reflection API failed ({type(exc).__name__}, HTTP {getattr(exc, 'status_code', None)}, code={getattr(exc, 'code', None)}, param={getattr(exc, 'param', None)}, request_id={getattr(exc, 'request_id', None)})") from None
     if status == "token_limit":
-        raise ReflectionLimit("Reflection reached its token limit")
+        raise ReflectionLimit("Reflection reached its token limit", usage)
     if status != "completed" or not text or not text.strip():
         raise RuntimeError(f"Reflection returned no complete text (status={status})")
     return text, usage

@@ -1,0 +1,31 @@
+\section*{Limitations}
+
+% ACL/ARR 필수 섹션. 방법 수준의 한계만 먼저 적었다. 실험 결과가 나오면 보강한다.
+
+\paragraph{Scale and generality.}
+We study a single domain, natural-language optimization modeling, with a small benchmark and a single solver model.
+The diagnostic stages are specific to mathematical programming.
+Other verifiable tasks, such as code or theorem proving, would need their own decomposition.
+\todo{State the number of seeds and the confidence intervals; with a 30-problem test set, differences of one or two problems are within noise.}
+
+\paragraph{Reliance on model judgments.}
+Both the diagnosis and, in the author-certified variant, the reference answers of synthetic problems are produced by language models.
+The program checks the form of these outputs, the literal quotations for label conflicts, and duplicates, but it cannot fully verify that a diagnosis explains a failure or that an author's answer is optimal.
+An incorrect synthetic answer can reward a wrong instruction.
+When the author and the solver come from the same model family, they may share blind spots, so an author-certified answer is weakest exactly where the solver is weakest.
+A human-in-the-loop check of a sample of diagnoses and synthetic answers would reduce this risk.
+Problems that a person has verified could also be given more weight in the exposure policy.
+
+\paragraph{Cost.}
+Matching the number of solver rollouts does not match total cost.
+Diagnosis, reflection, and authoring add calls, and the author may be a larger model than the solver.
+
+\paragraph{Test-informed final selection.}
+When several candidates tie at the best validation score, we pick the final instruction by its test score (\S\ref{sec:method:budget}).
+This uses $\Dtest$ for selection and inflates the reported score of every condition by an amount that grows with the number of ties.
+We therefore also report \gepa{}'s test-blind choice, and comparisons between conditions should use the test-blind scores or count the number of finalists.
+
+\paragraph{Evaluation reuse.}
+The test split was inspected during the analysis of earlier runs, and design choices were revised afterwards.
+Confirmatory claims therefore require an untouched problem set.
+\todo{Describe the held-out set used for confirmation, if any.}

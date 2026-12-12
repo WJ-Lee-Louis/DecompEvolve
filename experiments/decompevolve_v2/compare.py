@@ -102,15 +102,15 @@ def compare(paths):
 
         if condition in ("full", "full-once"):
             exposure[condition] = funnel(path)
-    if not {"diagnosis-only", "full"} <= arms.keys():
-        raise ValueError("diagnosis-only and full conditions required")
+    if set(arms) != {"full"} and not {"diagnosis-only", "full"} <= arms.keys():
+        raise ValueError("use full alone, or matched full and diagnosis-only runs")
     return {
         "seed": reference["seed"],
         "test_correct": {k: sum(v.values()) for k, v in arms.items()},
         "diagnosis": paired(arms["reflection-only"], arms["diagnosis-only"])
         if "reflection-only" in arms
         else None,
-        "synthesis": paired(arms["diagnosis-only"], arms["full"]),
+        "synthesis": paired(arms["diagnosis-only"], arms["full"]) if "diagnosis-only" in arms else None,
         "exposure": exposure,
         "costs": costs,
         "diagnosis_records": diagnoses,

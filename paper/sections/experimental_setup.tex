@@ -1,0 +1,62 @@
+\section{Experimental Setup}\label{sec:setup}
+
+% Sources: README.md, data/industryor_optimind/splits/manifest.json,
+%          experiments/api_baseline/README.md, experiments/gepa/README.md,
+%          Notion [261013]/[261027]/[261124]/[261201] 회의록
+% 데이터 절은 확정된 정제·분할 과정만 적었다. 조건·예산·모델은 최종 실험이 정해지면 채운다.
+
+\subsection{Data}\label{sec:setup:data}
+
+We use IndustryOR~\citep{huang2024orlm}, a benchmark of optimization problems drawn from industrial settings.
+We chose it over simpler datasets because frontier models already solve most problems in easier LP collections, which leaves little room for prompt optimization.
+The original IndustryOR contains labeling errors, so we start from the corrected and classified release of OptiMind~\citep{chen2025optimind}, which has 99 problems.
+Production planning is the largest problem class, followed by profit maximization or cost minimization, lot sizing, and knapsack problems.
+
+The verifier compares a single integer, so we keep the 85 problems whose reference objective value is an integer.
+We then exclude one more problem because its continuous optimum is $36{,}288{,}567.037\ldots$ while its label is the rounded value $36{,}288{,}567$.
+This leaves 84 problems.
+Integer labels do not imply integer decision variables, and the output contract forbids rounding a non-integer optimum to fit the format.
+
+Some problems are near-duplicates, for example variants of the same cyclic staffing problem that share a demand vector, or investment problems with the same four options.
+We group such problems with a lexical heuristic followed by manual review, which yields 75 groups, and assign each group to a single split.
+Within this constraint, problems are stratified by the difficulty label (Easy, Medium, Hard), which gives the split in Table~\ref{tab:split}.
+After the split was fixed, one Medium training problem was moved to the test set, chosen at random among problems that do not belong to a multi-problem group, to keep the test set at 30 problems.
+\todo{State the source of the difficulty labels.}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Split & Easy & Medium & Hard & Total \\
+\midrule
+$\Dtrain$ & 16 & 14 & 4 & 34 \\
+$\Dval$ & 9 & 8 & 3 & 20 \\
+$\Dtest$ & 11 & 15 & 4 & 30 \\
+\bottomrule
+\end{tabular}
+\caption{OptiMind-corrected IndustryOR split (seed 42). Near-duplicate groups never cross splits.}
+\label{tab:split}
+\end{table}
+
+$\Dtrain$ provides feedback and is the only source for synthesis.
+$\Dval$ ranks candidates.
+$\Dtest$ is held out until the final instruction is fixed.
+Accuracy measures agreement with the dataset's reference values, which may still contain errors.
+
+\subsection{Models, Conditions, and Budget}\label{sec:setup:conditions}
+
+% Sources: experiments/decompevolve_v2/optimize.py, scripts/modal_decompevolve_v2.py, configs/optimind_nano.json
+\paragraph{Models.}
+The solver is \texttt{gpt-5.4-nano} with medium reasoning effort, a limit of 65{,}536 output tokens, and a timeout of 900\,s per problem.
+Diagnosis uses the same model with low reasoning effort (8{,}192 tokens, 120\,s), and mutation uses the same model with medium effort (8{,}192 tokens, 60\,s).
+The author is \texttt{gpt-5.4} with medium effort (16{,}384 tokens, 180\,s per call) with a cap of 300{,}000 authoring tokens per run.
+The solver receives the instruction $\pi\oplus\kappa$ as the system message and the problem as the user message, without tools.
+
+\paragraph{Conditions and budget.}
+We run the five conditions of \S\ref{sec:method:ablation}.
+Every optimized condition uses the seed instruction $\pi_0$, the output contract $\kappa$, minibatches of $b=3$ (one per difficulty level), merge disabled, a budget of $B=1{,}800$ solver rollouts, random seed 42, and four parallel solver calls.
+With 20 validation rollouts for the seed and at most 26 per iteration, this allows up to 68 iterations.
+Final test evaluation of the validation finalists is outside $B$.
+Each run records the code hash, the data manifest, and all prompts, so conditions can be checked to come from the same code version.
+\todo{Number of seeds per condition; total API cost per condition.}

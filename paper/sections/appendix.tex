@@ -1,0 +1,141 @@
+\section{Design History and Preliminary Observations}\label{app:history}
+
+% Sources: reports/WJ/DecompEvolve_동작구조와_제어알고리즘.html (V1 설계),
+%          reports/WJ/261128_DecompEvolve_조정필요성분석.html (V1 1,200회 실행 분석),
+%          reports/WJ/261130_DecompEvolve_계보분석.html (V1 1,800회 연장),
+%          reports/WJ/261127_합성문항_품질검토.md, reports/WJ/261127_합성문항_노출정책_실험메모.md,
+%          Notion [261109] DecompEvolve Overview, [261013]/[261027] 회의록
+% 아래 수치는 V1, seed 42, 단일 실행의 기록이다. 주 결과가 아니라 설계 변경의 근거로만 쓴다.
+
+The method in \S\ref{sec:method} is the second version of \method{}.
+This appendix describes the first version (V1) and the observations from one V1 run that motivated each change.
+All numbers come from a single run with seed 42, \texttt{gpt-5.4-nano} as solver, diagnosis, reflection, and author model, and a budget of 1{,}200 rollouts.
+They are reported as design evidence, not as results.
+
+\subsection{The First Version}
+
+\paragraph{Diagnosis.}
+V1 required the diagnosis to quote one span from the public solution and one from the problem statement, and the program checked that both spans occurred verbatim.
+It also had to name a \emph{practice skill} from a closed list before synthesis was allowed.
+
+\paragraph{Synthesis.}
+V1 registered five mistake types, each with a program transformation $T_e$ (Table~\ref{tab:v1-skills}).
+The author model proposed a bounded LP or IP with exactly two decision variables.
+The program rendered the problem text from that model, applied $T_e$, and enumerated vertices (LP) or lattice points (IP) to compute $z^\star(P)$ and $z^\star(T_e(P))$ exactly.
+A variant was accepted only if $z^\star(P)$ was a positive integer different from $z^\star(T_e(P))$.
+Each slot allowed one proposal and one revision with the rejection reason, and authoring had a cap of 300{,}000 tokens per run.
+In a pilot on two training problems with injected mistakes, three author calls used 7{,}467 tokens.
+One request produced a variant with $z^\star(P)=13$ and $z^\star(T_e(P))=25$, which an independent HiGHS integer solve confirmed.
+The other request was rejected because the mistake did not change the answer even after revision.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}p{0.42\columnwidth}p{0.48\columnwidth}@{}}
+\toprule
+Mistake type (stage) & Acceptance test on the variant \\
+\midrule
+Hours-to-minutes conversion omitted (units) & Leaving hours unconverted changes the optimum \\
+Integer variable relaxed (domain) & LP relaxation and integer optimum differ \\
+Revenue maximized instead of net profit (objective) & Revenue-optimal plan scores differently from the net-profit optimum \\
+Proportionality constraint dropped (constraints) & Removing the constraint changes the optimum \\
+Single-product plan taken as optimal (optimality) & A mixed plan strictly beats every single-product plan \\
+\bottomrule
+\end{tabular}
+\caption{Mistake types with a program transformation in V1. Diagnoses outside this list were used for reflection only.}
+\label{tab:v1-skills}
+\end{table}
+
+\paragraph{Exposure and difficulty.}
+A verified variant replaced one slot in the very next minibatch.
+Each (source problem, stage) pair had a difficulty level in $\{1,2,3\}$ that started at~2 (Medium).
+The level rose by one after the parent solved the previous variant and fell by one after it failed.
+A pair stopped after three variants, or once the next level would fall outside $\{1,2,3\}$.
+Pairs with fewer variants and more frequent diagnoses were served first.
+The levels described what the author was asked to produce: one isolated mechanism, one additional interacting choice, or a relation that must be derived indirectly.
+They were a hypothesis about difficulty, not a measured one.
+
+\subsection{Observations and the Changes They Motivated}
+
+\paragraph{Quotation requirements suppressed diagnoses.}
+Of 87 diagnosis records, 71 (81.6\%) were \emph{unknown}.
+Of the rest, 8 were format errors, 4 were at the constraint stage, 2 at optimality, 1 at the variable domain, and 1 at arithmetic.
+Many real discrepancies can be shown only by a computation, such as substituting the reported plan into a constraint or recomputing a total, and a computation cannot be quoted.
+V2 therefore asks for evidence in the form of a concrete comparison.
+It adds the \emph{partial} status for discrepancies whose cause is ambiguous.
+It keeps literal quotations only for \emph{label\_conflict}, the one status that removes data.
+
+\paragraph{Two-variable variants were often too easy.}
+Of 21 authoring attempts, 7 variants were accepted, and 6 were rejected because the mistake did not change the answer.
+The parent solved 6 of the 7 accepted variants on first sight.
+In 4 of these iterations the whole minibatch was solved, so no mutation took place.
+All 7 variants were maximization problems.
+Reducing a source to two variables often removed the interaction that had caused the error, for example a multi-period inventory balance or a staffing requirement that wraps around midnight.
+V2 asks the author to preserve the source's structure and scale.
+Since a general structure can no longer be enumerated exactly, the author certifies its own answer (\S\ref{sec:method:synthesis}).
+
+\paragraph{A variant can reveal a different weakness.}
+One accepted variant targeted a missed mixed optimum, using batteries $b$ and solar panels $s$:
+maximize $2b+5s$ subject to $b,s\le 12$, $b+s\ge 12$, $2b+s\le 23$, and $b\le 2s$.
+Its optimum is 70 at $(5,12)$, while the best single-product plan gives 60, so the variant is discriminative.
+The parent answered 82.
+Its diagnosis did not point to a missed mixed plan.
+It found that the solver had transcribed $2b+s\le 23$ as $b+s\le 23$, dropping the battery's coefficient.
+The child added the check ``do not reuse one resource's per-unit coefficients for another resource'' and answered 70.
+The minibatch score rose from 1/3 to 2/3, so the child was accepted.
+Its validation score, however, fell from 13/20 to 11/20.
+The case shows why repairing a practice problem must be distinguished from transfer to original problems.
+It motivated the paired transfer test (\S\ref{sec:method:ablation}) and the count of children accepted only because of a synthetic point (\S\ref{sec:method:exposure}).
+
+\paragraph{Immediate exposure tied a variant to one parent.}
+In V1 a variant was used in the iteration in which it was generated and never again, so only the parent sampled in that iteration ever solved it.
+The difficulty level of the next variant was also updated from that single parent's answer.
+We planned to compare this with a pool from which variants can be drawn again by other candidates.
+A uniform draw over all stored problems is the natural pool policy.
+With 34 originals and one variant, that variant appears in a three-problem batch with probability about 8.6\%.
+As variants accumulate, however, a source that keeps producing variants gains batch slots in proportion to its number of variants and can crowd out the originals.
+V2 keeps verified variants in a persistent pool, draws them under the source-balanced policy of Eq.~\eqref{eq:exposure}, and drops the adaptive difficulty ladder.
+The \emph{once} policy is retained so that the two policies can be compared directly.
+
+\paragraph{Minibatch coincidences became rules.}
+The overgeneralized ``almost always maximize profit'' instruction discussed in \S\ref{sec:intro} came from a minibatch of three profit-maximization problems without any synthetic item.
+The question in one of them asked for a number of product types, while its reference value was the maximum profit.
+The parent had computed that profit correctly in its trace and then answered the count, as the question asked.
+V1's diagnosis returned \emph{unknown} for this item.
+These observations led to two V2 changes: the \emph{label\_conflict} status, and the mutation-prompt constraint against inferring dataset-wide conventions from minibatch frequency (\S\ref{sec:method:reflection}).
+
+\paragraph{Selection among tied candidates.}
+Two candidates reached the same best validation score of 16/20 but solved different validation problems.
+\gepa{}'s rule returned the earlier one, which scored 22/30 on the test set.
+A post-hoc test evaluation of the other gave 26/30.
+Continuing the same run to 1{,}800 rollouts produced a child of the second candidate that solved all 17 validation problems solved by any candidate, and it was selected with 26/30.
+Validation sets of 20 problems leave many ties, so the tie-breaking rule matters. V2 therefore evaluates every validation finalist on the test set and reports both its own choice and \gepa{}'s test-blind choice (\S\ref{sec:method:budget}).
+
+\paragraph{A diagnosis that became a conditional rule.}
+One V1 case shows the intended path from diagnosis to instruction.
+A training problem stated that a training program lasts two weeks, but the solver also removed trainees who started in week~1 from the workforce in week~3.
+The diagnosis set the stated duration against the week-3 calculation and asked for the available workforce to be recounted week by week.
+The next child instruction contained the rule ``a trainee who starts in week $t$ leaves production in weeks $t$ and $t{+}1$ and returns in week $t{+}2$''.
+The rule is specific to a mechanism, not to the instance's numbers, and it states when it applies; V2's mutation prompt asks for this form explicitly as the smallest conditional edit.
+
+\section{Additional Details}\label{app:details}
+
+% Sources: experiments/decompevolve_v2/policy.py (DIAGNOSE, AUTHOR, MUTATE)
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Role & Model (effort) & Tokens & Timeout \\
+\midrule
+Solver & gpt-5.4-nano (medium) & 65{,}536 & 900\,s \\
+Diagnosis & gpt-5.4-nano (low) & 8{,}192 & 120\,s \\
+Mutation & gpt-5.4-nano (medium) & 8{,}192 & 60\,s \\
+Author & gpt-5.4 (medium) & 16{,}384 & 180\,s \\
+\bottomrule
+\end{tabular}
+\caption{Per-role limits in V2. Authoring has a run-level cap of 300{,}000 tokens. Other settings: $B=1{,}800$, $b=3$, $p_{\max}=0.5$, cooldown $c=2$, early stop after five consecutive technical failures of one role, seed 42, four parallel solver calls.}
+\label{tab:hparams}
+\end{table}
+
+\todo{Full DIAGNOSE, AUTHOR, and MUTATE prompts from experiments/decompevolve\_v2/policy.py; synthetic item examples from the final runs.}

@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+
+% *ACL 공식 양식 (acl-org/acl-style-files, 2026-06-29 커밋 d5adc82).
+% review: 익명·줄번호 심사본 / preprint: 저자명 공개본 / final: 카메라레디
+% acl.sty 가 geometry, natbib, hyperref, xcolor 를 불러오고 참고문헌 스타일(acl_natbib)도 지정한다.
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\graphicspath{{figures/}}
+
+% 초안 작성용 메모 매크로. 투고 전 \renewcommand{\todo}[1]{} 로 끈다.
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% 표기 매크로
+\newcommand{\method}{\textsc{DecompEvolve}}
+\newcommand{\gepa}{\textsc{GEPA}}
+\newcommand{\Dtrain}{\mathcal{D}_{\text{train}}}
+\newcommand{\Dval}{\mathcal{D}_{\text{val}}}
+\newcommand{\Dtest}{\mathcal{D}_{\text{test}}}
+\newcommand{\Dsyn}{\mathcal{S}}
+
+\title{DecompEvolve: Failure-Guided Subproblem Synthesis for\\Self-Evolving Prompt Optimization Agents}
+
+% review 옵션에서는 저자 정보가 자동으로 가려진다.
+\author{Author names \\
+  Affiliation \\
+  \texttt{email@domain}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/method}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusion}
+
+% ACL/ARR 필수 섹션. 페이지 제한에 포함되지 않으며, 없으면 심사 없이 탈락한다.
+\input{sections/limitations}
+
+\bibliography{references}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

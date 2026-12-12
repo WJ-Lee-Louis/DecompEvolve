@@ -80,10 +80,92 @@ class V2Tests(unittest.TestCase):
         self.assertFalse(partial["modelable"])
         d.update(evidence="")
         self.assertEqual(
-            policy.diagnosis(r, lambda _: json.dumps(d))["status"], "unknown"
+            policy.diagnosis(r, lambda _: json.dumps(d))["status"], "invalid_diagnosis"
         )
         with self.assertRaises(ValueError):
             policy.diagnosis(dict(r, split="val"), lambda _: None)
+
+    def test_health_tracks_actual_calls_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            monitor = runner.CallHealth(path)
+            self.assertIsNone(monitor.reason())
+            for _ in range(6):
+                runner.common.append_log(path / "synthesis_decisions.jsonl", {"reason": "author declined: unsuitable"})
+            for _ in range(4):
+                runner.common.append_log(path / "diagnoses.jsonl", {"diagnosis": {"status": "diagnosis_limit"}})
+            self.assertIsNone(monitor.reason())
+            self.assertIsNone(monitor.reason())
+            runner.common.append_log(path / "diagnoses.jsonl", {"diagnosis": {"status": "unknown"}})
+            for _ in range(5):
+                runner.common.append_log(path / "diagnoses.jsonl", {"diagnosis": {"status": "invalid_diagnosis"}})
+            self.assertIn("5 consecutive", monitor.reason())
+
+    def test_no_dollar_cap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = runner.spending.RunBudget(Path(tmp), None)
+            ledger.ensure_available(1000)
+            self.assertIsNone(runner.search_budget_reason(ledger, {}, None, 20))
+
+    def test_budget_preserves_all_tied_finalists_before_a_new_iteration(self):
+        from types import SimpleNamespace
+        nano = dict(model="gpt-5.4-nano", max_output_tokens=65536)
+        spec = dict(condition="full", task=nano, diagnosis=nano, reflection=nano,
+                    author=dict(model="gpt-5.4", max_output_tokens=16384), split_ids={"test": list(range(30))})
+        ledger = SimpleNamespace(charged=2, limit=22)
+        state = SimpleNamespace(program_full_scores_val_set=[0.65, 0.8])
+        self.assertIsNone(runner.search_budget_reason(ledger, spec, state, 20))
+        state.program_full_scores_val_set += [0.8, 0.8, 0.8]
+        self.assertIsNotNone(runner.search_budget_reason(ledger, spec, state, 20))
+
+    def test_responses_wire_schema_and_spending_reservations(self):
+        import httpx
+        from openai import AsyncOpenAI
+
+        requests = []
+        def transport(req):
+            payload = json.loads(req.content)
+            requests.append(payload)
+            fmt = payload["text"]["format"]
+            self.assertTrue(fmt["strict"])
+            schema = fmt["schema"]
+            self.assertFalse(schema["additionalProperties"])
+            self.assertEqual(set(schema["required"]), set(schema["properties"]))
+            answer = (
+                {"status": "partial", "condition": "cost of allocation", "stage": "total cost",
+                 "mechanism": "intermediate arithmetic unknown", "evidence": "allocation implies 22",
+                 "check": "recompute the total", "modelable": False}
+                if fmt["name"] == "diagnosis" else {"question": "Variant?", "answer": 22, "decline": ""}
+            )
+            return httpx.Response(200, json={
+                "id": "resp_offline", "object": "response", "status": "completed",
+                "output": [{"type": "message", "role": "assistant", "status": "completed",
+                            "content": [{"type": "output_text", "text": json.dumps(answer), "annotations": []}]}],
+                "usage": {"input_tokens": 200, "output_tokens": 100, "total_tokens": 300},
+            })
+        sdk = AsyncOpenAI(api_key="offline", http_client=httpx.AsyncClient(transport=httpx.MockTransport(transport)))
+        with tempfile.TemporaryDirectory() as tmp, runner.providers.DeadlineClient(sdk, 2) as client:
+            path = Path(tmp)
+            ledger = runner.spending.RunBudget(path, 1)
+            client.budget = ledger
+            config = {"provider": "openai", "model": "gpt-5.4-nano", "reasoning_effort": "low",
+                      "max_output_tokens": 8192, "response_format": policy.DIAGNOSIS_FORMAT}
+            record = {"split": "train", "status": "incorrect", "question": "Minimize cost.",
+                      "output_text": "Two allocations cost 25.\nAnswer: 25", "parsed_answer": 25, "expected_answer": 22}
+            ask = lambda prompt: runner.providers.reflect(client, config, prompt)[0]
+            self.assertEqual(policy.diagnosis(record, ask)["status"], "partial")
+            config.update(model="gpt-5.4", response_format=policy.AUTHOR_FORMAT)
+            author = policy.Author(path, lambda prompt: runner.providers.reflect(client, config, prompt), 100000)
+            q, cert = author.generate("test", {"question": "Original?", "difficulty": "Easy"}, {}, set())
+            self.assertEqual((q, cert["answer"]), ("Variant?", 22))
+            self.assertEqual([r["text"]["format"]["name"] for r in requests], ["diagnosis", "variant"])
+            self.assertAlmostEqual(ledger.charged, (200*.2 + 100*1.25 + 200*2.5 + 100*15)/1e6)
+            # An interrupted call keeps its reservation across process restart.
+            ledger.reserve(requests[-1])
+            client.budget = runner.spending.RunBudget(path, ledger.charged + .001)
+            with self.assertRaisesRegex(RuntimeError, "budget exhausted"):
+                runner.providers.reflect(client, config, "would exceed the allowance")
+            self.assertEqual(len(requests), 2)
 
     def test_answer_only_mistake_requests_a_check_without_a_diagnosis_call(self):
         ask = MagicMock()
@@ -103,7 +185,7 @@ class V2Tests(unittest.TestCase):
                 "best_idx": 1, "val_aggregate_scores": [0.5, 0.8, 0.8, 0.8],
                 "candidates": [{"instructions": text} for text in prompts],
             })
-            runner.write_json(path / "manifest.json", {"parallelism": 4, "split_ids": {"test": [4, 8]}})
+            runner.write_json(path / "manifest.json", {"parallelism": 4, "max_api_usd": 1, "split_ids": {"test": [4, 8]}})
             (path / "best_prompt.txt").write_text("first\n")
             def evaluate_node(opts, **kwargs):
                 test = Path(opts[opts.index("--run-dir") + 1])
@@ -216,7 +298,7 @@ class V2Tests(unittest.TestCase):
                 patch.object(runner.providers, "reflect", side_effect=reflect)
             )
             stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
-            args = ["--run-dir", str(path), "--max-metric-calls", "108"]
+            args = ["--max-api-usd", "75", "--run-dir", str(path), "--max-metric-calls", "108"]
             with patch.object(
                 runner,
                 "monotonic",
@@ -248,6 +330,7 @@ class V2Tests(unittest.TestCase):
                 self.assertEqual(
                     runner.main(
                         [
+                            "--max-api-usd", "75",
                             "--run-dir",
                             str(control),
                             "--condition",
@@ -266,11 +349,32 @@ class V2Tests(unittest.TestCase):
                     condition != "reflection-only",
                 )
 
+            # Inject both limit types on the normal GEPA entry point, including
+            # a failed author call followed by a successful later opportunity.
+            limited = Path(directory) / "limited"
+            missed = set()
+            def reflect_with_limits(client, config, prompt):
+                for role, start in (("diagnosis", policy.DIAGNOSE), ("mutation", policy.MUTATE),
+                                    ("author", policy.AUTHOR)):
+                    if role not in missed and prompt.startswith(start):
+                        missed.add(role)
+                        raise runner.providers.ReflectionLimit(
+                            "Reflection timed out" if role == "mutation" else "Reflection reached its token limit"
+                        )
+                return reflect(client, config, prompt)
+            with patch.object(runner.providers, "reflect", side_effect=reflect_with_limits):
+                self.assertEqual(runner.main(["--run-dir", str(limited), "--max-api-usd", "75",
+                                               "--max-metric-calls", "180"]), 0)
+            self.assertEqual(missed, {"diagnosis", "mutation", "author"})
+            self.assertTrue((limited / "final_selection.json").is_file())
+            self.assertTrue((limited / "synthetic.jsonl").is_file())
+
             diag = Path(directory) / "diagnosis-only"
             once = Path(directory) / "full-once"
             report = compare.compare(
                 [path, diag, Path(directory) / "reflection-only", once]
             )
+            self.assertIsNone(compare.compare([path])["synthesis"])
             synthesis_only = compare.compare([diag, path])
             self.assertEqual(synthesis_only["synthesis"], report["synthesis"])
             self.assertIsNone(synthesis_only["diagnosis"])
