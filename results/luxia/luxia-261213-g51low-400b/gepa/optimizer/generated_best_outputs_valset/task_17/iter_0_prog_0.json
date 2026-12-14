@@ -1,0 +1,67 @@
+{
+    "index": 89,
+    "question": "A store wants to clear out 200 shirts and 100 pairs of pants from last season. They decide to introduce two promotional packages, A and B. Package A includes one shirt and two pairs of pants, priced at \u00a330. Package B includes three shirts and one pair of pants, priced at \u00a350. The store does not want to sell fewer than 20 A packages and 10 B packages. How many of each package do they need to sell to maximize the revenue from the promotion?\n\nTry to establish a model for this problem.",
+    "expected_answer": 3600,
+    "status": "format_error",
+    "correct": false,
+    "parsed_answer": null,
+    "output_text": "Let  \nx = number of A packages sold  \ny = number of B packages sold  \n\nObjective (maximize revenue):  \nMaximize  \nR = 30x + 50y  \n\nSubject to inventory limits:\n\n- Shirts: each A uses 1, each B uses 3, and at most 200 shirts are available:  \n  x + 3y \u2264 200  \n\n- Pants: each A uses 2, each B uses 1, and at most 100 pairs of pants are available:  \n  2x + y \u2264 100  \n\nMinimum promotion requirements:\n\n- At least 20 A packages:  \n  x \u2265 20  \n\n- At least 10 B packages:  \n  y \u2265 10  \n\nAnd of course:  \nx \u2265 0, y \u2265 0  \n\nSolve the linear program by checking the corner points of the feasible region.\n\nIntersection of the two inventory constraints:\n2x + y = 100  \nx + 3y = 200  \n\nFrom the first: y = 100 \u2212 2x  \nSubstitute into the second:  \nx + 3(100 \u2212 2x) = 200  \nx + 300 \u2212 6x = 200  \n\u22125x = \u2212100 \u2192 x = 20  \nThen y = 100 \u2212 2(20) = 60  \n\nThis point (20, 60) respects the minimums x \u2265 20 and y \u2265 10, so it is feasible.\n\nCheck revenue at all relevant corner points:\n\n- (x, y) = (20, 10): R = 30\u00b720 + 50\u00b710 = 600 + 500 = 1100  \n- (x, y) = (45, 10): from 2x + y = 100 with y = 10 \u21d2 x = 45;  \n  R = 30\u00b745 + 50\u00b710 = 1350 + 500 = 1850  \n- (x, y) = (20, 60): intersection of inventory constraints;  \n  R = 30\u00b720 + 50\u00b760 = 600 + 3000 = 3600  \n\nThe maximum revenue occurs at (x, y) = (20, 60).\n\nSo the store should sell 20 A packages and 60 B packages.\n\nAnswer: 20 60",
+    "response": {
+        "id": "chatcmpl-Eubfm3TyRzhOhqkkv369DeeQbconJ",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let  \nx = number of A packages sold  \ny = number of B packages sold  \n\nObjective (maximize revenue):  \nMaximize  \nR = 30x + 50y  \n\nSubject to inventory limits:\n\n- Shirts: each A uses 1, each B uses 3, and at most 200 shirts are available:  \n  x + 3y \u2264 200  \n\n- Pants: each A uses 2, each B uses 1, and at most 100 pairs of pants are available:  \n  2x + y \u2264 100  \n\nMinimum promotion requirements:\n\n- At least 20 A packages:  \n  x \u2265 20  \n\n- At least 10 B packages:  \n  y \u2265 10  \n\nAnd of course:  \nx \u2265 0, y \u2265 0  \n\nSolve the linear program by checking the corner points of the feasible region.\n\nIntersection of the two inventory constraints:\n2x + y = 100  \nx + 3y = 200  \n\nFrom the first: y = 100 \u2212 2x  \nSubstitute into the second:  \nx + 3(100 \u2212 2x) = 200  \nx + 300 \u2212 6x = 200  \n\u22125x = \u2212100 \u2192 x = 20  \nThen y = 100 \u2212 2(20) = 60  \n\nThis point (20, 60) respects the minimums x \u2265 20 and y \u2265 10, so it is feasible.\n\nCheck revenue at all relevant corner points:\n\n- (x, y) = (20, 10): R = 30\u00b720 + 50\u00b710 = 600 + 500 = 1100  \n- (x, y) = (45, 10): from 2x + y = 100 with y = 10 \u21d2 x = 45;  \n  R = 30\u00b745 + 50\u00b710 = 1350 + 500 = 1850  \n- (x, y) = (20, 60): intersection of inventory constraints;  \n  R = 30\u00b720 + 50\u00b760 = 600 + 3000 = 3600  \n\nThe maximum revenue occurs at (x, y) = (20, 60).\n\nSo the store should sell 20 A packages and 60 B packages.\n\nAnswer: 20 60",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159890,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1329,
+            "prompt_tokens": 175,
+            "total_tokens": 1504,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 836,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 175,
+        "output_tokens": 1329,
+        "total_tokens": 1504,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 836
+        }
+    },
+    "latency_seconds": 19.705363049,
+    "split": "val",
+    "difficulty": "Medium",
+    "stage": "seed_validation"
+}

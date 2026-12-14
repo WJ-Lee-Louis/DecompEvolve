@@ -1,0 +1,15 @@
+{
+  "source_run": "luxia-261213-g51low-400b/v2",
+  "source_calls": 396,
+  "previous_limit": 400,
+  "new_limit": 600,
+  "max_api_usd": 50.0,
+  "archived": [
+    "best_prompt.txt",
+    "final_best_prompt.txt",
+    "final_selection.json",
+    "finalists",
+    "optimization.json",
+    "test"
+  ]
+}

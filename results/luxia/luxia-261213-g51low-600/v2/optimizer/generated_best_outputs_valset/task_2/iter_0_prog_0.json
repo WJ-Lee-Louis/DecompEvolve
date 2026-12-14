@@ -1,0 +1,67 @@
+{
+    "index": 4,
+    "question": "A farmer needs to decide how many cows, sheep, and chickens to raise in order to achieve maximum profit. The farmer can sell cows, sheep, and chickens for $500, $200, and $8 each, respectively. The feed costs for each cow, sheep, and chicken are $100, $80, and $5, respectively. The profit is the difference between the selling price and the feed cost. Each cow, sheep, and chicken produces 10, 5, and 3 units of manure per day, respectively. Due to the limited time the farm staff has for cleaning the farm each day, they can handle up to 800 units of manure. Additionally, because of the limited farm size, the farmer can raise at most 50 chickens. Furthermore, the farmer must have at least 10 cows to meet customer demand. The farmer must also raise at least 20 sheep. Finally, the total number of animals cannot exceed 100.",
+    "expected_answer": 30400,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 30400,
+    "output_text": "Answer: 30400",
+    "response": {
+        "id": "chatcmpl-EubeC67A18F5gaLozeGSO3hhhqc6r",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Answer: 30400",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1041,
+            "prompt_tokens": 260,
+            "total_tokens": 1301,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1027,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 260,
+        "output_tokens": 1041,
+        "total_tokens": 1301,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1027
+        }
+    },
+    "latency_seconds": 21.642173102999998,
+    "split": "val",
+    "difficulty": "Easy",
+    "stage": "seed_validation"
+}

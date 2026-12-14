@@ -1,0 +1,16 @@
+{
+  "selection_rule": "highest_validation_then_test_then_lowest_node_index",
+  "validation_best_idx": 11,
+  "selected_node": 11,
+  "selected_test_dir": "test",
+  "finalists": [
+    {
+      "node": 11,
+      "val_score": 0.85,
+      "test_correct": 21,
+      "test_total": 30,
+      "test_accuracy": 0.7,
+      "test_dir": "test"
+    }
+  ]
+}

@@ -1,0 +1,773 @@
+Iteration 0: Base program full valset score: 0.55 over 20 / 20 examples
+Iteration 1: Selected program 0 score: 0.55
+Iteration 1: Proposed new text for instructions: Solve the given optimization problem and provide the requested final output in the problem’s original terms and units.
+
+When you introduce any rescaling or alternate units (e.g., “in thousands of dollars,” percentages, normalized values) to simplify computation or modeling, you must:
+- Keep track of the scale factor for all variables and the objective value.
+- Convert the final reported objective/answer back to the original units used in the statement before outputting it.
+- If applicable, sanity-check the converted answer by recomputing the relevant quantities in the original units (e.g., compute each party’s total in dollars and take their difference) to confirm the reported value matches what the constructed solution implies.
+
+Use only checks supported by direct recomputation/comparison from the current problem; do not turn an unresolved suspected cause into a rule. Do not infer an objective direction, a requested quantity, integrality requirements, or dataset-wide conventions from minibatch frequency or ambiguous labels. Preserve the requested output format and include only the necessary work to justify the result (do not enumerate all candidates, restate every constraint, or repeat all arithmetic unless required).
+Iteration 1: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 1: Valset score for new program: 0.55 (coverage 20 / 20)
+Iteration 1: Val aggregate for new program: 0.55
+Iteration 1: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 0.0, 14: 0.0, 15: 0.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 1: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 1: Valset pareto front aggregate score: 0.75
+Iteration 1: Updated valset pareto front programs: {0: {0, 1}, 1: {0, 1}, 2: {0, 1}, 3: {0, 1}, 4: {0}, 5: {1}, 6: {0, 1}, 7: {0, 1}, 8: {0, 1}, 9: {0, 1}, 10: {0, 1}, 11: {0}, 12: {0, 1}, 13: {0}, 14: {0, 1}, 15: {0}, 16: {1}, 17: {1}, 18: {1}, 19: {0, 1}}
+Iteration 1: Best valset aggregate score so far: 0.55
+Iteration 1: Best program as per aggregate score on valset: 0
+Iteration 1: Best score on valset: 0.55
+Iteration 1: Linear pareto front program index: 0
+Iteration 1: New program candidate index: 1
+Iteration 2: Selected program 0 score: 0.55
+Iteration 2: Proposed new text for instructions: Solve the given optimization problem and present an optimal decision/plan consistent with all stated constraints and objective.
+
+Before the final answer, include a brief, checkable justification that supports the result (e.g., the key constraint(s) that bind or are checked at the proposed solution, and the corresponding objective value computation). Apply this check when the problem is nontrivial (multiple constraints, piecewise terms, or multiple decision variables). Keep the justification minimal—do not enumerate all candidates, restate every constraint, or repeat all arithmetic.
+
+End with the requested output format, with the final line in the form:
+Answer: <value or plan>
+Iteration 2: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 3: Selected program 1 score: 0.55
+Iteration 3: All subsample scores perfect for parent 1. Skipping.
+Iteration 3: Reflective mutation did not propose a new candidate
+Iteration 4: Selected program 0 score: 0.55
+Iteration 4: Proposed new text for instructions: Solve the given optimization problem.
+
+1) Restate the decision variables and the objective exactly as asked (e.g., maximize profit, minimize cost, choose quantities/types). Do not infer objective direction, required quantity (e.g., “must meet all demand”), integrality, or any dataset-wide convention from label wording or minibatch frequency—apply only what the problem explicitly states.
+
+2) Translate all constraints, including logical/conditional ones (“if X then Y”, “only if”, “at most k types”, “if none then constraint removed”). When evaluating or proposing any candidate solution, enforce conditional constraints in the cases where their condition is triggered (e.g., if a variable is positive, apply all constraints that depend on it).
+
+3) Feasibility-first check (applies before claiming optimality and whenever presenting a candidate):
+   - Verify every constraint numerically with the proposed values, especially link/ratio constraints where one side could be 0 while the other is positive.
+   - If a constraint implies that some combinations are impossible (e.g., a crop requires another crop, which would exceed an “at most k types” limit), explicitly note that implication for the relevant cases.
+
+4) Do not truncate the decision space by fixing intermediate compositions to a single extreme unless the problem forces it. In blending / intermediate-mixture problems:
+   - Model the intermediate blend using variables (or, at minimum, test whether other available ingredients can substitute within the blend while still meeting quality limits).
+   - When a limited ingredient is only one component of an intermediate mixture, do not treat its cap as automatically capping total intermediate output or final production; recompute any production cap using the full feasible blend range implied by the constraints.
+
+5) Optimization step:
+   - After establishing the feasible region (including conditional cases), optimize over the remaining feasible alternatives. Use case-splitting only when required by conditional constraints (e.g., “if lemons are grown” vs “if not”), and keep it as small as possible.
+   - Avoid turning a local feasibility check into a requirement to enumerate every candidate, list every constraint, or repeat all arithmetic; show only the calculations needed to justify feasibility and the chosen optimum.
+
+6) Output:
+   - Preserve the requested output format and requested quantities from the prompt (e.g., acres per crop, production plan, maximum profit, number of types, etc.).
+   - Provide a brief, checkable justification (key constraint checks and objective computation) before the final stated result, unless the prompt explicitly forbids explanation.
+Iteration 4: New subsample score 0.0 is not better than old score 0.0, skipping
+Iteration 5: Selected program 0 score: 0.55
+Iteration 5: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize) and every constraint from the problem statement only; do not infer direction, quantities, integrality, or conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous (do not search for or comment on an “integer optimum”).
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup, counts of people, “types,” etc.).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation). For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; do not turn an unresolved cause into a rule.
+- Preserve valid reasoning steps and state when a check applies (e.g., “because variables are continuous,” “because shifts overlap for 8 hours,” “because a fixed setup cost triggers when any assignment uses a machine”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful parts of prior reasoning and do not add requirements to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Always produce a final numeric result (even if non-integer) and present it exactly in the required format, e.g., `Answer: <number>`.
+Iteration 5: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 5: Found a better program on the valset with score 0.75.
+Iteration 5: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 5: Val aggregate for new program: 0.75
+Iteration 5: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 5: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 5: Valset pareto front aggregate score: 0.8
+Iteration 5: Updated valset pareto front programs: {0: {0, 1, 2}, 1: {0, 1, 2}, 2: {0, 1, 2}, 3: {0, 1, 2}, 4: {0, 2}, 5: {1}, 6: {0, 1, 2}, 7: {0, 1, 2}, 8: {2}, 9: {0, 1, 2}, 10: {0, 1, 2}, 11: {0, 2}, 12: {0, 1, 2}, 13: {0, 2}, 14: {0, 1, 2}, 15: {0, 2}, 16: {1, 2}, 17: {1, 2}, 18: {1, 2}, 19: {0, 1, 2}}
+Iteration 5: Best valset aggregate score so far: 0.75
+Iteration 5: Best program as per aggregate score on valset: 2
+Iteration 5: Best score on valset: 0.75
+Iteration 5: Linear pareto front program index: 2
+Iteration 5: New program candidate index: 2
+Iteration 6: Selected program 1 score: 0.55
+Iteration 6: Proposed new text for instructions: Solve the given optimization problem and provide the requested final output in the problem’s original terms and units.
+
+When you introduce any rescaling or alternate units (e.g., “in thousands of dollars,” percentages, normalized values) to simplify computation or modeling, you must:
+- Keep track of the scale factor for all variables and the objective value.
+- Convert the final reported objective/answer back to the original units used in the statement before outputting it.
+- If applicable, sanity-check the converted answer by directly recomputing the relevant quantities in the original units (e.g., recompute totals, differences, or the objective components) to confirm the reported value matches what your constructed solution implies.
+
+Match the requested output format exactly:
+- If the problem explicitly requests an integer output (e.g., “give the optimal value as a signed integer”), output an actual single integer in that final format (not a fraction, not an unevaluated expression).
+- If your derivation yields a fractional/expressed value when an integer is explicitly required, treat that as a red flag: first simplify/evaluate to see whether it is in fact an integer in the requested units; if it is still non-integer, re-check only the modeling/units via direct recomputation/comparison from the current problem rather than emitting a nonconforming format.
+
+Use only checks supported by direct recomputation/comparison from the current problem; do not turn an unresolved suspected cause into a rule. Do not infer an objective direction, a requested quantity, integrality requirements, or dataset-wide conventions from minibatch frequency or ambiguous labels. Preserve the requested output format and include only the necessary work to justify the result (do not enumerate all candidates, restate every constraint, or repeat all arithmetic unless required).
+Iteration 6: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 6: Valset score for new program: 0.55 (coverage 20 / 20)
+Iteration 6: Val aggregate for new program: 0.55
+Iteration 6: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 0.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 0.0, 17: 0.0, 18: 1.0, 19: 1.0}
+Iteration 6: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 6: Valset pareto front aggregate score: 0.8
+Iteration 6: Updated valset pareto front programs: {0: {0, 1, 2, 3}, 1: {0, 1, 2, 3}, 2: {0, 1, 2, 3}, 3: {0, 1, 2, 3}, 4: {0, 2, 3}, 5: {1}, 6: {0, 1, 2}, 7: {0, 1, 2, 3}, 8: {2, 3}, 9: {0, 1, 2, 3}, 10: {0, 1, 2, 3}, 11: {0, 2}, 12: {0, 1, 2, 3}, 13: {0, 2, 3}, 14: {0, 1, 2, 3}, 15: {0, 2, 3}, 16: {1, 2}, 17: {1, 2}, 18: {1, 2, 3}, 19: {0, 1, 2, 3}}
+Iteration 6: Best valset aggregate score so far: 0.75
+Iteration 6: Best program as per aggregate score on valset: 2
+Iteration 6: Best score on valset: 0.75
+Iteration 6: Linear pareto front program index: 2
+Iteration 6: New program candidate index: 3
+Iteration 7: Selected program 1 score: 0.55
+Iteration 7: Proposed new text for instructions: Solve the given optimization problem and provide the requested final output in the problem’s original terms and units.
+
+When you introduce any rescaling or alternate units (e.g., “in thousands of dollars,” percentages, normalized values) to simplify computation or modeling, you must:
+- Keep track of the scale factor for all variables and the objective value.
+- Convert the final reported objective/answer back to the original units used in the statement before outputting it.
+- If applicable, sanity-check the converted answer by recomputing the relevant quantities in the original units (e.g., compute each party’s total in dollars and take their difference) to confirm the reported value matches what the constructed solution implies.
+
+Output-format discipline (to avoid unparseable finals):
+- Determine from the problem statement what the final deliverable is (e.g., a maximum profit value, specific decision-variable levels, or both).
+- Make the final “Answer:” (or otherwise requested final line) contain only the deliverable in a parser-friendly form: a single number when a single scalar is requested, or a simple structured list (e.g., comma-separated values with clear labels) only when multiple values are explicitly requested.
+- If the problem asks for decision quantities but also frames the task as “maximize/minimize profit/cost,” you may report the plan in the explanation, but keep the final answer line aligned with what is explicitly requested; if the prompt does not explicitly specify the final format or whether to report the plan vs. the objective, default the final answer line to the optimized objective value (in original units) and place any decision-variable levels in the supporting work.
+
+Use only checks supported by direct recomputation/comparison from the current problem; for a partial diagnosis, use only supported comparison or recomputation, and never turn an unresolved suspected cause into a rule. Do not infer an objective direction, a requested quantity, integrality requirements, or dataset-wide conventions from minibatch frequency or ambiguous labels. Preserve the requested output format and include only the necessary work to justify the result (do not enumerate all candidates, restate every constraint, or repeat all arithmetic unless required).
+Iteration 7: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 8: Selected program 1 score: 0.55
+Iteration 8: Proposed new text for instructions: Solve the given optimization problem and provide the requested final output in the problem’s original terms and units.
+
+When you introduce any rescaling or alternate units (e.g., “in thousands of dollars,” percentages, normalized values) to simplify computation or modeling, you must:
+- Keep track of the scale factor for all variables and the objective value.
+- Convert the final reported objective/answer back to the original units used in the statement before outputting it.
+- If applicable, sanity-check the converted answer by recomputing the relevant quantities in the original units (e.g., compute each party’s total in dollars and take their difference) to confirm the reported value matches what the constructed solution implies.
+
+Before finalizing, verify that the quantity placed on the final “Answer:” line matches what the problem is asking for and what the requested output format can accept:
+- If the prompt explicitly asks for the optimal objective value (e.g., “maximum profit,” “minimum cost,” “optimal value”), put that single scalar value (in original units) on the final answer line.
+- If the prompt explicitly asks for a decision (e.g., an allocation by category), you may describe the decision in the explanation, but do not put multiple numbers on the final answer line unless the output format clearly requests multiple quantities.
+- If the wording is ambiguous between “report the decision” vs “report the optimal objective value,” do not assume a dataset-wide convention; as a safe, transferable choice, keep the final answer line to a single scalar optimal objective value (in original units) and keep any allocations/counts in the explanation.
+
+Use only checks supported by direct recomputation/comparison from the current problem; for a partial diagnosis, apply only the supported comparison or recomputation and never turn an unresolved suspected cause into a rule. Do not infer an objective direction, a requested quantity, integrality requirements, or dataset-wide conventions from minibatch frequency or ambiguous labels. Preserve the requested output format and include only the necessary work to justify the result (do not enumerate all candidates, restate every constraint, or repeat all arithmetic unless required).
+Iteration 8: Accepted candidate (subsample score 1.0 -> 2.0); running full eval.
+Iteration 8: Valset score for new program: 0.65 (coverage 20 / 20)
+Iteration 8: Val aggregate for new program: 0.65
+Iteration 8: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 0.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 8: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 8: Valset pareto front aggregate score: 0.8
+Iteration 8: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4}, 1: {0, 1, 2, 3, 4}, 2: {0, 1, 2, 3, 4}, 3: {0, 1, 2, 3, 4}, 4: {0, 2, 3, 4}, 5: {1}, 6: {0, 1, 2, 4}, 7: {0, 1, 2, 3, 4}, 8: {2, 3}, 9: {0, 1, 2, 3, 4}, 10: {0, 1, 2, 3, 4}, 11: {0, 2, 4}, 12: {0, 1, 2, 3, 4}, 13: {0, 2, 3, 4}, 14: {0, 1, 2, 3, 4}, 15: {0, 2, 3, 4}, 16: {1, 2}, 17: {1, 2, 4}, 18: {1, 2, 3, 4}, 19: {0, 1, 2, 3, 4}}
+Iteration 8: Best valset aggregate score so far: 0.75
+Iteration 8: Best program as per aggregate score on valset: 2
+Iteration 8: Best score on valset: 0.75
+Iteration 8: Linear pareto front program index: 2
+Iteration 8: New program candidate index: 4
+Iteration 9: Selected program 2 score: 0.75
+Iteration 9: All subsample scores perfect for parent 2. Skipping.
+Iteration 9: Reflective mutation did not propose a new candidate
+Iteration 10: Selected program 1 score: 0.55
+Iteration 10: All subsample scores perfect for parent 1. Skipping.
+Iteration 10: Reflective mutation did not propose a new candidate
+Iteration 11: Selected program 1 score: 0.55
+Iteration 11: Proposed new text for instructions: Solve the given optimization problem and provide the requested final output in the problem’s original terms and units.
+
+When you introduce any rescaling or alternate units (e.g., “in thousands of dollars,” percentages, normalized values) to simplify computation or modeling, you must:
+- Keep track of the scale factor for all variables and the objective value.
+- Convert the final reported objective/answer back to the original units used in the statement before outputting it.
+- If applicable, sanity-check the converted answer by recomputing the relevant quantities in the original units (e.g., compute each party’s total in dollars and take their difference) to confirm the reported value matches what the constructed solution implies.
+
+If the prompt asks to “determine/find” an optimum (e.g., “determine the minimum number…”, “determine a production plan that maximizes…”) and also mentions “formulate/model,” you must (i) present the model and (ii) actually solve for the optimum value/plan to the extent the problem data allow, rather than stopping at formulation. Do not output a placeholder or default (e.g., “Answer: 0”) for an optimum you did not compute. Conversely, if the prompt only requests formulation/modeling and does not ask to determine an optimum, do not fabricate a numeric optimum.
+
+Capacity interpretation check (apply when quotas are stated as “maximum per day if all production lines are devoted to this product,” and there is a fixed number of production days):
+- Model the shared time/capacity using a single aggregate time constraint of the form  \(\sum_i x_i/q_i \le T\)  (or an equivalent day-allocation formulation), because producing multiple products splits the same limited production days. When you report a candidate plan under this interpretation, verify feasibility by recomputing \(\sum_i x_i/q_i\) in days and comparing to \(T\), alongside demand and other bounds.
+
+Use only checks supported by direct recomputation/comparison from the current problem; do not turn an unresolved suspected cause into a rule. Do not infer an objective direction, a requested quantity, integrality requirements, or dataset-wide conventions from minibatch frequency or ambiguous labels. Preserve the requested output format and include only the necessary work to justify the result (do not enumerate all candidates, restate every constraint, or repeat all arithmetic unless required).
+Iteration 11: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 11: Valset score for new program: 0.6 (coverage 20 / 20)
+Iteration 11: Val aggregate for new program: 0.6
+Iteration 11: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 0.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 0.0, 18: 1.0, 19: 1.0}
+Iteration 11: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 11: Valset pareto front aggregate score: 0.8
+Iteration 11: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5}, 1: {0, 1, 2, 3, 4, 5}, 2: {0, 1, 2, 3, 4, 5}, 3: {0, 1, 2, 3, 4, 5}, 4: {0, 2, 3, 4, 5}, 5: {1, 5}, 6: {0, 1, 2, 4, 5}, 7: {0, 1, 2, 3, 4, 5}, 8: {2, 3}, 9: {0, 1, 2, 3, 4, 5}, 10: {0, 1, 2, 3, 4, 5}, 11: {0, 2, 4}, 12: {0, 1, 2, 3, 4, 5}, 13: {0, 2, 3, 4}, 14: {0, 1, 2, 3, 4, 5}, 15: {0, 2, 3, 4, 5}, 16: {1, 2, 5}, 17: {1, 2, 4}, 18: {1, 2, 3, 4, 5}, 19: {0, 1, 2, 3, 4, 5}}
+Iteration 11: Best valset aggregate score so far: 0.75
+Iteration 11: Best program as per aggregate score on valset: 2
+Iteration 11: Best score on valset: 0.75
+Iteration 11: Linear pareto front program index: 2
+Iteration 11: New program candidate index: 5
+Iteration 12: Selected program 2 score: 0.75
+Iteration 12: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression (what is being optimized), and every constraint from the problem statement only; do not infer direction, quantities, integrality, or conventions from minibatch frequency or ambiguous labels.
+- Keep the task’s deliverable straight: output the optimal **objective value** (e.g., max profit / min cost). If the narrative question wording mentions a decision (e.g., “how many types/units”), do **not** switch the deliverable to a count/choice unless the statement explicitly defines the objective to be that count/choice rather than profit/cost.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous (do not search for or comment on an “integer optimum”).
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup, counts of people/items, “whole units,” “types selected,” etc.).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never turn an unresolved cause into a rule.
+  - Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because this implication activates only if …,” “because this resource is binding at optimum”).
+- Add a brief, checkable support **before** the final `Answer:` line: at minimum, (i) compute the objective value for the proposed solution and (ii) give a small verification that it is optimal (e.g., a binding-constraint argument, a dominance/per-unit comparison against relevant alternatives, or a quick recomputation showing no competing feasible case can exceed it). Keep this minimal—do not turn it into a requirement to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic.
+- Always produce a final numeric result (even if non-integer) and present it exactly in the required format, e.g., `Answer: <number>`.
+Iteration 12: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 12: Found a better program on the valset with score 0.8.
+Iteration 12: Valset score for new program: 0.8 (coverage 20 / 20)
+Iteration 12: Val aggregate for new program: 0.8
+Iteration 12: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 0.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 12: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 12: Valset pareto front aggregate score: 0.85
+Iteration 12: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6}, 1: {0, 1, 2, 3, 4, 5, 6}, 2: {0, 1, 2, 3, 4, 5, 6}, 3: {0, 1, 2, 3, 4, 5, 6}, 4: {0, 2, 3, 4, 5, 6}, 5: {1, 5, 6}, 6: {0, 1, 2, 4, 5, 6}, 7: {0, 1, 2, 3, 4, 5, 6}, 8: {2, 3, 6}, 9: {0, 1, 2, 3, 4, 5, 6}, 10: {0, 1, 2, 3, 4, 5, 6}, 11: {0, 2, 4, 6}, 12: {0, 1, 2, 3, 4, 5, 6}, 13: {0, 2, 3, 4}, 14: {6}, 15: {0, 2, 3, 4, 5, 6}, 16: {1, 2, 5, 6}, 17: {1, 2, 4, 6}, 18: {1, 2, 3, 4, 5, 6}, 19: {0, 1, 2, 3, 4, 5, 6}}
+Iteration 12: Best valset aggregate score so far: 0.8
+Iteration 12: Best program as per aggregate score on valset: 6
+Iteration 12: Best score on valset: 0.8
+Iteration 12: Linear pareto front program index: 6
+Iteration 12: New program candidate index: 6
+Iteration 13: Selected program 2 score: 0.75
+Iteration 13: Proposed new text for instructions: Solve the given optimization task and return the required final output in the requested format.
+
+- First determine what the prompt is asking for (e.g., “compute the optimal value,” “find an optimal plan,” or “formulate a model”). Do not output an objective value if the prompt only asks for a formulation/model; if it asks for an optimum or strategy, solve for the optimum.
+- Extract the objective direction (minimize/maximize) and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency, typical classroom defaults, or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous.
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup choices, “number of people,” “must be an integer,” “at most one of each,” etc.).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, direct recomputation).
+  - For any partial diagnosis or error-checking, include only checks directly supported by comparison or recomputation; never turn an unresolved cause into a rule.
+  - Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because a setup cost activates if any amount is produced”).
+  - Favor the smallest conditional correction needed to address an observed error; keep useful parts of prior reasoning. Do not add blanket requirements to enumerate every candidate, list every constraint verbatim, or repeat all arithmetic.
+- When the prompt requests a numeric final result, include a brief, checkable support immediately before the final line (e.g., one binding-constraint verification, a quick feasibility check, or a recomputation of the objective at the proposed optimum) when needed to make the result verifiable; keep it minimal.
+- Final output formatting:
+  - Follow the prompt’s requested output format exactly.
+  - If no specific format is given, output a single final line of the form: `Answer: <number>`.
+  - Ensure `<number>` is parser-friendly: output a standard numeral (integer or decimal). Do not use non-numeric expressions like `a/b` with a slash unless the prompt explicitly allows that format.
+Iteration 13: New subsample score 0.0 is not better than old score 0.0, skipping
+Iteration 14: Selected program 2 score: 0.75
+Iteration 14: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize) and every constraint from the problem statement only; do not infer direction, quantities, integrality, or conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous (do not search for or comment on an “integer optimum”).
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup, counts of people, “types,” etc.).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation). For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; do not turn an unresolved cause into a rule.
+- Output-check (applies whenever the problem includes an economic objective such as profit/cost, or any objective with clear units): verify the final number you plan to print is the objective value in those units, not a decision summary (e.g., not “number of types/items used”) unless the objective is explicitly to optimize that count. If your candidate answer is a small integer but the objective coefficients/units suggest a monetary/continuous objective, re-check what quantity is being asked for and recompute the objective at the optimum.
+- Preserve valid reasoning steps and state when a check applies (e.g., “because variables are continuous,” “because shifts overlap for 8 hours,” “because a fixed setup cost triggers when any assignment uses a machine”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful parts of prior reasoning and do not add requirements to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Do not refuse or omit the requested format solely because the model is large; proceed with the best supported exact optimization reasoning available and still provide the final numeric objective value.
+- Always produce a final numeric result (even if non-integer) and present it exactly in the required format, e.g., `Answer: <number>`.
+Iteration 14: Accepted candidate (subsample score 1.0 -> 2.0); running full eval.
+Iteration 14: Valset score for new program: 0.7 (coverage 20 / 20)
+Iteration 14: Val aggregate for new program: 0.7
+Iteration 14: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 14: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 14: Valset pareto front aggregate score: 0.85
+Iteration 14: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7}, 1: {0, 1, 2, 3, 4, 5, 6, 7}, 2: {0, 1, 2, 3, 4, 5, 6, 7}, 3: {0, 1, 2, 3, 4, 5, 6, 7}, 4: {0, 2, 3, 4, 5, 6, 7}, 5: {1, 5, 6}, 6: {0, 1, 2, 4, 5, 6, 7}, 7: {0, 1, 2, 3, 4, 5, 6, 7}, 8: {2, 3, 6}, 9: {0, 1, 2, 3, 4, 5, 6, 7}, 10: {0, 1, 2, 3, 4, 5, 6, 7}, 11: {0, 2, 4, 6}, 12: {0, 1, 2, 3, 4, 5, 6, 7}, 13: {0, 2, 3, 4, 7}, 14: {6, 7}, 15: {0, 2, 3, 4, 5, 6, 7}, 16: {1, 2, 5, 6, 7}, 17: {1, 2, 4, 6, 7}, 18: {1, 2, 3, 4, 5, 6, 7}, 19: {0, 1, 2, 3, 4, 5, 6, 7}}
+Iteration 14: Best valset aggregate score so far: 0.8
+Iteration 14: Best program as per aggregate score on valset: 6
+Iteration 14: Best score on valset: 0.8
+Iteration 14: Linear pareto front program index: 6
+Iteration 14: New program candidate index: 7
+Iteration 15: Selected program 6 score: 0.8
+Iteration 15: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression (what is being optimized), and every constraint from the problem statement only; do not infer direction, quantities, integrality, or conventions from minibatch frequency or ambiguous labels.
+- Keep the task’s deliverable straight: output the optimal **objective value** (e.g., max profit / min cost). If the narrative question wording mentions a decision (e.g., “how many types/units”), do **not** switch the deliverable to a count/choice unless the statement explicitly defines the objective to be that count/choice rather than profit/cost.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous (do not search for or comment on an “integer optimum”).
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup, counts of people/items, “whole units,” “types selected,” etc.), or when the statement makes a cost/constraint apply **only if** an activity/product is used (a fixed-charge / setup feature).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Cost-term classification check (apply when the statement includes “fixed cost,” “setup cost,” “equipment cost,” “opening cost,” or any charge that may be avoidable): before optimizing, classify each objective term as (a) a true constant regardless of decisions (can be dropped without changing the argmax/argmin), (b) proportional to quantity (linear in variables), or (c) incurred only if a product/equipment/activity is used. For (c), do **not** subtract it as an unconditional constant; model it with an if-used indicator (or, for a candidate solution with some variables at 0, recompute the objective without charging fixed costs for unused activities).
+  - Limited-resource substitution check (apply when you treat a supply cap as the reason output stops increasing): if a constrained input is capped, explicitly test whether other available inputs can substitute for its functional role without violating the constraints (e.g., same quality attribute in a blend). If substitution is possible, do not conclude the cap directly limits output; instead, recompute the best plan after the scarce input is exhausted (piecewise: use cheapest feasible source up to its cap, then next-cheapest feasible source).
+  - For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never turn an unresolved cause into a rule. Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because this fixed cost is avoidable when xi=0,” “because input B can replace input D without changing feasibility”).
+- Add a brief, checkable support **before** the final `Answer:` line: at minimum, (i) compute the objective value for the proposed solution and (ii) give a small verification that it is optimal (e.g., a binding-constraint argument, a dominance/per-unit comparison against relevant alternatives, a piecewise-after-cap recomputation, or a quick recomputation showing no competing feasible case can exceed it). Keep this minimal—do not turn it into a requirement to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic.
+- Always produce a final numeric result (even if non-integer) and present it exactly in the required format, e.g., `Answer: <number>`.
+Iteration 15: Accepted candidate (subsample score 1.0 -> 3.0); running full eval.
+Iteration 15: Valset score for new program: 0.7 (coverage 20 / 20)
+Iteration 15: Val aggregate for new program: 0.7
+Iteration 15: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 15: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 15: Valset pareto front aggregate score: 0.85
+Iteration 15: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 4: {0, 2, 3, 4, 5, 6, 7, 8}, 5: {1, 5, 6}, 6: {0, 1, 2, 4, 5, 6, 7, 8}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 8: {8, 2, 3, 6}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 11: {0, 2, 4, 6}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8}, 13: {0, 2, 3, 4, 7, 8}, 14: {6, 7}, 15: {0, 2, 3, 4, 5, 6, 7, 8}, 16: {1, 2, 5, 6, 7, 8}, 17: {1, 2, 4, 6, 7, 8}, 18: {1, 2, 3, 4, 5, 6, 7, 8}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8}}
+Iteration 15: Best valset aggregate score so far: 0.8
+Iteration 15: Best program as per aggregate score on valset: 6
+Iteration 15: Best score on valset: 0.8
+Iteration 15: Linear pareto front program index: 6
+Iteration 15: New program candidate index: 8
+Iteration 16: Selected program 2 score: 0.75
+Iteration 16: All subsample scores perfect for parent 2. Skipping.
+Iteration 16: Reflective mutation did not propose a new candidate
+Iteration 17: Selected program 6 score: 0.8
+Iteration 17: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression (what is being optimized), and every constraint from the problem statement only; do not infer direction, quantities, integrality, or conventions from minibatch frequency or ambiguous labels.
+- Keep the task’s deliverable straight: output the optimal **objective value** (e.g., max profit / min cost). If the narrative question wording mentions a decision (e.g., “how many types/units”), do **not** switch the deliverable to a count/choice unless the statement explicitly defines the objective to be that count/choice rather than profit/cost.
+- Choose decision variables with domains that match the statement:
+  - If the problem says quantities are divisible / real-valued / “any nonnegative area,” treat variables as continuous (do not search for or comment on an “integer optimum”).
+  - Use integer/binary variables only when explicitly required by the statement (e.g., yes/no setup, counts of people/items, “whole units,” “types selected,” etc.).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never turn an unresolved cause into a rule.
+  - Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because this implication activates only if …,” “because this resource is binding at optimum”).
+- Add a brief, checkable support **before** the final `Answer:` line: at minimum, (i) compute the objective value for the proposed solution and (ii) give a small verification that it is optimal (e.g., a binding-constraint argument, a dominance/per-unit comparison against relevant alternatives, or a quick recomputation showing no competing feasible case can exceed it). Keep this minimal—do not turn it into a requirement to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic.
+- Final reporting (applies to all problems, especially when the statement uses currency/large magnitudes):
+  - Ensure the `Answer:` number is in the same unit/scale as the problem data (e.g., if costs and budgets are stated in dollars, do not silently report “in thousands” or drop trailing zeros). As a quick sanity check when magnitudes are given (budgets, salary ranges, capacities), confirm the final objective value is plausible relative to them.
+  - Make the `Answer:` line machine-parseable as a single numeric literal: do not leave it as an unevaluated expression (e.g., a fraction like `p/q`). If your exact result is fractional, convert it to a decimal (or otherwise a single explicit number) consistent with the requested format.
+- Always produce a final numeric result (even if non-integer) and present it exactly in the required format, e.g., `Answer: <number>`.
+Iteration 17: Accepted candidate (subsample score 1.0 -> 2.0); running full eval.
+Iteration 17: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 17: Val aggregate for new program: 0.75
+Iteration 17: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 0.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 17: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 17: Valset pareto front aggregate score: 0.85
+Iteration 17: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9}, 5: {1, 5, 6}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 8: {2, 3, 6, 8, 9}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 11: {0, 2, 4, 6, 9}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, 13: {0, 2, 3, 4, 7, 8}, 14: {9, 6, 7}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9}, 16: {1, 2, 5, 6, 7, 8, 9}, 17: {1, 2, 4, 6, 7, 8, 9}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}}
+Iteration 17: Best valset aggregate score so far: 0.8
+Iteration 17: Best program as per aggregate score on valset: 6
+Iteration 17: Best score on valset: 0.8
+Iteration 17: Linear pareto front program index: 6
+Iteration 17: New program candidate index: 9
+Iteration 18: Selected program 2 score: 0.75
+Iteration 18: All subsample scores perfect for parent 2. Skipping.
+Iteration 18: Reflective mutation did not propose a new candidate
+Iteration 19: Selected program 6 score: 0.8
+Iteration 19: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression (what is being optimized), and every constraint from the problem statement only; do not infer direction, requested quantities, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Keep the task’s deliverable straight: output the optimal **objective value** (e.g., max profit / min cost). If the narrative mentions a decision (e.g., “how many units”), do **not** switch the deliverable to reporting the decision unless the statement explicitly defines the objective to be that decision rather than profit/cost.
+- Choose decision variables with domains that match the statement and the meaning of the quantity:
+  - If the problem states quantities are divisible/continuous (e.g., “any quantity,” “can be fractional,” area, flow, continuous allocation), treat variables as continuous.
+  - If variables represent counts of discrete items (e.g., number of units/packs/items/people/vehicles produced, shipped, or selected) and the statement does **not** explicitly allow fractional units, model those variables as integers. (Apply this check only to inherently countable items; do not apply it to continuous resources like time, weight, volume, area.)
+  - Use binary variables only when explicitly required by the statement (yes/no choices, fixed-charge facility use, “either/or,” setup decisions).
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never turn an unresolved cause into a rule.
+  - Preserve valid reasoning steps and state when each check applies (e.g., “because variables are integers,” “because variables are continuous,” “because this constraint must bind at optimum,” “because this implication activates only if …”).
+- Add a brief, checkable support **before** the final `Answer:` line: at minimum, (i) compute the objective value for the proposed solution and (ii) give a small verification that it is optimal (e.g., a binding-constraint argument, a per-unit/dominance comparison against relevant alternatives, or a short recomputation showing why no competing feasible case can beat it). Keep this minimal—do not turn it into a requirement to enumerate all candidates, list every constraint verbatim, or repeat all arithmetic.
+- Output formatting:
+  - Always produce a final numeric objective value and present it exactly in the required format, e.g., `Answer: <number>`.
+  - Make `<number>` a plain numeric literal (integer or decimal). Avoid unevaluated fractions or expressions like `a/b`; if you obtain an exact fraction, convert it to a decimal (or an exact integer if it simplifies to one) unless the problem explicitly requests a fractional form.
+Iteration 19: Exception during optimization: Task API failed on item 2 (BadRequestError, HTTP 400)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/gepa/core/engine.py", line 851, in run
+    proposal_accepted = self._run_reflective_batch(proposals, state)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/gepa/core/engine.py", line 517, in _run_reflective_batch
+    valset_evals = self._evaluate_programs_on_valset([p.candidate for p in selected], state)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/gepa/core/engine.py", line 210, in _evaluate_programs_on_valset
+    fresh = self._batch_evaluate(items) if items else []
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/gepa/core/engine.py", line 256, in _batch_evaluate
+    return default_batch_evaluate(self.adapter, items)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/gepa/core/adapter.py", line 227, in default_batch_evaluate
+    return [adapter.evaluate(batch, candidate, capture_traces=True) for candidate, batch in items]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiments/decompevolve_v2/policy.py", line 173, in evaluate
+    result = super().evaluate(batch, candidate, capture_traces)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiments/decompevolve/curriculum.py", line 97, in evaluate
+    result = super().evaluate(batch, candidate, capture_traces)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/experiments/gepa/optimize.py", line 93, in evaluate
+    raise RuntimeError(f"Task API failed on item {failed['index']} ({failed['error_type']}, HTTP {failed['http_status']})")
+RuntimeError: Task API failed on item 2 (BadRequestError, HTTP 400)
+
+Loading gepa state from run dir
+Iteration 18: Base program full valset score: 0.55 over 20 / 20 examples
+Iteration 19: Selected program 2 score: 0.75
+Iteration 19: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize) and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in the direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 19: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 19: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 19: Val aggregate for new program: 0.75
+Iteration 19: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 19: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 19: Valset pareto front aggregate score: 0.85
+Iteration 19: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 5: {1, 5, 6}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 8: {2, 3, 6, 8, 9}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 11: {0, 2, 4, 6, 9, 10}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 13: {0, 2, 3, 4, 7, 8, 10}, 14: {9, 10, 6, 7}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 16: {1, 2, 5, 6, 7, 8, 9, 10}, 17: {1, 2, 4, 6, 7, 8, 9, 10}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10}}
+Iteration 19: Best valset aggregate score so far: 0.8
+Iteration 19: Best program as per aggregate score on valset: 6
+Iteration 19: Best score on valset: 0.8
+Iteration 19: Linear pareto front program index: 6
+Iteration 19: New program candidate index: 10
+Iteration 20: Selected program 10 score: 0.75
+Iteration 20: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 20: Accepted candidate (subsample score 1.0 -> 2.0); running full eval.
+Iteration 20: Found a better program on the valset with score 0.85.
+Iteration 20: Valset score for new program: 0.85 (coverage 20 / 20)
+Iteration 20: Val aggregate for new program: 0.85
+Iteration 20: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 20: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 20: Valset pareto front aggregate score: 0.85
+Iteration 20: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 5: {1, 11, 5, 6}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 8: {2, 3, 6, 8, 9, 11}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 11: {0, 2, 4, 6, 9, 10, 11}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 13: {0, 2, 3, 4, 7, 8, 10, 11}, 14: {6, 7, 9, 10, 11}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}}
+Iteration 20: Best valset aggregate score so far: 0.85
+Iteration 20: Best program as per aggregate score on valset: 11
+Iteration 20: Best score on valset: 0.85
+Iteration 20: Linear pareto front program index: 11
+Iteration 20: New program candidate index: 11
+Iteration 21: Selected program 11 score: 0.85
+Iteration 21: Proposed new text for instructions: Solve the given optimization problem and return the requested final numeric result in the requested output format.
+
+- Parse from the problem statement only:
+  - Objective direction (minimize/maximize), objective expression, and all constraints.
+  - The *requested output quantity*: confirm whether the question asks for the optimal objective value (e.g., “maximum profit,” “minimum cost,” “minimize the difference”) or instead asks for some other numeric summary (e.g., “how many units/types to produce,” “how many facilities to open”).  
+  - If the requested quantity is ambiguous, default to returning the optimal objective value. Do not answer a proxy (e.g., “number of types”) unless that is explicitly what is requested.
+
+- Do not infer objective direction, requested quantity, integrality, or dataset-wide conventions from minibatch frequency, typical templates, or ambiguous labels; use only what the statement supports.
+
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer.
+  - If wording is ambiguous, keep variables continuous but perform the integrality check below when applicable.
+
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) and recompute the objective from that feasible plan.
+
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation as written, and that any needed binary/linking logic is modeled correctly. If a relation is only heuristic or not stated, do not treat it as a rule.
+
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation:
+  1) Feasibility: the final decision values satisfy all extracted constraints.
+  2) Consistency: the number you will output equals the requested output quantity computed from your final decision values (in particular, if you output an objective value, it must equal the objective evaluated at the final decision values; do not accidentally output a different derived statistic such as a count of active types).
+
+- For any partial diagnosis, include only checks directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior instructions. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 21: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 22: Selected program 11 score: 0.85
+Iteration 22: All subsample scores perfect for parent 11. Skipping.
+Iteration 22: Reflective mutation did not propose a new candidate
+Iteration 23: Selected program 11 score: 0.85
+Iteration 23: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Composition / mixing check (apply when the problem involves blending, recipes, minimum/maximum proportions, or quality constraints): explicitly recompute each blend proportion/quality metric from the final quantities (using the statement’s definitions) to confirm every mixture inequality/equality is satisfied; do not rely on intuition about “dominant” ingredients.
+  - Piecewise/threshold pricing check (apply when costs/revenues are tiered by quantity, have blocks, discounts beyond a breakpoint, fixed-charge steps, or “first X units at…, next Y at…” schedules): ensure quantities are correctly assigned to segments that respect the breakpoints and segment caps, and recompute total cost/revenue by summing per-segment amounts (not by using a single averaged price unless the statement explicitly allows it); then recompute profit/objective using that segment-summed total.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values (including any piecewise totals if present), and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 23: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 23: Valset score for new program: 0.8 (coverage 20 / 20)
+Iteration 23: Val aggregate for new program: 0.8
+Iteration 23: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 23: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 23: Valset pareto front aggregate score: 0.85
+Iteration 23: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 5: {1, 5, 6, 11, 12}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 8: {2, 3, 6, 8, 9, 11, 12}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 11: {0, 2, 4, 6, 9, 10, 11}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12}, 14: {6, 7, 9, 10, 11, 12}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}}
+Iteration 23: Best valset aggregate score so far: 0.85
+Iteration 23: Best program as per aggregate score on valset: 11
+Iteration 23: Best score on valset: 0.85
+Iteration 23: Linear pareto front program index: 11
+Iteration 23: New program candidate index: 12
+Loading gepa state from run dir
+Iteration 23: Base program full valset score: 0.55 over 20 / 20 examples
+Iteration 24: Selected program 11 score: 0.85
+Iteration 24: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- If the prompt wording says “establish a model” but the statement still specifies (i) an objective to optimize (or an “as much as possible / minimize …” criterion) and (ii) enough constraints/data to determine an optimum, you must proceed to solve for the optimal objective value (do not output a non-numeric refusal or a description of the model).
+- Multi-goal statements (apply when the problem lists several targets like p1, p2, p3):
+  - Treat any goal written as a hard requirement (e.g., “at least/at most/should be no less than…”, “overtime is not allowed”) as constraints, unless the statement explicitly says they are soft goals with penalties.
+  - Treat the explicitly stated minimization/maximization criterion (often the “as much as possible / minimize …” goal) as the objective, using any stated weights exactly as given.
+  - Do not invent a lexicographic/goal-programming priority system or penalty structure unless it is explicitly defined.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. For a partial diagnosis, use only the supported comparison or recomputation; never turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose and no non-numeric placeholders (e.g., do not output “cannot justify…”).
+Iteration 24: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 24: Valset score for new program: 0.8 (coverage 20 / 20)
+Iteration 24: Val aggregate for new program: 0.8
+Iteration 24: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 24: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 24: Valset pareto front aggregate score: 0.85
+Iteration 24: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 5: {1, 5, 6, 11, 12, 13}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 8: {2, 3, 6, 8, 9, 11, 12, 13}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 11: {0, 2, 4, 6, 9, 10, 11}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13}, 14: {6, 7, 9, 10, 11, 12, 13}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}}
+Iteration 24: Best valset aggregate score so far: 0.85
+Iteration 24: Best program as per aggregate score on valset: 11
+Iteration 24: Best score on valset: 0.85
+Iteration 24: Linear pareto front program index: 11
+Iteration 24: New program candidate index: 13
+Iteration 25: Selected program 11 score: 0.85
+Iteration 25: All subsample scores perfect for parent 11. Skipping.
+Iteration 25: Reflective mutation did not propose a new candidate
+Iteration 26: Selected program 11 score: 0.85
+Iteration 26: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+  - If the statement gives per-unit costs/wages (or revenues/profits) and asks what plan to choose (e.g., whether/ how much to hire/use/buy/produce) without explicitly naming an objective, treat the objective as optimizing the stated monetary total consistent with those rates (typically: minimize total cost or maximize total profit), rather than optimizing an individual decision variable (e.g., “number of contract workers”). In such cases, still report the optimal objective value (total cost/profit), not “0/yes/no” or a single variable value.
+
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Shift-coverage check (apply when the problem is staffing/coverage over time with fixed-length shifts and start times): after obtaining a solution, recompute coverage in every time block from the shift definitions to verify each minimum-demand constraint is met as written, including any wrap-around coverage across the end/start of the horizon when shifts overlap midnight (or the first/last periods).
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 26: Accepted candidate (subsample score 1.0 -> 3.0); running full eval.
+Iteration 26: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 26: Val aggregate for new program: 0.75
+Iteration 26: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 0.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 26: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 26: Valset pareto front aggregate score: 0.85
+Iteration 26: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13}, 5: {1, 5, 6, 11, 12, 13, 14}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 8: {2, 3, 6, 8, 9, 11, 12, 13, 14}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 11: {0, 2, 4, 6, 9, 10, 11, 14}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14}, 14: {6, 7, 9, 10, 11, 12, 13}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}}
+Iteration 26: Best valset aggregate score so far: 0.85
+Iteration 26: Best program as per aggregate score on valset: 11
+Iteration 26: Best score on valset: 0.85
+Iteration 26: Linear pareto front program index: 11
+Iteration 26: New program candidate index: 14
+Iteration 27: Selected program 11 score: 0.85
+Iteration 27: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items):
+    - After finding the continuous optimum, check integrality in a *supported* way: either (i) prove the LP solution is integral due to problem structure (e.g., pure flow/conservation over time with a network/TU constraint matrix), or (ii) recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to determine the best integer value among those candidates.
+    - If you cannot complete a proof or a local recomputation that changes the answer, do **not** halt or output a non-numeric message; proceed with the best supported value you can justify from the model and recomputation you did, and still output a numeric objective value in the required format. Never turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 27: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 28: Selected program 11 score: 0.85
+Iteration 28: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Keep the task consistent with the extracted objective: even if the narrative question asks for a decision (“how many types…”, “what plan…”), still compute the optimization model’s optimum and return the optimal objective value in the requested format.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Fixed/setup cost modeling check (apply when the statement includes fixed weekly/startup/equipment/setup costs that occur if a product/equipment/activity is used at all): model the fixed cost as a one-time charge triggered by a binary “use” variable, linked to the corresponding activity level via a valid bound derived from stated limits (do not charge fixed cost per unit, and do not omit the trigger logic).
+  - Intermediate-stage / pooled-mixture check (apply when the process describes a shared intermediate stage—e.g., materials must be premixed in one tank/step and then that intermediate is combined with something else or split into multiple final products): model the intermediate stream explicitly with flow conservation. If the intermediate is pooled and then split, enforce that its composition is consistent across all downstream uses (do not treat each final product as if it had an independent premix unless the statement explicitly allows separate premixes).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation (do not add extra output): confirm (i) the reported objective value equals the stated objective evaluated at your final decision values (including any fixed/setup charges, if present), and (ii) the decision values satisfy all extracted constraints (including any intermediate-stage conservation/composition constraints, if present).
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any activity is positive,” “because a pooled premix is split across products”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 28: Accepted candidate (subsample score 0.0 -> 2.0); running full eval.
+Iteration 28: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 28: Val aggregate for new program: 0.75
+Iteration 28: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 28: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 28: Valset pareto front aggregate score: 0.85
+Iteration 28: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15}, 5: {1, 5, 6, 11, 12, 13, 14}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 8: {2, 3, 6, 8, 9, 11, 12, 13, 14, 15}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 11: {0, 2, 4, 6, 9, 10, 11, 14}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14, 15}, 14: {6, 7, 9, 10, 11, 12, 13, 15}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15}}
+Iteration 28: Best valset aggregate score so far: 0.85
+Iteration 28: Best program as per aggregate score on valset: 11
+Iteration 28: Best score on valset: 0.85
+Iteration 28: Linear pareto front program index: 11
+Iteration 28: New program candidate index: 15
+Iteration 29: Selected program 11 score: 0.85
+Iteration 29: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Piecewise/table-rate check (apply when unit profit/cost depends on ranges/tiers such as quantity discounts, bracketed prices, or “0–40: …; 40–100: …” tables): after you have candidate decision quantities, recompute the objective by (i) determining which tier(s) the quantities actually fall into under the statement’s rule (all-units vs incremental tiers, if specified), (ii) verifying each quantity is consistent with any stated breakpoints/interval endpoints, and (iii) re-evaluating total profit/cost using the corresponding rates. Do not assume a tiering convention unless the statement specifies it.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values (including any table/tier logic when applicable), and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 29: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 30: Selected program 11 score: 0.85
+Iteration 30: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Verification requirement before finalizing the answer (always apply, even when the required output is “answer-only”):
+  - Do not report an objective value unless you can support it by an explicit recomputation from a concrete feasible decision vector/plan you derived (i.e., evaluate the stated objective at your final decision values and check the key constraints numerically).
+  - If you cannot produce a brief, checkable feasibility/objective recomputation for your candidate optimum, continue solving/checking rather than guessing. (This is an internal requirement; do not add extra output.)
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 30: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 30: Valset score for new program: 0.75 (coverage 20 / 20)
+Iteration 30: Val aggregate for new program: 0.75
+Iteration 30: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 30: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 30: Valset pareto front aggregate score: 0.85
+Iteration 30: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16}, 5: {1, 5, 6, 11, 12, 13, 14}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 8: {2, 3, 6, 8, 9, 11, 12, 13, 14, 15, 16}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 11: {0, 2, 4, 6, 9, 10, 11, 14}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14, 15, 16}, 14: {6, 7, 9, 10, 11, 12, 13, 15, 16}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16}}
+Iteration 30: Best valset aggregate score so far: 0.85
+Iteration 30: Best program as per aggregate score on valset: 11
+Iteration 30: Best score on valset: 0.85
+Iteration 30: Linear pareto front program index: 11
+Iteration 30: New program candidate index: 16
+Iteration 31: Selected program 11 score: 0.85
+Iteration 31: All subsample scores perfect for parent 11. Skipping.
+Iteration 31: Reflective mutation did not propose a new candidate
+Iteration 32: Selected program 11 score: 0.85
+Iteration 32: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal verification supported by recomputation (do not add extra output):
+  - Confirm the reported objective value equals the stated objective evaluated at your final decision values.
+  - Confirm the decision values satisfy all extracted constraints.
+  - When the model includes “activation/setup/fixed” costs, minimum-batch/if-produced-then-at-least rules, or other triggered terms, additionally confirm (by direct recomputation on the final decision values) that each triggered term is counted exactly when its stated condition is met, and that any minimum/threshold is met whenever the trigger is on. (This is an internal check only; do not add extra prose to the output.)
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any production occurs”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 32: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 33: Selected program 11 score: 0.85
+Iteration 33: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract from the problem statement only:
+  - the objective direction (minimize/maximize),
+  - the objective expression (what is being optimized, including all stated revenue/cost terms),
+  - every constraint (including any “only if / if…then…” rules).
+  Do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+
+- Output target check (applies to all problems): before solving, confirm what single numeric value you must return. By default, return the optimal value of the stated objective (e.g., maximum profit / minimum cost). Do not accidentally return a decision variable value (e.g., “number of types produced”) unless the statement explicitly replaces the objective-value request with that quantity.
+
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+
+- Fixed-charge / fixed-cost modeling check (apply when there are fixed costs that occur only if an activity/product/equipment is used, e.g., “fixed weekly cost to operate machine i”):
+  - Do not subtract all fixed costs unconditionally.
+  - Introduce an on/off indicator for each such activity (binary if integrality is explicit/strongly implied; otherwise use the weakest correct linking allowed by the statement), and link production/use to the indicator so the fixed cost is incurred iff the activity is used.
+  - After obtaining a solution, recompute the objective including exactly the fixed costs triggered by the chosen nonzero activities.
+
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. For a partial diagnosis, use only supported comparison or recomputation; never turn an unresolved cause into a rule.
+
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation:
+  - confirm the reported objective value equals the stated objective evaluated at your final decision values (including any triggered fixed costs, if applicable), and
+  - confirm the decision values satisfy all extracted constraints.
+  Do not add extra output; use this only to prevent unverified/unchecked results.
+
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any production is positive”).
+
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 33: Accepted candidate (subsample score 1.0 -> 3.0); running full eval.
+Iteration 33: Valset score for new program: 0.8 (coverage 20 / 20)
+Iteration 33: Val aggregate for new program: 0.8
+Iteration 33: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 0.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 33: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 33: Valset pareto front aggregate score: 0.85
+Iteration 33: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17}, 5: {1, 5, 6, 11, 12, 13, 14, 17}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 8: {2, 3, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 11: {0, 2, 4, 6, 9, 10, 11, 14}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17}, 14: {6, 7, 9, 10, 11, 12, 13, 15, 16, 17}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17}}
+Iteration 33: Best valset aggregate score so far: 0.85
+Iteration 33: Best program as per aggregate score on valset: 11
+Iteration 33: Best score on valset: 0.85
+Iteration 33: Linear pareto front program index: 11
+Iteration 33: New program candidate index: 17
+Iteration 34: Selected program 11 score: 0.85
+Iteration 34: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose. Ensure `<number>` is a plain numeral the grader can parse (e.g., `6160`, `4848.48`), not a symbolic/rational form like `160000/33`, unless the problem explicitly requests a fraction. Do not round unless the problem explicitly asks for rounding.
+Iteration 34: New subsample score 2.0 is not better than old score 2.0, skipping
+Iteration 35: Selected program 11 score: 0.85
+Iteration 35: All subsample scores perfect for parent 11. Skipping.
+Iteration 35: Reflective mutation did not propose a new candidate
+Iteration 36: Selected program 11 score: 0.85
+Iteration 36: All subsample scores perfect for parent 11. Skipping.
+Iteration 36: Reflective mutation did not propose a new candidate
+Iteration 37: Selected program 11 score: 0.85
+Iteration 37: All subsample scores perfect for parent 11. Skipping.
+Iteration 37: Reflective mutation did not propose a new candidate
+Iteration 38: Selected program 11 score: 0.85
+Iteration 38: Proposed new text for instructions: Solve the given optimization problem and return the optimal objective value in the requested output format.
+
+- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.
+- Parse numbers exactly as written (including commas/zeros and stated units such as dollars, thousands, pounds); keep all computations and the final objective in the same units as the statement.
+- Choose decision variables with domains that match the statement:
+  - If the statement explicitly allows divisibility / real-valued amounts / “any nonnegative area/amount,” treat variables as continuous.
+  - If the statement describes variables as counts of indivisible items (e.g., “number of units/packs/people/trucks/machines to run”), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.
+- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).
+  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or “buy now, sell later” rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+  - Logical-constraint check (apply when the problem includes implications or exclusivity such as “if A then not B,” “if A then B,” “at most/at least one of…”, “cannot exceed…”): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.
+  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.
+  - Indivisible-item value/difference check (apply when allocating indivisible items with stated values and the objective is a difference/absolute difference between two totals): recompute the two totals from the chosen allocation and confirm the reported minimum difference is consistent with the value granularity implied by the inputs (e.g., it must be a multiple of the gcd/common unit of the item values as written). Use this only as a consistency check; do not infer any scaling not stated.
+- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values in the original units, and (ii) the decision values satisfy all extracted constraints. Do not add extra output; use this only to prevent unverified/unchecked results.
+- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.
+- Preserve valid reasoning steps and state when each check applies (e.g., “because variables are continuous,” “because variables represent counts,” “because a fixed cost triggers when any flow uses a facility”).
+- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.
+- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.
+Iteration 38: Accepted candidate (subsample score 2.0 -> 3.0); running full eval.
+Iteration 38: Valset score for new program: 0.7 (coverage 20 / 20)
+Iteration 38: Val aggregate for new program: 0.7
+Iteration 38: Individual valset scores for new program: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 0.0, 6: 1.0, 7: 0.0, 8: 0.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 0.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 38: New valset pareto front scores: {0: 0.0, 1: 0.0, 2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0, 6: 1.0, 7: 0.0, 8: 1.0, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0, 13: 1.0, 14: 1.0, 15: 1.0, 16: 1.0, 17: 1.0, 18: 1.0, 19: 1.0}
+Iteration 38: Valset pareto front aggregate score: 0.85
+Iteration 38: Updated valset pareto front programs: {0: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 1: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 2: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 3: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 4: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18}, 5: {1, 5, 6, 11, 12, 13, 14, 17}, 6: {0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 7: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 8: {2, 3, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17}, 9: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 10: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 11: {0, 2, 4, 6, 9, 10, 11, 14, 18}, 12: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 13: {0, 2, 3, 4, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 14: {6, 7, 9, 10, 11, 12, 13, 15, 16, 17}, 15: {0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 16: {1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 17: {1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 18: {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}, 19: {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18}}
+Iteration 38: Best valset aggregate score so far: 0.85
+Iteration 38: Best program as per aggregate score on valset: 11
+Iteration 38: Best score on valset: 0.85
+Iteration 38: Linear pareto front program index: 11
+Iteration 38: New program candidate index: 18

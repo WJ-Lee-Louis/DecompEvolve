@@ -1,0 +1,67 @@
+{
+    "index": 31,
+    "question": "A product consists of three components produced by four workshops, each with a limited number of production hours. Table 1.4 below provides the production rates of the three components. The objective is to determine the number of hours each workshop should allocate to each component to maximize the number of completed products. Formulate this problem.\n\nTable 1.4\n\n| Workshop | Production Capacity (hours) | Production Rate (units/hour) |   |   |\n| :------: | :-------------------------: | :--------------------------: | - | - |\n|          |                             | Component 1 | Component 2  | Component 3 |\n|    A     |           100               |      10      |      15     |      5      |\n|    B     |           150               |      15      |      10     |      5      |\n|    C     |           80                |      20      |      5      |      10     |\n|    D     |           200               |      10      |      15     |      20     |",
+    "expected_answer": 2924,
+    "status": "format_error",
+    "correct": false,
+    "parsed_answer": null,
+    "output_text": "Let\n\nx_A1 = hours in workshop A producing component 1  \nx_A2 = hours in workshop A producing component 2  \nx_A3 = hours in workshop A producing component 3  \n\nx_B1 = hours in workshop B producing component 1  \nx_B2 = hours in workshop B producing component 2  \nx_B3 = hours in workshop B producing component 3  \n\nx_C1 = hours in workshop C producing component 1  \nx_C2 = hours in workshop C producing component 2  \nx_C3 = hours in workshop C producing component 3  \n\nx_D1 = hours in workshop D producing component 1  \nx_D2 = hours in workshop D producing component 2  \nx_D3 = hours in workshop D producing component 3  \n\nLet y be the number of completed products (each product requires 1 unit of each component).\n\nObjective:\nMaximize y\n\nSubject to workshop time-capacity constraints:\nx_A1 + x_A2 + x_A3 \u2264 100  \nx_B1 + x_B2 + x_B3 \u2264 150  \nx_C1 + x_C2 + x_C3 \u2264 80  \nx_D1 + x_D2 + x_D3 \u2264 200  \n\nComponent availability constraints (total units of each component produced must at least meet y):\n10 x_A1 + 15 x_B1 + 20 x_C1 + 10 x_D1 \u2265 y   (component 1)  \n15 x_A2 + 10 x_B2 + 5 x_C2 + 15 x_D2 \u2265 y    (component 2)  \n5 x_A3 + 5 x_B3 + 10 x_C3 + 20 x_D3 \u2265 y     (component 3)  \n\nNonnegativity:\nx_A1, x_A2, x_A3 \u2265 0  \nx_B1, x_B2, x_B3 \u2265 0  \nx_C1, x_C2, x_C3 \u2265 0  \nx_D1, x_D2, x_D3 \u2265 0  \ny \u2265 0\n\nAnswer: cannot justify an integer optimum",
+    "response": {
+        "id": "chatcmpl-EubeC55sG7bRYoguTst95YpMicSiW",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let\n\nx_A1 = hours in workshop A producing component 1  \nx_A2 = hours in workshop A producing component 2  \nx_A3 = hours in workshop A producing component 3  \n\nx_B1 = hours in workshop B producing component 1  \nx_B2 = hours in workshop B producing component 2  \nx_B3 = hours in workshop B producing component 3  \n\nx_C1 = hours in workshop C producing component 1  \nx_C2 = hours in workshop C producing component 2  \nx_C3 = hours in workshop C producing component 3  \n\nx_D1 = hours in workshop D producing component 1  \nx_D2 = hours in workshop D producing component 2  \nx_D3 = hours in workshop D producing component 3  \n\nLet y be the number of completed products (each product requires 1 unit of each component).\n\nObjective:\nMaximize y\n\nSubject to workshop time-capacity constraints:\nx_A1 + x_A2 + x_A3 \u2264 100  \nx_B1 + x_B2 + x_B3 \u2264 150  \nx_C1 + x_C2 + x_C3 \u2264 80  \nx_D1 + x_D2 + x_D3 \u2264 200  \n\nComponent availability constraints (total units of each component produced must at least meet y):\n10 x_A1 + 15 x_B1 + 20 x_C1 + 10 x_D1 \u2265 y   (component 1)  \n15 x_A2 + 10 x_B2 + 5 x_C2 + 15 x_D2 \u2265 y    (component 2)  \n5 x_A3 + 5 x_B3 + 10 x_C3 + 20 x_D3 \u2265 y     (component 3)  \n\nNonnegativity:\nx_A1, x_A2, x_A3 \u2265 0  \nx_B1, x_B2, x_B3 \u2265 0  \nx_C1, x_C2, x_C3 \u2265 0  \nx_D1, x_D2, x_D3 \u2265 0  \ny \u2265 0\n\nAnswer: cannot justify an integer optimum",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 633,
+            "prompt_tokens": 293,
+            "total_tokens": 926,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 188,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 293,
+        "output_tokens": 633,
+        "total_tokens": 926,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 188
+        }
+    },
+    "latency_seconds": 10.151217117,
+    "split": "val",
+    "difficulty": "Easy",
+    "stage": "seed_validation"
+}

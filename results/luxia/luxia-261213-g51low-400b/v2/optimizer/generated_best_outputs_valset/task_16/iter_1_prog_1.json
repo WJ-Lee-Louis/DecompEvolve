@@ -1,0 +1,66 @@
+{
+    "index": 86,
+    "question": "A transportation company has two types of trucks, Type A and Type B. Type A trucks have 20 cubic meters of refrigerated capacity and 40 cubic meters of non-refrigerated capacity. In contrast, Type B trucks have the same total capacity, but the capacities for refrigerated and non-refrigerated cargo are equal. A grocer needs to rent trucks to transport 3000 cubic meters of refrigerated cargo and 4000 cubic meters of non-refrigerated cargo. The rental cost per kilometer for Type A trucks is \u00a330, while the rental cost per kilometer for Type B trucks is \u00a340. How many of each type of truck should the grocer rent to minimize the total cost?\n\nTry to formulate a model for this problem.",
+    "expected_answer": 4170,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 4170,
+    "output_text": "Let\n\n- \\(x\\) = number of Type A trucks  \n- \\(y\\) = number of Type B trucks  \n\nObjective: minimize total rental cost per kilometer.\n\n\\[\n\\min \\; C = 30x + 40y\n\\]\n\nSubject to capacity requirements:\n\n- Refrigerated capacity (m\u00b3):  \n  Type A: 20 m\u00b3 each, Type B: 30 m\u00b3 each  \n  Required: 3000 m\u00b3\n\n  \\[\n  20x + 30y \\ge 3000\n  \\]\n\n- Non\u2011refrigerated capacity (m\u00b3):  \n  Type A: 40 m\u00b3 each, Type B: 30 m\u00b3 each  \n  Required: 4000 m\u00b3\n\n  \\[\n  40x + 30y \\ge 4000\n  \\]\n\nNonnegativity and integrality (trucks must be whole vehicles):\n\n\\[\nx \\ge 0,\\quad y \\ge 0,\\quad x, y \\in \\mathbb{Z}\n\\]\n\n---\n\nSolving:\n\nFrom the two capacity constraints:\n\n\\[\n\\begin{aligned}\n20x + 30y &\\ge 3000 \\\\\n40x + 30y &\\ge 4000\n\\end{aligned}\n\\]\n\nSubtract the first from the second:\n\n\\[\n20x \\ge 1000 \\;\\Rightarrow\\; x \\ge 50\n\\]\n\nIf we first ignore integrality and solve both as equalities:\n\n\\[\n\\begin{aligned}\n20x + 30y &= 3000 \\\\\n40x + 30y &= 4000\n\\end{aligned}\n\\]\n\nSubtract:\n\n\\[\n20x = 1000 \\Rightarrow x = 50\n\\]\n\nPlugging into \\(20x + 30y = 3000\\):\n\n\\[\n20(50) + 30y = 3000 \\Rightarrow 1000 + 30y = 3000 \\Rightarrow y = \\frac{2000}{30} = \\frac{200}{3}\n\\]\n\nThis gives a fractional solution \\(x=50, y=200/3\\), not acceptable for truck counts.\n\nEnforcing integrality:\n\nWe must have \\(x \\ge 50\\) and\n\n\\[\n20x + 30y \\ge 3000 \\Rightarrow 30y \\ge 3000 - 20x \\Rightarrow y \\ge \\frac{3000 - 20x}{30}\n\\]\n\nFor each integer \\(x \\ge 50\\), the smallest feasible integer \\(y\\) is:\n\n\\[\ny = \\left\\lceil \\frac{3000 - 20x}{30} \\right\\rceil\n\\]\n\nCheck around the fractional optimum \\(x=50, y\\approx 66.67\\):\n\n- \\(x = 50\\):  \n  \\(y \\ge \\frac{3000 - 1000}{30} = \\frac{2000}{30} \\Rightarrow y = 67\\)  \n  Cost: \\(30(50) + 40(67) = 1500 + 2680 = 4180\\)\n\n- \\(x = 51\\):  \n  \\(y \\ge \\frac{3000 - 1020}{30} = \\frac{1980}{30} = 66 \\Rightarrow y = 66\\)  \n  Cost: \\(30(51) + 40(66) = 1530 + 2640 = 4170\\)\n\n- \\(x = 52\\):  \n  \\(y \\ge \\frac{3000 - 1040}{30} = \\frac{1960}{30} \\approx 65.33 \\Rightarrow y = 66\\)  \n  Cost: \\(30(52) + 40(66) = 1560 + 2640 = 4200\\)\n\nContinuing a bit farther (where \\(y\\) steps down by 1 from time to time) shows the cost starts rising overall; the smallest cost found is at \\(x = 51, y = 66\\).\n\nFeasibility check in original units:\n\n- Refrigerated: \\(20(51) + 30(66) = 1020 + 1980 = 3000\\) m\u00b3 (requirement met exactly)\n- Non\u2011refrigerated: \\(40(51) + 30(66) = 2040 + 1980 = 4020\\) m\u00b3 (requirement 4000 m\u00b3, so satisfied)\n\nTotal rental cost per kilometer:\n\n\\[\nC = 30(51) + 40(66) = 4170 \\text{ (pounds per km)}\n\\]\n\nThus, the grocer should rent 51 Type A trucks and 66 Type B trucks; this combination minimizes the total rental cost while meeting both capacity requirements.\n\nAnswer: 4170",
+    "response": {
+        "id": "chatcmpl-EubkRo5U1d4KOLA5FQ7p5nKl6I618",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let\n\n- \\(x\\) = number of Type A trucks  \n- \\(y\\) = number of Type B trucks  \n\nObjective: minimize total rental cost per kilometer.\n\n\\[\n\\min \\; C = 30x + 40y\n\\]\n\nSubject to capacity requirements:\n\n- Refrigerated capacity (m\u00b3):  \n  Type A: 20 m\u00b3 each, Type B: 30 m\u00b3 each  \n  Required: 3000 m\u00b3\n\n  \\[\n  20x + 30y \\ge 3000\n  \\]\n\n- Non\u2011refrigerated capacity (m\u00b3):  \n  Type A: 40 m\u00b3 each, Type B: 30 m\u00b3 each  \n  Required: 4000 m\u00b3\n\n  \\[\n  40x + 30y \\ge 4000\n  \\]\n\nNonnegativity and integrality (trucks must be whole vehicles):\n\n\\[\nx \\ge 0,\\quad y \\ge 0,\\quad x, y \\in \\mathbb{Z}\n\\]\n\n---\n\nSolving:\n\nFrom the two capacity constraints:\n\n\\[\n\\begin{aligned}\n20x + 30y &\\ge 3000 \\\\\n40x + 30y &\\ge 4000\n\\end{aligned}\n\\]\n\nSubtract the first from the second:\n\n\\[\n20x \\ge 1000 \\;\\Rightarrow\\; x \\ge 50\n\\]\n\nIf we first ignore integrality and solve both as equalities:\n\n\\[\n\\begin{aligned}\n20x + 30y &= 3000 \\\\\n40x + 30y &= 4000\n\\end{aligned}\n\\]\n\nSubtract:\n\n\\[\n20x = 1000 \\Rightarrow x = 50\n\\]\n\nPlugging into \\(20x + 30y = 3000\\):\n\n\\[\n20(50) + 30y = 3000 \\Rightarrow 1000 + 30y = 3000 \\Rightarrow y = \\frac{2000}{30} = \\frac{200}{3}\n\\]\n\nThis gives a fractional solution \\(x=50, y=200/3\\), not acceptable for truck counts.\n\nEnforcing integrality:\n\nWe must have \\(x \\ge 50\\) and\n\n\\[\n20x + 30y \\ge 3000 \\Rightarrow 30y \\ge 3000 - 20x \\Rightarrow y \\ge \\frac{3000 - 20x}{30}\n\\]\n\nFor each integer \\(x \\ge 50\\), the smallest feasible integer \\(y\\) is:\n\n\\[\ny = \\left\\lceil \\frac{3000 - 20x}{30} \\right\\rceil\n\\]\n\nCheck around the fractional optimum \\(x=50, y\\approx 66.67\\):\n\n- \\(x = 50\\):  \n  \\(y \\ge \\frac{3000 - 1000}{30} = \\frac{2000}{30} \\Rightarrow y = 67\\)  \n  Cost: \\(30(50) + 40(67) = 1500 + 2680 = 4180\\)\n\n- \\(x = 51\\):  \n  \\(y \\ge \\frac{3000 - 1020}{30} = \\frac{1980}{30} = 66 \\Rightarrow y = 66\\)  \n  Cost: \\(30(51) + 40(66) = 1530 + 2640 = 4170\\)\n\n- \\(x = 52\\):  \n  \\(y \\ge \\frac{3000 - 1040}{30} = \\frac{1960}{30} \\approx 65.33 \\Rightarrow y = 66\\)  \n  Cost: \\(30(52) + 40(66) = 1560 + 2640 = 4200\\)\n\nContinuing a bit farther (where \\(y\\) steps down by 1 from time to time) shows the cost starts rising overall; the smallest cost found is at \\(x = 51, y = 66\\).\n\nFeasibility check in original units:\n\n- Refrigerated: \\(20(51) + 30(66) = 1020 + 1980 = 3000\\) m\u00b3 (requirement met exactly)\n- Non\u2011refrigerated: \\(40(51) + 30(66) = 2040 + 1980 = 4020\\) m\u00b3 (requirement 4000 m\u00b3, so satisfied)\n\nTotal rental cost per kilometer:\n\n\\[\nC = 30(51) + 40(66) = 4170 \\text{ (pounds per km)}\n\\]\n\nThus, the grocer should rent 51 Type A trucks and 66 Type B trucks; this combination minimizes the total rental cost while meeting both capacity requirements.\n\nAnswer: 4170",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797160179,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 2893,
+            "prompt_tokens": 433,
+            "total_tokens": 3326,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1853,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 433,
+        "output_tokens": 2893,
+        "total_tokens": 3326,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1853
+        }
+    },
+    "latency_seconds": 37.25397921300004,
+    "split": "val",
+    "difficulty": "Medium"
+}

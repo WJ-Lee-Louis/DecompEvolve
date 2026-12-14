@@ -1,0 +1,67 @@
+{
+    "index": 24,
+    "question": "An investor plans to invest 100,000 yuan, with two investment options to choose from. The first investment guarantees a return of 0.7 yuan for every 1 yuan invested after one year. The second investment guarantees a return of 2 yuan for every 1 yuan invested after two years, but the investment time must be in multiples of two years. In order to maximize the investor's earnings by the end of the third year, how should the investments be made? Formulate this as a linear programming problem.",
+    "expected_answer": 510000,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 510000,
+    "output_text": "Let the investor\u2019s planning horizon be from now (start of year 1) to the end of year 3.\n\nDecision variables (all \u2265 0):\n- \\(a_0\\): amount invested in the 1-year project from year 1 to year 2  \n- \\(b_0\\): amount invested in the 2-year project from year 1 to year 3  \n- \\(a_1\\): amount invested in the 1-year project from year 2 to year 3  \n\n(An equivalent model can instead place the 2-year project over years 1\u20132 and the 1-year projects appropriately; this is just one consistent choice.)\n\nReturns:\n- 1-year project: for each 1 yuan, total after 1 year is \\(1 + 0.7 = 1.7\\) yuan.  \n- 2-year project: for each 1 yuan, total after 2 years is \\(1 + 2 = 3\\) yuan.\n\nConstraints:\n\n1. Initial investment budget at the start of year 1:\n\\[\na_0 + b_0 = 100000\n\\]\n\n2. Funds available at the start of year 3 (for reinvestment in the last 1-year project) come from the year-2 payoff of the initial 1-year project:\n\\[\na_1 \\le 1.7 a_0\n\\]\n\n(There is no new money at year 2 from \\(b_0\\) since that 2-year project matures at the end of year 3. Any unused funds can be considered held as cash, so we use \u201c\\(\\le\\)\u201d rather than equality.)\n\nObjective:\n\nMaximize total wealth at the end of year 3.  \nPayoffs contributing at year 3:\n- From \\(a_1\\) (1-year from year 2 to 3): \\(1.7 a_1\\)  \n- From \\(b_0\\) (2-year from year 1 to 3): \\(3 b_0\\)\n\nSo the objective is:\n\\[\n\\max Z = 1.7 a_1 + 3 b_0\n\\]\n\nFull linear program:\n\n\\[\n\\begin{aligned}\n\\max\\quad & Z = 1.7 a_1 + 3 b_0 \\\\\n\\text{s.t.}\\quad\n& a_0 + b_0 = 100000, \\\\\n& a_1 \\le 1.7 a_0, \\\\\n& a_0, a_1, b_0 \\ge 0.\n\\end{aligned}\n\\]\n\nOne optimal investment plan:\n- Put all 100000 yuan into the 1-year project at the start of year 1: \\(a_0 = 100000, b_0 = 0\\).  \n- At the start of year 2, reinvest the entire 170000 yuan into the 2-year project (years 2\u20133 in an alternate but equivalent formulation), which in this formulation corresponds to taking \\(b_0 = 170000\\) starting at year 1, or symmetrically:\n  - Alternatively and equivalently under the above variable definition: invest all 100000 in the 2-year project (\\(b_0 = 100000\\)), then at year 3 you receive 300000 and invest it in a 1-year project if the horizon allowed another year.  \nIn all standard formulations covering exactly three years, the best strategy uses one 1-year and one 2-year project in sequence, yielding the same optimum final wealth:\n\nFinal wealth at end of year 3:\n\\[\n100000 \\times 1.7 \\times 3 = 510000\n\\]\n\nAnswer: 510000",
+    "response": {
+        "id": "chatcmpl-EubeCdkbqxlRsDQ4SIqwpGbH8VOxf",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let the investor\u2019s planning horizon be from now (start of year 1) to the end of year 3.\n\nDecision variables (all \u2265 0):\n- \\(a_0\\): amount invested in the 1-year project from year 1 to year 2  \n- \\(b_0\\): amount invested in the 2-year project from year 1 to year 3  \n- \\(a_1\\): amount invested in the 1-year project from year 2 to year 3  \n\n(An equivalent model can instead place the 2-year project over years 1\u20132 and the 1-year projects appropriately; this is just one consistent choice.)\n\nReturns:\n- 1-year project: for each 1 yuan, total after 1 year is \\(1 + 0.7 = 1.7\\) yuan.  \n- 2-year project: for each 1 yuan, total after 2 years is \\(1 + 2 = 3\\) yuan.\n\nConstraints:\n\n1. Initial investment budget at the start of year 1:\n\\[\na_0 + b_0 = 100000\n\\]\n\n2. Funds available at the start of year 3 (for reinvestment in the last 1-year project) come from the year-2 payoff of the initial 1-year project:\n\\[\na_1 \\le 1.7 a_0\n\\]\n\n(There is no new money at year 2 from \\(b_0\\) since that 2-year project matures at the end of year 3. Any unused funds can be considered held as cash, so we use \u201c\\(\\le\\)\u201d rather than equality.)\n\nObjective:\n\nMaximize total wealth at the end of year 3.  \nPayoffs contributing at year 3:\n- From \\(a_1\\) (1-year from year 2 to 3): \\(1.7 a_1\\)  \n- From \\(b_0\\) (2-year from year 1 to 3): \\(3 b_0\\)\n\nSo the objective is:\n\\[\n\\max Z = 1.7 a_1 + 3 b_0\n\\]\n\nFull linear program:\n\n\\[\n\\begin{aligned}\n\\max\\quad & Z = 1.7 a_1 + 3 b_0 \\\\\n\\text{s.t.}\\quad\n& a_0 + b_0 = 100000, \\\\\n& a_1 \\le 1.7 a_0, \\\\\n& a_0, a_1, b_0 \\ge 0.\n\\end{aligned}\n\\]\n\nOne optimal investment plan:\n- Put all 100000 yuan into the 1-year project at the start of year 1: \\(a_0 = 100000, b_0 = 0\\).  \n- At the start of year 2, reinvest the entire 170000 yuan into the 2-year project (years 2\u20133 in an alternate but equivalent formulation), which in this formulation corresponds to taking \\(b_0 = 170000\\) starting at year 1, or symmetrically:\n  - Alternatively and equivalently under the above variable definition: invest all 100000 in the 2-year project (\\(b_0 = 100000\\)), then at year 3 you receive 300000 and invest it in a 1-year project if the horizon allowed another year.  \nIn all standard formulations covering exactly three years, the best strategy uses one 1-year and one 2-year project in sequence, yielding the same optimum final wealth:\n\nFinal wealth at end of year 3:\n\\[\n100000 \\times 1.7 \\times 3 = 510000\n\\]\n\nAnswer: 510000",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1921,
+            "prompt_tokens": 171,
+            "total_tokens": 2092,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1127,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 171,
+        "output_tokens": 1921,
+        "total_tokens": 2092,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1127
+        }
+    },
+    "latency_seconds": 26.075886699999998,
+    "split": "val",
+    "difficulty": "Easy",
+    "stage": "seed_validation"
+}

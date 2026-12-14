@@ -1,0 +1,66 @@
+{
+    "index": 89,
+    "question": "A store wants to clear out 200 shirts and 100 pairs of pants from last season. They decide to introduce two promotional packages, A and B. Package A includes one shirt and two pairs of pants, priced at \u00a330. Package B includes three shirts and one pair of pants, priced at \u00a350. The store does not want to sell fewer than 20 A packages and 10 B packages. How many of each package do they need to sell to maximize the revenue from the promotion?\n\nTry to establish a model for this problem.",
+    "expected_answer": 3600,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 3600,
+    "output_text": "Let\n\n- \\(x\\) = number of package A sold  \n- \\(y\\) = number of package B sold  \n\n**Objective (maximize revenue):**\n\nEach A yields \u00a330, each B yields \u00a350, so\n\n\\[\n\\max Z = 30x + 50y\n\\]\n\n**Constraints:**\n\n1. Shirt availability (1 shirt in A, 3 in B, total 200 shirts):\n\n\\[\nx + 3y \\le 200\n\\]\n\n2. Pants availability (2 pants in A, 1 in B, total 100 pants):\n\n\\[\n2x + y \\le 100\n\\]\n\n3. Minimum promotion quantities:\n\n\\[\nx \\ge 20\n\\]\n\\[\ny \\ge 10\n\\]\n\n4. Nonnegativity and integrality (can\u2019t sell fractional packages):\n\n\\[\nx, y \\ge 0,\\quad x, y \\in \\mathbb{Z}\n\\]\n\n**Solve:**\n\nSince prices are positive, it is optimal to use all inventory if possible. Solve the system where both inventories are exactly used:\n\n\\[\n\\begin{cases}\nx + 3y = 200\\\\\n2x + y = 100\n\\end{cases}\n\\]\n\nFrom the second: \\(x = \\frac{100 - y}{2}\\). Substitute into the first:\n\n\\[\n\\frac{100 - y}{2} + 3y = 200\n\\]\n\n\\[\n100 - y + 6y = 400\n\\]\n\n\\[\n5y = 300 \\Rightarrow y = 60\n\\]\n\nThen\n\n\\[\nx = \\frac{100 - 60}{2} = 20\n\\]\n\nCheck minimums: \\(x = 20 \\ge 20\\), \\(y = 60 \\ge 10\\) \u2192 OK.  \nCheck capacities: both constraints are equalities, so all stock is used.\n\nRevenue:\n\n\\[\nZ = 30(20) + 50(60) = 600 + 3000 = 3600\n\\]\n\nSo they should sell 20 packages of A and 60 packages of B, yielding maximum revenue of \u00a33600.\n\nAnswer: 3600",
+    "response": {
+        "id": "chatcmpl-EubmrI1BRccUmlGlmzhjOEKRwKVi8",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let\n\n- \\(x\\) = number of package A sold  \n- \\(y\\) = number of package B sold  \n\n**Objective (maximize revenue):**\n\nEach A yields \u00a330, each B yields \u00a350, so\n\n\\[\n\\max Z = 30x + 50y\n\\]\n\n**Constraints:**\n\n1. Shirt availability (1 shirt in A, 3 in B, total 200 shirts):\n\n\\[\nx + 3y \\le 200\n\\]\n\n2. Pants availability (2 pants in A, 1 in B, total 100 pants):\n\n\\[\n2x + y \\le 100\n\\]\n\n3. Minimum promotion quantities:\n\n\\[\nx \\ge 20\n\\]\n\\[\ny \\ge 10\n\\]\n\n4. Nonnegativity and integrality (can\u2019t sell fractional packages):\n\n\\[\nx, y \\ge 0,\\quad x, y \\in \\mathbb{Z}\n\\]\n\n**Solve:**\n\nSince prices are positive, it is optimal to use all inventory if possible. Solve the system where both inventories are exactly used:\n\n\\[\n\\begin{cases}\nx + 3y = 200\\\\\n2x + y = 100\n\\end{cases}\n\\]\n\nFrom the second: \\(x = \\frac{100 - y}{2}\\). Substitute into the first:\n\n\\[\n\\frac{100 - y}{2} + 3y = 200\n\\]\n\n\\[\n100 - y + 6y = 400\n\\]\n\n\\[\n5y = 300 \\Rightarrow y = 60\n\\]\n\nThen\n\n\\[\nx = \\frac{100 - 60}{2} = 20\n\\]\n\nCheck minimums: \\(x = 20 \\ge 20\\), \\(y = 60 \\ge 10\\) \u2192 OK.  \nCheck capacities: both constraints are equalities, so all stock is used.\n\nRevenue:\n\n\\[\nZ = 30(20) + 50(60) = 600 + 3000 = 3600\n\\]\n\nSo they should sell 20 packages of A and 60 packages of B, yielding maximum revenue of \u00a33600.\n\nAnswer: 3600",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797160329,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 672,
+            "prompt_tokens": 842,
+            "total_tokens": 1514,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 201,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 842,
+        "output_tokens": 672,
+        "total_tokens": 1514,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 201
+        }
+    },
+    "latency_seconds": 13.192738415000008,
+    "split": "val",
+    "difficulty": "Medium"
+}

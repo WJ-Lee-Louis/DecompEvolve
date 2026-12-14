@@ -7,12 +7,13 @@
 %   experiments/decompevolve_v2/compare.py     — 조건 간 짝지은 비교(McNemar), 노출 funnel
 %   experiments/api_baseline/evaluation.py, prompts/optimind_baseline.txt — seed 지침과 답안 계약
 %   reports/WJ/261128_DecompEvolve_v2.html (2026-12-11 수정본)
-% V1(2변수 solver 검증, 실수 코드, 난이도 사다리)은 부록 A 에만 쓴다.
+% 이전 버전(V1)의 설계 이력은 다루지 않는다.
 
 \method{} keeps the search procedure of \gepa{} and changes two of its inputs: the feedback given to the reflection model (\S\ref{sec:method:diagnosis}--\ref{sec:method:reflection}) and the minibatches on which candidates are compared (\S\ref{sec:method:synthesis}--\ref{sec:method:exposure}).
 In terms of the study strategy in \S\ref{sec:intro}, the diagnosis grades the written solution against a stage-wise rubric, and synthesis together with exposure gives repeated practice on the weak problem type.
-Solving, diagnosis, and reflection all use the same frozen small model, so the model grades and revises its own work.
-Only authoring new problems uses a stronger model, which plays the role of the teacher who writes practice problems.
+The method does not fix which model plays which role.
+In the basic design, solving, diagnosis, and reflection use the same frozen small model, so the model grades and revises its own work, and only authoring uses a stronger model, which plays the role of the teacher who writes practice problems.
+In our experiments the solver is \texttt{gpt-5.1} and the other three roles use \texttt{gpt-5.2} (\S\ref{sec:setup:models}).
 Algorithm~\ref{alg:decompevolve} summarizes one run, and Figure~\ref{fig:overview} shows the data flow.
 
 \begin{figure*}[t]
@@ -70,7 +71,6 @@ The minibatch is always drawn from the same fixed $\Dtrain$.
 \subsection{Diagnostic Decomposition}\label{sec:method:diagnosis}
 
 For every training problem that the parent answered incorrectly, the diagnosis model $M_d$ compares the full public solution with the problem statement.
-$M_d$ is the same model as the solver, run with low reasoning effort.
 Failures with a deterministic cause skip this call.
 A format violation or an execution failure keeps its recorded status.
 An incorrect answer with no visible work (only the final line) is labeled \emph{unknown} by the program.
@@ -110,8 +110,6 @@ The status takes one of four values:
   \item \textbf{label\_conflict}: the requested quantity and the reference value demonstrably conflict. Because this status removes an example from the reflection input, it requires literal quotations, of the condition from the problem and of the evidence from the solution. The program verifies that both spans occur verbatim; otherwise the claim is recorded as unsupported and the example is kept. A confirmed conflict keeps its score but is withheld from the reflection model. A model's assertion or a different final answer is not enough.
 \end{itemize}
 A wrong final number alone never establishes a cause.
-Malformed diagnoses and diagnosis calls that exceed their time or token limit are recorded separately from \emph{unknown}.
-We record them separately so that the diagnosis rate reflects evidence, not infrastructure failures.
 
 \paragraph{Example.}
 Consider a cyclic staffing problem.
@@ -125,13 +123,18 @@ It proposes the check ``when an activity spans several periods of a repeating sc
 This is narrower than ``constraint error'' and can be tested on a new problem, so it is modelable.
 If the reported staffing plan instead implied a different cost from the total stated, but the solution never showed how the total was computed, the diagnosis would be \emph{partial}.
 Its check would then be to recompute the total cost from the staffing levels and unit costs.
-\todo{Replace with a real diagnosis from the final V2 run.}
+A grounded diagnosis from our run (\S\ref{sec:results:diagnosis}) has the same form.
+In a farm-planning training problem, apple acreage $A$ must be at least three times lemon acreage $L$, and at most two fruit types may be grown.
+The solver proposed 80 acres of oranges and 40 of lemons with a profit of 296{,}000.
+The diagnosis quoted the plan ($A=0$, $L=40$), showed that it violates $A\geq 3L$ because $0\geq 120$ is false, and explained that enforcing the constraint rules out lemons in any plan with at most two types.
+Its check was to test each proposed crop mix against every linking constraint, in particular when one side of the constraint is zero and the other is positive.
+This diagnosis was the source of synthetic problem $-2$ (Table~\ref{tab:synthetic}).
 
 \subsection{Diagnosis-Conditioned Reflection}\label{sec:method:reflection}
 
 The reflection input of \gepa{} (problem, trace, score, reference) is extended with the diagnosis of each failed example.
 Correctly solved problems in the minibatch remain in the input without a diagnosis, so that the reflection model can see which parts of the parent's strategy already work and should be preserved.
-The reflection model is the same small model as the solver.
+In the basic design the reflection model is the same small model as the solver; in our experiments it is \texttt{gpt-5.2}.
 The mutation prompt asks it to use the reported discrepancy and check to propose a concrete instruction that transfers, favoring the \emph{smallest conditional edit}: a check together with the circumstances in which it applies.
 For example, ``if the schedule repeats and an activity covers several periods, mark the periods each start covers before writing the demand constraints'' applies only to cyclic schedules.
 An unconditional rule such as ``always maximize profit'', learned from three profit problems, would hurt on cost-minimization problems.
@@ -146,7 +149,6 @@ The prompt also states the following constraints.
 These constraints target generic advice, rules induced from minibatch coincidences, and the growth of prompts that overfit the training distribution~\citep{fu2026textreg}.
 The diagnosis is advisory.
 It is not inserted into the child verbatim, and the child is still accepted or rejected by the same minibatch test as in \gepa{}.
-All conditions in \S\ref{sec:method:ablation} use this mutation prompt, including the one without diagnosis, so that the comparison isolates the diagnosis itself.
 
 \subsection{Failure-Guided Subproblem Synthesis}\label{sec:method:synthesis}
 
@@ -156,11 +158,9 @@ A new problem that contains the same pitfall shows whether a revised instruction
 
 \paragraph{What a subproblem is.}
 We use \emph{subproblem} for a training problem built around one diagnosed weakness.
-Our first design took the term literally.
-For a reversed inequality, it would generate drills for the sub-skills involved: translate ``at least~4'' into ``$\geq 4$'', repair a given formulation, or decide whether a given point is feasible.
+Taken literally, the term would suggest drills for the sub-skills involved; for a reversed inequality, these would be: translate ``at least~4'' into ``$\geq 4$'', repair a given formulation, or decide whether a given point is feasible.
 Such drills have checkable answers, but they do not share the output contract of the benchmark (a single optimal value), and they remove the context in which the mistake occurred.
 We therefore synthesize complete optimization problems in which the diagnosed weakness is the decisive step.
-Appendix~\ref{app:history} reports how an intermediate version, which reduced each source to a two-variable problem, behaved.
 
 \paragraph{Eligibility.}
 A diagnosis can seed synthesis only if it is \emph{grounded} and \emph{modelable}, and only if it comes from an original training problem.
@@ -194,9 +194,8 @@ It must then solve its own final wording, checking feasibility, optimality, the 
 It returns only the question and its integer answer, or a reason for declining if the source is ambiguous, the output contract prevents a faithful variant, or it cannot establish the answer.
 The program rejects a declined request, a non-integer answer, and a question whose whitespace- and case-normalized text duplicates an existing problem.
 The mathematical correctness of the answer therefore rests on the author's own solution, and no external solver is called.
-This makes it possible to synthesize problems of any structure the source has, at the cost of a weaker guarantee than exact computation (Appendix~\ref{app:history} describes the solver-certified alternative we used first).
+This makes it possible to synthesize problems of any structure the source has, at the cost of a weaker guarantee than exact computation.
 When the author and the solver come from the same model family, they may also share blind spots, and the author may confirm a wrong answer that the solver then also gives.
-\todo{Report a manual or solver-based audit of a sample of author-certified answers.}
 
 The solver model sees only the problem text and the current instruction.
 The reference answer stays in the synthesis log.
@@ -227,17 +226,6 @@ With one source and $N=34$, $p_t=3/35\approx 8.6\%$.
 The parent solves the synthetic problem with its current instruction.
 If a child is proposed, the child solves it too, so the problem takes part in the strict acceptance test of \S\ref{sec:method:gepa}.
 
-For comparison, we also define a \emph{once} policy.
-It inserts each accepted variant into the minibatch of the iteration in which it is generated and never draws it again.
-It tests whether keeping variants in a pool and drawing them again matters.
-
-Under the persistent policy, \emph{generation} and \emph{exposure} are separate events.
-A variant may wait several iterations before it is drawn, or it may never be drawn before the budget runs out.
-We therefore record, for each run, the number of authoring attempts, accepted variants, exposed variants and sources, re-exposures, the delay from generation to first exposure, and the variants never exposed.
-A large pool with few exposures means that synthesis had little opportunity to affect the search.
-We also count the children that were accepted \emph{only} because they gained the point on the synthetic problem, while their scores on the two original problems stayed the same.
-For these children, the change in original validation score relative to the parent directly tests whether practice on a variant transfers to original problems.
-
 \subsection{Budget, Stopping, and Final Selection}\label{sec:method:budget}
 
 \paragraph{Rollout budget.}
@@ -252,13 +240,8 @@ Under a matched $B$, conditions are therefore exactly matched in the number of s
 Final test evaluation is outside $B$.
 
 \paragraph{Stopping.}
-Besides the rollout budget, the search stops early in two cases.
-The first is when one role (solving, diagnosis, mutation, or authoring) has five consecutive \emph{technical} failures at an iteration boundary.
-Wrong answers, insufficient-evidence diagnoses, and declined authoring requests do not count as technical failures.
-The second applies when an optional dollar allowance is set.
-A shared ledger reserves the maximum cost of each request and settles it from the reported token usage.
-The search stops if the allowance can no longer cover one more iteration plus the test evaluation of every possible validation finalist.
-Adoption of synthetic problems is not required; the search continues even if no variant is accepted or exposed.
+The search also stops early if one role fails technically (time or token limit, malformed output) five times in a row, or if an optional dollar allowance can no longer cover one more iteration and the final test evaluation.
+It continues even if no variant is accepted or exposed.
 
 \paragraph{Final selection.}
 \gepa{} returns the candidate with the highest mean validation score, breaking ties in favor of the earliest candidate.
@@ -266,42 +249,6 @@ With $|\Dval|=20$, ties at the top are common, and tied candidates often solve d
 We therefore evaluate \emph{every} candidate tied at the best validation score on $\Dtest$ and report all of them.
 The final instruction is the finalist with the most correct test answers, with ties again broken by the earliest candidate.
 Because this tie-break uses $\Dtest$, we also report the test score of \gepa{}'s own choice (the earliest validation-best candidate), and treat that score as the test-blind result.
-
-\subsection{Comparison Conditions}\label{sec:method:ablation}
-
-All optimized conditions share the harness, data split, seed instruction, output contract, minibatch sampler, mutation prompt, rollout budget, and final selection rule.
-They differ only in the components that are switched on.
-\begin{enumerate}
-  \setcounter{enumi}{-1}
-  \item \textbf{Seed instruction}: $\pi_0$ evaluated on $\Dtest$ without any search.
-  \item \textbf{Reflection only}: the \gepa{} loop with the mutation prompt of \S\ref{sec:method:reflection} and standard feedback (problem, trace, score, reference).
-  \item \textbf{Diagnosis only}: adds the diagnosis of \S\ref{sec:method:diagnosis}, including the withholding of confirmed label conflicts. Minibatches contain original problems only.
-  \item \textbf{\method{}} (persistent exposure): adds synthesis and the persistent exposure policy of \S\ref{sec:method:synthesis}--\ref{sec:method:exposure}.
-  \item \textbf{\method{}} (once exposure): as (3), with the once policy.
-\end{enumerate}
-Comparing (1) with (0) measures instruction optimization.
-Comparing (2) with (1) measures the effect of diagnosis alone.
-Comparing (3) with (2) measures the effect of replacing part of the original data with targeted practice under the same rollout budget.
-Comparing (3) with (4) measures the effect of keeping variants in a pool.
-Condition (1) is not unmodified \gepa{}, because it uses our mutation prompt instead of \gepa{}'s default reflection prompt.
-We keep the prompt fixed across conditions so that the differences are attributable to diagnosis and synthesis.
-
-\paragraph{Test comparison.}
-Conditions are compared on the same 30 test problems.
-For each pair of conditions we report the problems solved only by one condition (wins and losses), ties, and an exact two-sided McNemar test on the discordant pairs.
-We also report which test problems were newly solved and newly missed.
-
-\paragraph{Paired transfer test.}
-Final test accuracy compares the conditions, but it cannot show whether a revision fixed the specific weakness it targeted.
-We therefore run a post-hoc \emph{paired transfer test} on up to 12 eligible sources.
-For each source the author writes, with the same procedure, two variants, $A$ and $B$, with different answers.
-$B$ is never shown to any mutation step, and scores on $B$ are never fed back into mutation or selection.
-\begin{itemize}
-  \item \emph{In a diagnosis-only run}, we fix the recorded parent and its minibatch at the time of the original failure. One slot is filled with either another original training problem of the same difficulty or the targeted variant $A$. The reflection input either includes or omits the diagnoses. The four resulting children (\{standard, diagnosis\} $\times$ \{original, $A$\}) and the parent are scored on $B$. This separates the contribution of the diagnosis from that of targeted practice on the same failure, including their interaction.
-  \item \emph{In a synthesis run}, for each source we take the first iteration in which one of its variants was actually exposed, and score the parent and its proposed child on $B$. If no child was proposed, the child counts as identical to the parent. The other two problems in that minibatch also influenced the child, so this comparison alone cannot attribute an improvement to synthesis.
-\end{itemize}
-A gain on variants the optimizer has already seen indicates repeated practice.
-A gain on $B$ supports transfer to the same weakness in a new problem.
 
 \begin{algorithm}[t]
 \caption{\method{} (one run, persistent exposure)}\label{alg:decompevolve}

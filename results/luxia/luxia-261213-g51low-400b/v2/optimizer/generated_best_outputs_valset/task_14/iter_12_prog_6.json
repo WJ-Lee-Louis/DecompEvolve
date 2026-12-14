@@ -1,0 +1,66 @@
+{
+    "index": 75,
+    "question": "A timber storage and transport company has a large warehouse for storing and transporting timber for sale. Due to seasonal price fluctuations, the company purchases timber at the beginning of each quarter, with part of it being sold within the quarter and part being stored for future sales. It is known that the maximum storage capacity of the company's warehouse is 200,000 m\u00b3, and the storage cost is $(a+b u)$ yuan/m\u00b3, where $a=70$, $b=100$, and $u$ is the storage time (in quarters). The purchase and sale prices for each quarter and the estimated maximum sales volumes are shown in Table 1-18.\n\nTable 1-18\n| Quarter | Purchase Price (10,000 yuan/10,000 m\u00b2) | Sale Price (10,000 yuan/10,000 m\u00b2) | Estimated Maximum Sales Volume (10,000 m\u00b3) |\n|---------|----------------------------------------|------------------------------------|---------------------------------------------|\n| Winter  | 410                                    | 425                                | 100                                         |\n| Spring  | 430                                    | 440                                | 140                                         |\n| Summer  | 460                                    | 465                                | 200                                         |\n| Autumn  | 450                                    | 455                                | 160                                         |\n\nSince timber is not suitable for long-term storage, all inventory should be sold by the end of autumn. Try to establish a linear programming model for this problem to maximize the company's annual profit. Return your answer in the unit of 10000 yuan.",
+    "expected_answer": 4700,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 4700,
+    "output_text": "Compute net profit per 10000 m\u00b3 for each possible buy\u2013sell quarter combination:\n\n- Storage cost for u quarters: a + b u with a=70, b=100 \u21d2  \n  c\u2081=170, c\u2082=270, c\u2083=370 (all in 10000 yuan/10000 m\u00b3, same units as prices).\n\nBuy and sell in same quarter (no storage charge):\n\n- Winter: 425 \u2212 410 = 15\n- Spring: 440 \u2212 430 = 10\n- Summer: 465 \u2212 460 = 5\n- Autumn: 455 \u2212 450 = 5\n\nBuy in quarter i, sell later in quarter j > i (pay storage):\n\n- Winter\u2192Spring: 440 \u2212 410 \u2212 170 = \u2212140  \n- Winter\u2192Summer: 465 \u2212 410 \u2212 270 = \u2212215  \n- Winter\u2192Autumn: 455 \u2212 410 \u2212 370 = \u2212325  \n- Spring\u2192Summer: 465 \u2212 430 \u2212 170 = \u2212135  \n- Spring\u2192Autumn: 455 \u2212 430 \u2212 270 = \u2212245  \n- Summer\u2192Autumn: 455 \u2212 460 \u2212 170 = \u2212175  \n\nAll arcs with storage have negative profit per unit, so no optimal solution will store timber between quarters. Thus the optimal policy is to buy in each quarter only for same-quarter sales, up to the sales limit.\n\nQuarter-by-quarter optimum (all volumes in 10000 m\u00b3):\n\n- Winter: sell 100 \u21d2 profit = 15 \u00d7 100 = 1500  \n- Spring: sell 140 \u21d2 profit = 10 \u00d7 140 = 1400  \n- Summer: sell 200 \u21d2 profit = 5 \u00d7 200 = 1000  \n- Autumn: sell 160 \u21d2 profit = 5 \u00d7 160 = 800  \n\nTotal annual profit = 1500 + 1400 + 1000 + 800 = 4700 (in units of 10000 yuan).\n\nCheck of optimality: any unit shifted to a later quarter would switch from a positive margin (5\u201315 per unit) to a strictly negative margin (\u2264 \u2212135 per unit) because of storage cost, so no strategy involving storage can increase total profit beyond 4700. Warehouse-capacity constraints never bind when storage is zero.\n\nAnswer: 4700",
+    "response": {
+        "id": "chatcmpl-EucSzcKoMhFqBww0FaG7EEM18dfXm",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Compute net profit per 10000 m\u00b3 for each possible buy\u2013sell quarter combination:\n\n- Storage cost for u quarters: a + b u with a=70, b=100 \u21d2  \n  c\u2081=170, c\u2082=270, c\u2083=370 (all in 10000 yuan/10000 m\u00b3, same units as prices).\n\nBuy and sell in same quarter (no storage charge):\n\n- Winter: 425 \u2212 410 = 15\n- Spring: 440 \u2212 430 = 10\n- Summer: 465 \u2212 460 = 5\n- Autumn: 455 \u2212 450 = 5\n\nBuy in quarter i, sell later in quarter j > i (pay storage):\n\n- Winter\u2192Spring: 440 \u2212 410 \u2212 170 = \u2212140  \n- Winter\u2192Summer: 465 \u2212 410 \u2212 270 = \u2212215  \n- Winter\u2192Autumn: 455 \u2212 410 \u2212 370 = \u2212325  \n- Spring\u2192Summer: 465 \u2212 430 \u2212 170 = \u2212135  \n- Spring\u2192Autumn: 455 \u2212 430 \u2212 270 = \u2212245  \n- Summer\u2192Autumn: 455 \u2212 460 \u2212 170 = \u2212175  \n\nAll arcs with storage have negative profit per unit, so no optimal solution will store timber between quarters. Thus the optimal policy is to buy in each quarter only for same-quarter sales, up to the sales limit.\n\nQuarter-by-quarter optimum (all volumes in 10000 m\u00b3):\n\n- Winter: sell 100 \u21d2 profit = 15 \u00d7 100 = 1500  \n- Spring: sell 140 \u21d2 profit = 10 \u00d7 140 = 1400  \n- Summer: sell 200 \u21d2 profit = 5 \u00d7 200 = 1000  \n- Autumn: sell 160 \u21d2 profit = 5 \u00d7 160 = 800  \n\nTotal annual profit = 1500 + 1400 + 1000 + 800 = 4700 (in units of 10000 yuan).\n\nCheck of optimality: any unit shifted to a later quarter would switch from a positive margin (5\u201315 per unit) to a strictly negative margin (\u2264 \u2212135 per unit) because of storage cost, so no strategy involving storage can increase total profit beyond 4700. Warehouse-capacity constraints never bind when storage is zero.\n\nAnswer: 4700",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797162941,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1986,
+            "prompt_tokens": 838,
+            "total_tokens": 2824,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1489,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 838,
+        "output_tokens": 1986,
+        "total_tokens": 2824,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1489
+        }
+    },
+    "latency_seconds": 28.04261083099982,
+    "split": "val",
+    "difficulty": "Medium"
+}

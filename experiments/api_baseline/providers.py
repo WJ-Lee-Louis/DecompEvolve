@@ -9,8 +9,14 @@ from openai import APIConnectionError, APITimeoutError, RateLimitError
 from .evaluation import build_request, evaluate_one, parse_answer, task_instructions
 
 EXAONE_URL = "https://api.exaone.ai/v1"
-KEY_NAMES = {"openai": "OPENAI_API_KEY", "exaone": "EXAONE_API_KEY"}
-EFFORTS = {"openai": ("low", "medium", "high", "xhigh", "max"), "exaone": ("low", "high", "max")}
+LUXIA_URL = "https://bridge.luxiacloud.com"
+LUXIA_CHAT = "/llm/openai/chat/completions/dynamic/create"
+KEY_NAMES = {"openai": "OPENAI_API_KEY", "exaone": "EXAONE_API_KEY", "luxia": "LUXIA_API_KEY"}
+EFFORTS = {
+    "openai": ("low", "medium", "high", "xhigh", "max"),
+    "exaone": ("low", "high", "max"),
+    "luxia": ("none", "low", "medium", "high", "xhigh"),
+}
 REQUEST_TIMEOUTS = (asyncio.TimeoutError, APITimeoutError)
 TRANSIENT_ERRORS = (APIConnectionError, APITimeoutError, RateLimitError)
 MAX_TRANSIENT_RETRIES = 5
@@ -30,11 +36,24 @@ class DeadlineClient:
         return self.loop.run_until_complete(awaitable)
 
     async def request(self, mode, payload):
-        send = self.sdk.chat.completions.create if mode == "exaone" else self.sdk.responses.create
         reservation = self.budget.reserve(payload) if self.budget else None
-        response = await asyncio.wait_for(send(**payload), timeout=self.timeout)
+        if mode == "luxia":
+            from openai import Omit
+            from openai.types.chat import ChatCompletion
+
+            pending = self.sdk.post(
+                LUXIA_CHAT, cast_to=ChatCompletion, body=payload,
+                options={"headers": {"Authorization": Omit()}},
+            )
+        else:
+            send = self.sdk.chat.completions.create if mode == "exaone" else self.sdk.responses.create
+            pending = send(**payload)
+        response = await asyncio.wait_for(pending, timeout=self.timeout)
         if reservation:
-            self.budget.settle(reservation, response.usage)
+            if mode == "luxia":
+                self.budget.settle(reservation, response.usage, chat=True)
+            else:
+                self.budget.settle(reservation, response.usage)
         return response
 
     def close(self):
@@ -69,7 +88,7 @@ def context_limit(exc):
 def validate_config(config):
     provider = config.get("provider", "openai")
     if provider not in KEY_NAMES:
-        raise ValueError("provider must be openai or exaone")
+        raise ValueError("provider must be openai, exaone, or luxia")
     if config.get("reasoning_effort") not in EFFORTS[provider]:
         raise ValueError(f"Invalid reasoning_effort for {provider}: choose from {', '.join(EFFORTS[provider])}")
     if type(config.get("max_output_tokens")) is not int or config["max_output_tokens"] <= 0:
@@ -88,12 +107,21 @@ def create_client(config):
 
     provider = config.get("provider", "openai")
     key_name = KEY_NAMES[provider]
-    if not os.environ.get(key_name, "").strip():
+    key = os.environ.get(key_name, "").strip()
+    if provider == "luxia":
+        key = key or os.environ.get("LUIXA_API_KEY", "").strip()
+    if not key:
         raise ValueError(f"Set {key_name} in .env or the remote Secret")
     options = {"max_retries": 0, "timeout": config["timeout_seconds"]}
+    if provider == "luxia":
+        return DeadlineClient(
+            AsyncOpenAI(api_key=key, base_url=LUXIA_URL,
+                        default_headers={"apikey": key}, **options),
+            timeout=config["timeout_seconds"],
+        )
     if "provider" in config:
         url = EXAONE_URL if provider == "exaone" else "https://api.openai.com/v1"
-        return DeadlineClient(AsyncOpenAI(api_key=os.environ[key_name], base_url=url, **options),
+        return DeadlineClient(AsyncOpenAI(api_key=key, base_url=url, **options),
                               timeout=config["timeout_seconds"])
     return OpenAI(**options)
 
@@ -108,7 +136,30 @@ def exaone_request(config, instructions, text):
     }
 
 
+def luxia_request(config, messages):
+    request = {
+        "model": config["model"],
+        "messages": messages,
+        "max_completion_tokens": config["max_output_tokens"],
+        "stream": False,
+    }
+    if config["reasoning_effort"] != "none":
+        request["reasoning_effort"] = config["reasoning_effort"]
+    if config.get("response_format"):
+        schema = config["response_format"].copy()
+        request["response_format"] = {
+            "type": "json_schema",
+            "json_schema": {key: value for key, value in schema.items() if key != "type"},
+        }
+    return request
+
+
 def task_request(question, config, prompt):
+    if config.get("provider") == "luxia":
+        return luxia_request(config, [
+            {"role": "system", "content": task_instructions(config, prompt)},
+            {"role": "user", "content": question},
+        ])
     if config.get("provider") == "exaone":
         return exaone_request(config, task_instructions(config, prompt), question)
     return build_request(question, config, prompt)
@@ -171,7 +222,7 @@ async def evaluate_new_task(client, row, config, prompt):
                 if attempt == MAX_TRANSIENT_RETRIES - 1:
                     raise
                 await asyncio.sleep(RETRY_BACKOFF_SECONDS * (2 ** attempt))
-        decode = exaone_response if provider == "exaone" else openai_response
+        decode = exaone_response if provider in ("exaone", "luxia") else openai_response
         raw, text, usage, status = decode(response)
     except Exception as exc:
         status = "timeout" if isinstance(exc, REQUEST_TIMEOUTS) else "api_error"
@@ -214,7 +265,10 @@ def evaluate_wave(client, rows, config, prompt):
 
 def reflect(client, config, prompt):
     provider = config["provider"]
-    if provider == "exaone":
+    if provider == "luxia":
+        request = luxia_request(config, [{"role": "user", "content": prompt}])
+        decode = exaone_response
+    elif provider == "exaone":
         request = exaone_request(config, "Follow the prompt revision instructions.", prompt)
         decode = exaone_response
     else:

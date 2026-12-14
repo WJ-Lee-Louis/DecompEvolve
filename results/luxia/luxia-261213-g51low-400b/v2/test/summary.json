@@ -1,0 +1,91 @@
+{
+  "total_selected": 30,
+  "records_written": 30,
+  "remaining": 0,
+  "completed": true,
+  "correct": 25,
+  "accuracy": 0.8333333333333334,
+  "accuracy_on_recorded": 0.8333333333333334,
+  "status_counts": {
+    "incorrect": 4,
+    "correct": 25,
+    "format_error": 1
+  },
+  "usage": {
+    "input_tokens": 29011,
+    "output_tokens": 72208,
+    "total_tokens": 101219,
+    "reasoning_tokens": 71799,
+    "cached_input_tokens": 0
+  },
+  "total_latency_seconds": 1553.6035392400004,
+  "note": "Accuracy is label agreement; API/incomplete/format failures score zero. Reasoning tokens are included in output_tokens, not additional to them. Timeouts and token-limit responses also score zero.",
+  "by_difficulty": {
+    "Easy": {
+      "total_selected": 11,
+      "records_written": 11,
+      "remaining": 0,
+      "completed": true,
+      "correct": 11,
+      "accuracy": 1.0,
+      "accuracy_on_recorded": 1.0,
+      "status_counts": {
+        "correct": 11
+      },
+      "usage": {
+        "input_tokens": 9898,
+        "output_tokens": 12045,
+        "total_tokens": 21943,
+        "reasoning_tokens": 11897,
+        "cached_input_tokens": 0
+      },
+      "total_latency_seconds": 301.95610184799966,
+      "note": "Accuracy is label agreement; API/incomplete/format failures score zero. Reasoning tokens are included in output_tokens, not additional to them."
+    },
+    "Medium": {
+      "total_selected": 15,
+      "records_written": 15,
+      "remaining": 0,
+      "completed": true,
+      "correct": 11,
+      "accuracy": 0.7333333333333333,
+      "accuracy_on_recorded": 0.7333333333333333,
+      "status_counts": {
+        "correct": 11,
+        "incorrect": 3,
+        "format_error": 1
+      },
+      "usage": {
+        "input_tokens": 15103,
+        "output_tokens": 47447,
+        "total_tokens": 62550,
+        "reasoning_tokens": 47239,
+        "cached_input_tokens": 0
+      },
+      "total_latency_seconds": 1006.2323286300007,
+      "note": "Accuracy is label agreement; API/incomplete/format failures score zero. Reasoning tokens are included in output_tokens, not additional to them."
+    },
+    "Hard": {
+      "total_selected": 4,
+      "records_written": 4,
+      "remaining": 0,
+      "completed": true,
+      "correct": 3,
+      "accuracy": 0.75,
+      "accuracy_on_recorded": 0.75,
+      "status_counts": {
+        "incorrect": 1,
+        "correct": 3
+      },
+      "usage": {
+        "input_tokens": 4010,
+        "output_tokens": 12716,
+        "total_tokens": 16726,
+        "reasoning_tokens": 12663,
+        "cached_input_tokens": 0
+      },
+      "total_latency_seconds": 245.41510876200005,
+      "note": "Accuracy is label agreement; API/incomplete/format failures score zero. Reasoning tokens are included in output_tokens, not additional to them."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+    "index": 94,
+    "question": "A beverage factory produces a kind of beverage to meet market demand. According to market forecasts, the sales department of the factory has determined the demand for the beverage for the next 4 weeks. The planning department, based on the actual situation of the factory, has provided the production capacity and production cost for the next 4 weeks, as shown in Table 1. When there is a surplus of beverages after meeting the demand each week, a storage cost of 0.2 thousand yuan per week per thousand boxes of beverages needs to be paid. How should the production plan be arranged to minimize the total cost (the sum of production cost and storage cost) over the four weeks while meeting the weekly market demand?\n\nTable 1 Beverage Production and Demand Data:\n\n\\begin{tabular}{c|c|c|c}\n\\hline \nWeek & Demand/1000 boxes & Production Capacity/1000 boxes & Cost per 1000 boxes/1000 yuan \\\\\n\\hline \n1 & 15 & 30 & 5.0 \\\\\n\\hline \n2 & 25 & 40 & 5.1 \\\\\n\\hline \n3 & 35 & 45 & 5.4 \\\\\n\\hline \n4 & 25 & 20 & 5.5 \\\\\n\\hline \nTotal & 100 & 135 & \\\\\n\\hline\n\\end{tabular}",
+    "expected_answer": 528,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 528,
+    "output_text": "Optimal plan (in 1000-box units):\n\n- Week 1:  \n  Produce 15, meet demand 15, ending inventory I\u2081 = 0.\n\n- Week 2:  \n  Produce 40 (full capacity).  \n  Use 25 to meet week\u20112 demand.  \n  Carry 10 to week 3 (for its demand) and 5 to week 4.  \n  Ending inventory I\u2082 = 15.\n\n- Week 3:  \n  Start with inventory 15.  \n  Week\u20113 demand is 35; 10 are already in stock from week 2, so produce 25.  \n  This leaves 5 units in inventory for week 4.  \n  Ending inventory I\u2083 = 5.\n\n- Week 4:  \n  Start with inventory 5, demand is 25.  \n  Produce 20 (full capacity) and meet demand exactly.  \n  Ending inventory I\u2084 = 0 (no surplus at horizon end).\n\nCheck of inventories (in 1000-box units):\n- Week 1: I\u2081 = 15 \u2212 15 = 0  \n- Week 2: I\u2082 = 0 + 40 \u2212 25 = 15  \n- Week 3: I\u2083 = 15 + 25 \u2212 35 = 5  \n- Week 4: I\u2084 = 5 + 20 \u2212 25 = 0  \n\nAll weekly demands are met and capacities are respected.\n\nCost computation (all in 1000 yuan; data already in \u201cper 1000 boxes, 1000 yuan\u201d units):\n\nProduction costs:\n- Week 1: 15 \u00d7 5.0 = 75  \n- Week 2: 40 \u00d7 5.1 = 204  \n- Week 3: 25 \u00d7 5.4 = 135  \n- Week 4: 20 \u00d7 5.5 = 110  \nTotal production cost = 75 + 204 + 135 + 110 = 524\n\nInventory holding costs (0.2 per 1000 boxes per week):\n- Week 1 end: I\u2081 = 0 \u2192 0.2 \u00d7 0 = 0  \n- Week 2 end: I\u2082 = 15 \u2192 0.2 \u00d7 15 = 3  \n- Week 3 end: I\u2083 = 5 \u2192 0.2 \u00d7 5 = 1  \n- Week 4 end: I\u2084 = 0 \u2192 0.2 \u00d7 0 = 0  \nTotal holding cost = 0 + 3 + 1 + 0 = 4\n\nTotal cost in original units:\n- Total = 524 + 4 = 528 (thousand yuan)\n\nSanity check in original units:  \nRecompute using the plan above:\n- Sum of production over 4 weeks = 15 + 40 + 25 + 20 = 100 (matches total demand).  \n- Inventory pattern re-derived above gives the same holding quantities and weeks; corresponding holding costs match 4.  \n- Summing production and holding cost again yields 528.\n\nThus the minimum achievable total cost over the four weeks is 528 thousand yuan.\n\nAnswer: 528",
+    "response": {
+        "id": "chatcmpl-EubkRLONIVWAqYvyl33xPfUJl0JGR",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Optimal plan (in 1000-box units):\n\n- Week 1:  \n  Produce 15, meet demand 15, ending inventory I\u2081 = 0.\n\n- Week 2:  \n  Produce 40 (full capacity).  \n  Use 25 to meet week\u20112 demand.  \n  Carry 10 to week 3 (for its demand) and 5 to week 4.  \n  Ending inventory I\u2082 = 15.\n\n- Week 3:  \n  Start with inventory 15.  \n  Week\u20113 demand is 35; 10 are already in stock from week 2, so produce 25.  \n  This leaves 5 units in inventory for week 4.  \n  Ending inventory I\u2083 = 5.\n\n- Week 4:  \n  Start with inventory 5, demand is 25.  \n  Produce 20 (full capacity) and meet demand exactly.  \n  Ending inventory I\u2084 = 0 (no surplus at horizon end).\n\nCheck of inventories (in 1000-box units):\n- Week 1: I\u2081 = 15 \u2212 15 = 0  \n- Week 2: I\u2082 = 0 + 40 \u2212 25 = 15  \n- Week 3: I\u2083 = 15 + 25 \u2212 35 = 5  \n- Week 4: I\u2084 = 5 + 20 \u2212 25 = 0  \n\nAll weekly demands are met and capacities are respected.\n\nCost computation (all in 1000 yuan; data already in \u201cper 1000 boxes, 1000 yuan\u201d units):\n\nProduction costs:\n- Week 1: 15 \u00d7 5.0 = 75  \n- Week 2: 40 \u00d7 5.1 = 204  \n- Week 3: 25 \u00d7 5.4 = 135  \n- Week 4: 20 \u00d7 5.5 = 110  \nTotal production cost = 75 + 204 + 135 + 110 = 524\n\nInventory holding costs (0.2 per 1000 boxes per week):\n- Week 1 end: I\u2081 = 0 \u2192 0.2 \u00d7 0 = 0  \n- Week 2 end: I\u2082 = 15 \u2192 0.2 \u00d7 15 = 3  \n- Week 3 end: I\u2083 = 5 \u2192 0.2 \u00d7 5 = 1  \n- Week 4 end: I\u2084 = 0 \u2192 0.2 \u00d7 0 = 0  \nTotal holding cost = 0 + 3 + 1 + 0 = 4\n\nTotal cost in original units:\n- Total = 524 + 4 = 528 (thousand yuan)\n\nSanity check in original units:  \nRecompute using the plan above:\n- Sum of production over 4 weeks = 15 + 40 + 25 + 20 = 100 (matches total demand).  \n- Inventory pattern re-derived above gives the same holding quantities and weeks; corresponding holding costs match 4.  \n- Summing production and holding cost again yields 528.\n\nThus the minimum achievable total cost over the four weeks is 528 thousand yuan.\n\nAnswer: 528",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797160179,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 4230,
+            "prompt_tokens": 577,
+            "total_tokens": 4807,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 3552,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 577,
+        "output_tokens": 4230,
+        "total_tokens": 4807,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 3552
+        }
+    },
+    "latency_seconds": 55.80812719200003,
+    "split": "val",
+    "difficulty": "Medium"
+}

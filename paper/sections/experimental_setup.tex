@@ -3,7 +3,7 @@
 % Sources: README.md, data/industryor_optimind/splits/manifest.json,
 %          experiments/api_baseline/README.md, experiments/gepa/README.md,
 %          Notion [261013]/[261027]/[261124]/[261201] 회의록
-% 데이터 절은 확정된 정제·분할 과정만 적었다. 조건·예산·모델은 최종 실험이 정해지면 채운다.
+% 데이터 절은 확정된 정제·분할 과정(세부는 data/industryor_optimind/manifest.json). 조건·예산·모델은 400-rollout Luxia 실험(luxia-261213-g51low-400b) 기준.
 
 \subsection{Data}\label{sec:setup:data}
 
@@ -12,16 +12,8 @@ We chose it over simpler datasets because frontier models already solve most pro
 The original IndustryOR contains labeling errors, so we start from the corrected and classified release of OptiMind~\citep{chen2025optimind}, which has 99 problems.
 Production planning is the largest problem class, followed by profit maximization or cost minimization, lot sizing, and knapsack problems.
 
-The verifier compares a single integer, so we keep the 85 problems whose reference objective value is an integer.
-We then exclude one more problem because its continuous optimum is $36{,}288{,}567.037\ldots$ while its label is the rounded value $36{,}288{,}567$.
-This leaves 84 problems.
-Integer labels do not imply integer decision variables, and the output contract forbids rounding a non-integer optimum to fit the format.
-
-Some problems are near-duplicates, for example variants of the same cyclic staffing problem that share a demand vector, or investment problems with the same four options.
-We group such problems with a lexical heuristic followed by manual review, which yields 75 groups, and assign each group to a single split.
-Within this constraint, problems are stratified by the difficulty label (Easy, Medium, Hard), which gives the split in Table~\ref{tab:split}.
-After the split was fixed, one Medium training problem was moved to the test set, chosen at random among problems that do not belong to a multi-problem group, to keep the test set at 30 problems.
-\todo{State the source of the difficulty labels.}
+The verifier compares a single integer, so we keep the 84 problems whose reference value is an integer and is not a rounded continuous optimum.
+Near-duplicate problems (for example, variants of one staffing problem that share a demand vector) are grouped and assigned to a single split, and problems are stratified by the difficulty labels of the fixed IndustryOR release of SIRL~\citep{chen2025sirl}, which gives the split in Table~\ref{tab:split}.
 
 \begin{table}[t]
 \centering
@@ -44,19 +36,27 @@ $\Dval$ ranks candidates.
 $\Dtest$ is held out until the final instruction is fixed.
 Accuracy measures agreement with the dataset's reference values, which may still contain errors.
 
-\subsection{Models, Conditions, and Budget}\label{sec:setup:conditions}
+\subsection{Models and Conditions}\label{sec:setup:models}
 
-% Sources: experiments/decompevolve_v2/optimize.py, scripts/modal_decompevolve_v2.py, configs/optimind_nano.json
 \paragraph{Models.}
-The solver is \texttt{gpt-5.4-nano} with medium reasoning effort, a limit of 65{,}536 output tokens, and a timeout of 900\,s per problem.
-Diagnosis uses the same model with low reasoning effort (8{,}192 tokens, 120\,s), and mutation uses the same model with medium effort (8{,}192 tokens, 60\,s).
-The author is \texttt{gpt-5.4} with medium effort (16{,}384 tokens, 180\,s per call) with a cap of 300{,}000 authoring tokens per run.
+The solver is \texttt{gpt-5.1} with low reasoning effort.
+Diagnosis uses \texttt{gpt-5.2} with low effort, and mutation and authoring use \texttt{gpt-5.2} with medium effort.
+Every role has the same generous limit of 65{,}536 output tokens and 900\,s per call, so that no role is cut off by a limit tuned for speed (Appendix~\ref{app:details}).
 The solver receives the instruction $\pi\oplus\kappa$ as the system message and the problem as the user message, without tools.
+The models are served through a gateway that returns only the final message, not the reasoning tokens, so diagnosis and reflection see the visible response.
+In a pilot with the seed instruction, \texttt{gpt-5.1} solved 11 of 20 validation problems and \texttt{gpt-5.2} 15; we chose \texttt{gpt-5.1} because it leaves room for improvement at a lower cost per call.
 
-\paragraph{Conditions and budget.}
-We run the five conditions of \S\ref{sec:method:ablation}.
-Every optimized condition uses the seed instruction $\pi_0$, the output contract $\kappa$, minibatches of $b=3$ (one per difficulty level), merge disabled, a budget of $B=1{,}800$ solver rollouts, random seed 42, and four parallel solver calls.
-With 20 validation rollouts for the seed and at most 26 per iteration, this allows up to 68 iterations.
-Final test evaluation of the validation finalists is outside $B$.
-Each run records the code hash, the data manifest, and all prompts, so conditions can be checked to come from the same code version.
-\todo{Number of seeds per condition; total API cost per condition.}
+\paragraph{Conditions.}
+We compare three conditions.
+\begin{itemize}
+  \item \textbf{Seed}: $\pi_0$ evaluated on $\Dval$ and $\Dtest$ without search.
+  \item \textbf{\gepa{}}: unmodified \gepa{}~0.1.4 with its default reflection prompt, the same minibatch sampler, and \gepa{}'s own test-blind final choice. Mutation uses the same model as in \method{}.
+  \item \textbf{\method{}}: diagnosis, synthesis, persistent exposure, our mutation prompt, and the final selection of \S\ref{sec:method:budget}.
+\end{itemize}
+Because \gepa{} and \method{} also differ in the mutation prompt, the comparison measures the two systems as a whole, not diagnosis and synthesis in isolation.
+Conditions are compared on the same 30 test problems, with an exact two-sided McNemar test on the problems solved by only one of two conditions.
+
+\paragraph{Budget.}
+Both optimized conditions start from $\pi_0$ and $\kappa$, with merge disabled, a budget of $B=400$ solver rollouts, random seed 42, and up to ten parallel solver calls.
+A dollar allowance was also set, high enough that the rollout budget ended both searches.
+Final test evaluation is outside $B$.

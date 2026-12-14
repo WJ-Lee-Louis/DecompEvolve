@@ -1,0 +1,67 @@
+{
+    "index": 12,
+    "question": "Red Star Plastics Factory produces six distinct types of plastic containers. Each container type is characterized by a specific volume, market demand, and unit variable production cost, as detailed in Table 5-11.\n\n**Table 5-11: Container Data**\n| Container Type (Code)             | 1    | 2    | 3    | 4    | 5    | 6     |\n| :------------------------------ | :--- | :--- | :--- | :--- | :--- | :---- |\n| Volume ($\\text{cm}^3$)             | 1500 | 2500 | 4000 | 6000 | 9000 | 12000 |\n| Market Demand (units)           | 500  | 550  | 700  | 900  | 400  | 300   |\n| Unit Variable Production Cost (Yuan/unit) | 5    | 8    | 10   | 12   | 16   | 18    |\n\nThe production of any container type necessitates the use of its dedicated specialized equipment. If the decision is made to **activate** the production equipment for a particular container type (i.e., if the production quantity of that type is greater than zero), a fixed setup cost of 1200 Yuan is incurred for that specific equipment.\n\nShould the production quantity of a certain container type be insufficient to meet its direct demand, the factory has the option to utilize other container types with **larger or equal volume** as substitutes to fulfill this unmet demand. For instance, type 2 containers (volume 2500 $\\text{cm}^3$) can be used to satisfy the demand for type 1 containers (requiring a volume of 1500 $\\text{cm}^3$), but type 1 containers cannot be used for type 2 demand. In this problem, the container type codes are pre-sorted in ascending order of their volumes.\n\n**Question:**\nHow should the factory organize its production? The objective is to develop a production plan that minimizes the total cost\u2014comprising the sum of variable production costs for all containers produced and the fixed costs for all activated equipment\u2014while ensuring that the demand for all container types is fully met.",
+    "expected_answer": 43200,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 43200,
+    "output_text": "The optimal production plan is to activate equipment for container types 1, 3, 4, and 6, with the following production quantities:\n\n- Type 1: 500 units (serves demand type 1)\n- Type 3: 1250 units (serves demands types 2 and 3)\n- Type 4: 900 units (serves demand type 4)\n- Type 6: 700 units (serves demands types 5 and 6)\n\nTypes 2 and 5 are not produced.\n\nTotal cost = variable cost + fixed setup cost  \n= (5\u00d7500 + 10\u00d71250 + 12\u00d7900 + 18\u00d7700) + 4\u00d71200  \n= (2500 + 12500 + 10800 + 12600) + 4800  \n= 38400 + 4800  \n= 43200\n\nAnswer: 43200",
+    "response": {
+        "id": "chatcmpl-EubeCCYkuVKv61Qs921fI8Ms8Jq39",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "The optimal production plan is to activate equipment for container types 1, 3, 4, and 6, with the following production quantities:\n\n- Type 1: 500 units (serves demand type 1)\n- Type 3: 1250 units (serves demands types 2 and 3)\n- Type 4: 900 units (serves demand type 4)\n- Type 6: 700 units (serves demands types 5 and 6)\n\nTypes 2 and 5 are not produced.\n\nTotal cost = variable cost + fixed setup cost  \n= (5\u00d7500 + 10\u00d71250 + 12\u00d7900 + 18\u00d7700) + 4\u00d71200  \n= (2500 + 12500 + 10800 + 12600) + 4800  \n= 38400 + 4800  \n= 43200\n\nAnswer: 43200",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 6969,
+            "prompt_tokens": 529,
+            "total_tokens": 7498,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 6769,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 529,
+        "output_tokens": 6969,
+        "total_tokens": 7498,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 6769
+        }
+    },
+    "latency_seconds": 94.070278292,
+    "split": "val",
+    "difficulty": "Hard",
+    "stage": "seed_validation"
+}

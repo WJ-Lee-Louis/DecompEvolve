@@ -24,13 +24,8 @@ It may produce a generic rule (``double-check your arithmetic''), a rule that en
 Prior work finds that language models are unreliable at identifying their own reasoning errors without external signal~\citep{huang2024cannot}, and step-level error localization is a hard problem in its own right~\citep{lightman2024verify,zheng2025processbench}.
 In other words, the credit assignment that \gepa{} leaves implicit is hardest precisely when a single response passes through many formulation stages.
 
-We observed both kinds of misleading rule in a preliminary run (Appendix~\ref{app:history}).
-One accepted instruction was written after a minibatch of three profit-maximization problems.
-It asserted that the objective is ``almost always `maximize profit''' and that the solver should report the maximum profit even when the question asks ``how many types''.
-The child solved all three problems and raised the validation score by one, so both of \gepa{}'s filters accepted it.
-On the test set it scored one problem lower than the seed instruction.
-The ``how many types'' rule came from a single training item whose question asks for a count but whose reference value is a profit.
-No amount of reflection on the reference value alone could reveal that the item, not the solver, was inconsistent.
+The \gepa{} run in our experiments shows the second kind: after a minibatch in which costs were given, it added the rule that the grader ``often intends `maximize net profit'\,'' (\S\ref{sec:results:gepa}).
+No amount of reflection on the reference value alone can tell whether such a regularity is a property of the task or of the three sampled problems.
 
 \paragraph{A fixed training pool revisits a weakness only by chance.}
 \gepa{} draws small minibatches (three problems in our setting) from a fixed training set.
@@ -67,7 +62,7 @@ The diagnosis plays the role of the rubric, and the synthesized problems play th
   Accepted problems join a synthetic pool, and an exposure policy replaces at most one slot of later minibatches with one of them, so the number of rollouts per iteration is unchanged.
   The optimizer can then test whether an instruction has fixed the weakness, while most of each minibatch still comes from the original data.
 \end{enumerate}
-Solving, diagnosis, and reflection all use the same small model, so the model grades and revises its own work; only the author is a stronger model, in the role of the teacher who writes practice problems.
+In the basic design, solving, diagnosis, and reflection use the same small model, so the model grades and revises its own work, and only the author is a stronger model, in the role of the teacher who writes practice problems; in our experiments the solver is \texttt{gpt-5.1} and the other roles use \texttt{gpt-5.2}.
 Synthetic problems are used only for training.
 Candidate selection uses the original validation set, and the final instruction is evaluated on the original test set.
 
@@ -75,6 +70,7 @@ Candidate selection uses the original validation set, and the final instruction 
 \begin{itemize}
   \item We identify two limitations of reflective prompt evolution on verifiable multi-stage reasoning tasks: outcome-only feedback, and a fixed, slowly revisited training distribution.
   \item We introduce \method{}, which addresses both within the \gepa{} loop: evidence-grounded failure diagnosis with explicit abstention and label-conflict detection, and the synthesis of discriminative, author-certified practice problems that are exposed under an explicit, budget-matched policy.
-  \item We compare five conditions that share one harness, mutation prompt, and rollout budget (seed instruction, reflection only, diagnosis only, and \method{} with persistent or once exposure), and add a post-hoc paired transfer test on held-out variants that separates the effect of diagnosis from that of targeted practice.
-  \todo{Summarize the main empirical findings on OptiMind-corrected IndustryOR once the final runs are fixed.}
+  \item We compare the seed instruction, \gepa{}, and \method{} under a matched budget of 400 solver rollouts on OptiMind-corrected IndustryOR.
+  \item In single runs, \method{}'s instruction solves 25 of 30 test problems, \gepa{}'s 22, and the seed's 20. We trace every candidate of both searches to the minibatch evidence that produced it: \method{}'s final instruction arose in three conditional edits, while \gepa{}'s accumulated problem-type sections. Diagnoses also produced five synthetic variants that re-entered training minibatches nine times.
 \end{itemize}
+Our code is available at \url{https://github.com/WJ-Lee-Louis/DecompEvolve}.

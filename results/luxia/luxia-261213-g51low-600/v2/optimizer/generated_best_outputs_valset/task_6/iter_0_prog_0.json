@@ -1,0 +1,67 @@
+{
+    "index": 24,
+    "question": "An investor plans to invest 100,000 yuan, with two investment options to choose from. The first investment guarantees a return of 0.7 yuan for every 1 yuan invested after one year. The second investment guarantees a return of 2 yuan for every 1 yuan invested after two years, but the investment time must be in multiples of two years. In order to maximize the investor's earnings by the end of the third year, how should the investments be made? Formulate this as a linear programming problem.",
+    "expected_answer": 510000,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 510000,
+    "output_text": "Let\n\nx1 = amount invested in the 1-year option at the start of year 1 (time 0 to 1)  \nx2 = amount invested in the 1-year option at the start of year 2 (time 1 to 2)  \nx3 = amount invested in the 1-year option at the start of year 3 (time 2 to 3)  \n\ny1 = amount invested in the 2-year option at the start of year 1 (time 0 to 2)  \ny2 = amount invested in the 2-year option at the start of year 2 (time 1 to 3)  \n\nAll variables are \u2265 0.\n\nInitial wealth at time 0 is 100000.\n\nCash-flow constraints by year:\n\nTime 0 (start of year 1):  \nx1 + y1 = 100000\n\nTime 1 (start of year 2):  \nAvailable wealth = 1.7 x1  \nAllocate to x2 and y2:  \nx2 + y2 = 1.7 x1\n\nTime 2 (start of year 3):  \nAvailable wealth = 1.7 x2 + 3 y1  \nAllocate only to x3 (no new 2-year investments possible):  \nx3 = 1.7 x2 + 3 y1\n\nObjective: maximize total wealth at end of year 3.  \nAt time 3, we have:\n\n- Return from x3 (1-year investment from time 2 to 3): 1.7 x3  \n- Return from y2 (2-year investment from time 1 to 3): 3 y2  \n\nSo the linear programming model is:\n\nMaximize  \nZ = 1.7 x3 + 3 y2\n\nSubject to  \nx1 + y1 = 100000  \nx2 + y2 = 1.7 x1  \nx3 = 1.7 x2 + 3 y1  \nx1, x2, x3, y1, y2 \u2265 0\n\nSolving this LP gives a maximum final wealth of 510000 yuan. One optimal strategy is:\n- Invest all 100000 in the 1-year option at time 0; at time 1 you have 170000.\n- Then invest all 170000 in the 2-year option from time 1 to 3, ending with 170000 \u00d7 3 = 510000.\nAn equally good strategy is:\n- Invest all 100000 in the 2-year option at time 0; at time 2 you have 300000.\n- Then invest all 300000 in the 1-year option from time 2 to 3, ending with 300000 \u00d7 1.7 = 510000.\n\nAnswer: 510000",
+    "response": {
+        "id": "chatcmpl-EubeC8uAW9phmtITHBSH5rU1xj9yi",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let\n\nx1 = amount invested in the 1-year option at the start of year 1 (time 0 to 1)  \nx2 = amount invested in the 1-year option at the start of year 2 (time 1 to 2)  \nx3 = amount invested in the 1-year option at the start of year 3 (time 2 to 3)  \n\ny1 = amount invested in the 2-year option at the start of year 1 (time 0 to 2)  \ny2 = amount invested in the 2-year option at the start of year 2 (time 1 to 3)  \n\nAll variables are \u2265 0.\n\nInitial wealth at time 0 is 100000.\n\nCash-flow constraints by year:\n\nTime 0 (start of year 1):  \nx1 + y1 = 100000\n\nTime 1 (start of year 2):  \nAvailable wealth = 1.7 x1  \nAllocate to x2 and y2:  \nx2 + y2 = 1.7 x1\n\nTime 2 (start of year 3):  \nAvailable wealth = 1.7 x2 + 3 y1  \nAllocate only to x3 (no new 2-year investments possible):  \nx3 = 1.7 x2 + 3 y1\n\nObjective: maximize total wealth at end of year 3.  \nAt time 3, we have:\n\n- Return from x3 (1-year investment from time 2 to 3): 1.7 x3  \n- Return from y2 (2-year investment from time 1 to 3): 3 y2  \n\nSo the linear programming model is:\n\nMaximize  \nZ = 1.7 x3 + 3 y2\n\nSubject to  \nx1 + y1 = 100000  \nx2 + y2 = 1.7 x1  \nx3 = 1.7 x2 + 3 y1  \nx1, x2, x3, y1, y2 \u2265 0\n\nSolving this LP gives a maximum final wealth of 510000 yuan. One optimal strategy is:\n- Invest all 100000 in the 1-year option at time 0; at time 1 you have 170000.\n- Then invest all 170000 in the 2-year option from time 1 to 3, ending with 170000 \u00d7 3 = 510000.\nAn equally good strategy is:\n- Invest all 100000 in the 2-year option at time 0; at time 2 you have 300000.\n- Then invest all 300000 in the 1-year option from time 2 to 3, ending with 300000 \u00d7 1.7 = 510000.\n\nAnswer: 510000",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 2646,
+            "prompt_tokens": 171,
+            "total_tokens": 2817,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 2051,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 171,
+        "output_tokens": 2646,
+        "total_tokens": 2817,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 2051
+        }
+    },
+    "latency_seconds": 32.769234509,
+    "split": "val",
+    "difficulty": "Easy",
+    "stage": "seed_validation"
+}

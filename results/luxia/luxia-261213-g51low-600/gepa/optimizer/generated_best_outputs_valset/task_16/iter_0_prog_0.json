@@ -1,0 +1,67 @@
+{
+    "index": 86,
+    "question": "A transportation company has two types of trucks, Type A and Type B. Type A trucks have 20 cubic meters of refrigerated capacity and 40 cubic meters of non-refrigerated capacity. In contrast, Type B trucks have the same total capacity, but the capacities for refrigerated and non-refrigerated cargo are equal. A grocer needs to rent trucks to transport 3000 cubic meters of refrigerated cargo and 4000 cubic meters of non-refrigerated cargo. The rental cost per kilometer for Type A trucks is \u00a330, while the rental cost per kilometer for Type B trucks is \u00a340. How many of each type of truck should the grocer rent to minimize the total cost?\n\nTry to formulate a model for this problem.",
+    "expected_answer": 4170,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 4170,
+    "output_text": "The grocer should rent 51 Type A trucks and 66 Type B trucks to minimize total cost.\n\nFormulation:\n\nDecision variables  \nx = number of Type A trucks  \ny = number of Type B trucks  \n\nObjective (minimize total cost per km):  \nMinimize C = 30x + 40y  \n\nConstraints (capacity requirements):  \nRefrigerated capacity: 20x + 30y \u2265 3000  \nNon\u2011refrigerated capacity: 40x + 30y \u2265 4000  \n\nNonnegativity and integrality:  \nx \u2265 0, y \u2265 0, and integer  \n\nOptimal integer solution:  \nx = 51, y = 66  \nTotal cost per km = 30(51) + 40(66) = 4170  \n\nAnswer: 4170",
+    "response": {
+        "id": "chatcmpl-Eubfm3oJEyrajEf3A77vJTOYTXjxj",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "The grocer should rent 51 Type A trucks and 66 Type B trucks to minimize total cost.\n\nFormulation:\n\nDecision variables  \nx = number of Type A trucks  \ny = number of Type B trucks  \n\nObjective (minimize total cost per km):  \nMinimize C = 30x + 40y  \n\nConstraints (capacity requirements):  \nRefrigerated capacity: 20x + 30y \u2265 3000  \nNon\u2011refrigerated capacity: 40x + 30y \u2265 4000  \n\nNonnegativity and integrality:  \nx \u2265 0, y \u2265 0, and integer  \n\nOptimal integer solution:  \nx = 51, y = 66  \nTotal cost per km = 30(51) + 40(66) = 4170  \n\nAnswer: 4170",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159890,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1306,
+            "prompt_tokens": 214,
+            "total_tokens": 1520,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1128,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 214,
+        "output_tokens": 1306,
+        "total_tokens": 1520,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1128
+        }
+    },
+    "latency_seconds": 23.631947433999997,
+    "split": "val",
+    "difficulty": "Medium",
+    "stage": "seed_validation"
+}

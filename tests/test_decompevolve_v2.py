@@ -111,7 +111,8 @@ class V2Tests(unittest.TestCase):
         from types import SimpleNamespace
         nano = dict(model="gpt-5.4-nano", max_output_tokens=65536)
         spec = dict(condition="full", task=nano, diagnosis=nano, reflection=nano,
-                    author=dict(model="gpt-5.4", max_output_tokens=16384), split_ids={"test": list(range(30))})
+                    author=dict(model="gpt-5.4", max_output_tokens=16384), split_ids={"test": list(range(30))},
+                    parallelism=4)
         ledger = SimpleNamespace(charged=2, limit=22)
         state = SimpleNamespace(program_full_scores_val_set=[0.65, 0.8])
         self.assertIsNone(runner.search_budget_reason(ledger, spec, state, 20))

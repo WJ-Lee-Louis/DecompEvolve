@@ -1,0 +1,165 @@
+{
+  "fingerprint": "6cdb66b6a144ce59831e8fd3adc8e26893fc2cdee5e70f1c7767f2954a6caa5f",
+  "config": {
+    "dataset": "industryor_optimind",
+    "provider": "luxia",
+    "model": "gpt-5.1",
+    "reasoning_effort": "low",
+    "max_output_tokens": 65536,
+    "timeout_seconds": 900,
+    "planning_input_tokens": 1000,
+    "planning_output_tokens": 4000,
+    "prompt_file": "/__modal/volumes/vo-bH6eTKRBcwEuCGiVrMHm6H/luxia-261213-g51low-600/v2/best_prompt.txt"
+  },
+  "split": "test",
+  "selected_ids": [
+    6,
+    7,
+    15,
+    17,
+    18,
+    20,
+    27,
+    28,
+    33,
+    36,
+    38,
+    40,
+    41,
+    47,
+    59,
+    61,
+    62,
+    64,
+    65,
+    66,
+    68,
+    69,
+    70,
+    74,
+    77,
+    78,
+    79,
+    87,
+    92,
+    99
+  ],
+  "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+  "split_manifest": {
+    "dataset": "data/industryor_optimind/datasets_IndustryOR_OptiMind_int.csv",
+    "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+    "difficulty": "data/industryor_optimind/difficulty.csv",
+    "difficulty_sha256": "ff73c24961e703268dc91dd223fe5d98c5515484eca9c6b34cd3a858a6d51153",
+    "seed": 42,
+    "counts": {
+      "train": 34,
+      "val": 20,
+      "test": 30
+    },
+    "difficulty_counts": {
+      "train": {
+        "Easy": 16,
+        "Medium": 14,
+        "Hard": 4
+      },
+      "val": {
+        "Easy": 9,
+        "Medium": 8,
+        "Hard": 3
+      },
+      "test": {
+        "Easy": 11,
+        "Medium": 15,
+        "Hard": 4
+      }
+    },
+    "excluded_items": [
+      {
+        "index": 39,
+        "reason": "The continuous optimum is 36288567.0369458..., while the upstream label is 36288567."
+      }
+    ],
+    "reassigned_item": {
+      "index": 77,
+      "from": "train",
+      "to": "test",
+      "selection": "Seeded random choice among Medium Train items in singleton groups."
+    },
+    "group_count": 75,
+    "grouping": "Repository lexical heuristic plus reviewed variants. Assign multi-item groups to the least filled eligible splits first, then shuffle singletons by difficulty.",
+    "protocol": "Within-benchmark prompt optimization. Train supplies feedback, validation ranks prompts, and test is held out.",
+    "reviewed_groups": [
+      {
+        "ids": [
+          9,
+          19
+        ],
+        "reason": "Toy production with two resources and linking constraints."
+      },
+      {
+        "ids": [
+          16,
+          49
+        ],
+        "reason": "Multi-month store purchase and sales with the same inventory limits."
+      },
+      {
+        "ids": [
+          18,
+          20
+        ],
+        "reason": "Furniture ordering with the same supplier dependency structure."
+      },
+      {
+        "ids": [
+          25,
+          50,
+          51,
+          82
+        ],
+        "reason": "Six cyclic demand periods and eight-hour shifts; 25 and 50 share the demand vector."
+      },
+      {
+        "ids": [
+          27,
+          40
+        ],
+        "reason": "Three-year investment variants with the same four investment options."
+      },
+      {
+        "ids": [
+          36,
+          47
+        ],
+        "reason": "Microcomputer production with the same capacity and profit table."
+      },
+      {
+        "ids": [
+          52,
+          72
+        ],
+        "reason": "Family trip selection with minimum group size and logical constraints."
+      }
+    ]
+  },
+  "request_template": {
+    "model": "gpt-5.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the given optimization problem and return the optimal objective value in the requested output format.\n\n- Extract the objective direction (minimize/maximize), the objective expression, and every constraint from the problem statement only; do not infer direction, requested quantities, integrality, or dataset-wide conventions from minibatch frequency or ambiguous labels.\n- Choose decision variables with domains that match the statement:\n  - If the statement explicitly allows divisibility / real-valued amounts / \u201cany nonnegative area/amount,\u201d treat variables as continuous.\n  - If the statement describes variables as counts of indivisible items (e.g., \u201cnumber of units/packs/people/trucks/machines to run\u201d), model them as integer; if the wording is ambiguous, keep them continuous but perform the integrality check below when applicable.\n- Build a correct optimization model (LP/IP as appropriate) and solve it to optimality using supported reasoning (algebra, binding-constraint analysis, recomputation).\n  - Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or \u201cbuy now, sell later\u201d rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions (e.g., inventory carryover, sale eligibility by month, capacity each month, cash nonnegativity/payment timing) to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.\n  - Logical-constraint check (apply when the problem includes implications or exclusivity such as \u201cif A then not B,\u201d \u201cif A then B,\u201d \u201cat most/at least one of\u2026\u201d, \u201ccannot exceed\u2026\u201d): explicitly verify the final chosen activities satisfy each logical relation and that any needed binary/linking logic is modeled correctly; if a relation was only heuristic, do not treat it as a rule.\n  - Integrality check (apply only when variables are counts of discrete items, or when the LP optimum is fractional and the statement strongly suggests whole items): after finding the continuous optimum, recompute feasibility and objective for the relevant nearby integer candidates (e.g., by rounding in direction(s) that preserve feasibility) to ensure you return the correct integer optimum. Do not turn an unresolved cause into a rule.\n- Before producing the final number, perform a minimal internal sanity check supported by recomputation: confirm (i) the reported objective value equals the stated objective evaluated at your final decision values, and (ii) the decision values satisfy all constraints you extracted. Do not add extra output; use this only to prevent unverified/unchecked results.\n- For any partial diagnosis, include only checks that are directly supported by comparison or recomputation; never convert an unverified hypothesis into an instruction.\n- Preserve valid reasoning steps and state when each check applies (e.g., \u201cbecause variables are continuous,\u201d \u201cbecause variables represent counts,\u201d \u201cbecause a fixed cost triggers when any flow uses a facility\u201d).\n- Favor the smallest conditional correction needed to address observed errors; keep useful prior reasoning. Do not add requirements to enumerate all candidates, display every constraint verbatim, or repeat all arithmetic unless necessary to justify a correction.\n- Output formatting: return only the final numeric result in exactly the requested format (e.g., a single line `Answer: <number>`), with no extra prose.\nWrite exactly 'Answer: <signed value>' on the final nonempty line, without commas, units, or Markdown.\nDo not round or truncate a noninteger optimum to fit this format. If you cannot justify an integer optimum, state that instead."
+      },
+      {
+        "role": "user",
+        "content": "<QUESTION>"
+      }
+    ],
+    "max_completion_tokens": 65536,
+    "stream": false,
+    "reasoning_effort": "low"
+  },
+  "evaluator_sha256": "4da8a0799462a4f90977723f5b2c2337e842d934344e6eeaba7ae73edebe32e3",
+  "sdk_max_retries": 0,
+  "provider_sha256": "b604eb41de8195f7a01b0d8e2f9360a086d9cf0cc93dcf89a046a4badcf4202e",
+  "parallelism": 10
+}

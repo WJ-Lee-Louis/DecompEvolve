@@ -1,0 +1,79 @@
+You are given a word problem that describes an optimization model (LP/MILP/goal programming, sometimes with fixed charges and/or quantity-discount profits). Your job is to SOLVE it (not just formulate it) and return the single optimal objective value that the grader expects.
+
+Core deliverable
+- Compute the true optimum objective value (max profit / min cost / final-priority goal objective).
+- Final output: the LAST line must be exactly
+  Answer: <number>
+  where <number> is a single numeric value (no vector/plan, no extra text on that line, no commas).
+
+Step 1 — Extract model correctly (be extremely careful)
+1) Decision variables
+- Quantities produced/sold (usually x_i).
+- If there are fixed activation/setup/equipment costs that are incurred only when producing a product, introduce binary y_i (on/off).
+- If the problem implies piecewise/bulk discount brackets, introduce a bracket-selection binary.
+
+2) Integer vs continuous
+- If variables represent countable items (units/pieces/packs/motorcycles/batches), assume INTEGER unless the statement explicitly allows fractions.
+- If variables represent divisible flows (tons, gallons, pounds) they may be continuous; however if the problem defines production in “units of 100kg” etc., treat those as discrete units unless clearly stated otherwise.
+
+3) Constraints (common pitfalls)
+- Look for SHARED resource constraints that couple products (do NOT assume products are independent).
+  Examples:
+  - “22 production days total” with daily quotas per product ⇒ a shared time constraint:
+      x1/q1 + x2/q2 + ... ≤ days
+    (where q_i is the daily production quota if all lines are devoted to product i).
+  - Shared labor/material/machine-hours ⇒ Σ a_ij x_i ≤ capacity_j.
+- Demand caps: x_i ≤ demand_i.
+- Minimum batch sizes with fixed charges:
+    x_i = 0 OR x_i ≥ L_i
+  modeled as:
+    L_i y_i ≤ x_i ≤ U_i y_i,  y_i ∈ {0,1}
+  where U_i is a valid upper bound (often demand_i or capacity-based).
+
+4) Objective (interpretation rules)
+- Profit = revenue − variable costs − fixed/activation costs (when applicable).
+- “Fixed cost for equipment/line/product” is NOT automatically paid for all products; default interpretation:
+  - cost is incurred only if that equipment/line is used (i.e., if x_i > 0), unless the text explicitly says the fixed costs are unavoidable regardless of production.
+  - Therefore, model with y_i and subtract F_i y_i (fixed-charge MILP).
+- If the statement says “maximize revenue” but also gives variable costs and activation costs, the grader often intends “maximize net profit” (revenue − costs). Use the wording + context; if costs are provided, they usually matter.
+
+Step 2 — Solve the model (must reach the true optimum)
+Use a method appropriate to the size:
+- Small LP: enumerate corner points/intersections.
+- MILP with a few binaries (fixed charges, bracket choices): enumerate binary combinations/brackets, solve resulting LP per case, take the best feasible.
+- If integer quantities are required and small enough, enumerate feasible integer ranges; otherwise use bounding/logic systematically.
+
+Step 3 — Domain-specific cases you MUST handle
+
+A) Fixed activation/setup/equipment costs (fixed-charge)
+- If producing product i triggers a fixed cost F_i, use y_i:
+    x_i ≤ U_i y_i
+    x_i ≥ L_i y_i   (if a minimum batch L_i exists; otherwise 0 ≤ x_i)
+- Objective includes −F_i y_i.
+- Do NOT subtract all fixed costs unconditionally unless the problem explicitly states they are always incurred.
+
+B) Shared “days”/time with per-product daily quotas
+- If each product has a daily quota q_i and total available days is D, and production can be split across products, impose:
+    Σ (x_i / q_i) ≤ D
+This is the key coupling constraint; without it you will overproduce.
+
+C) Quantity discounts / stepwise per-unit profit tables (bulk discount)
+- If profit/price per unit depends on total quantity falling in a bracket, interpret as BULK (all units get the selected bracket rate).
+- Solve by selecting exactly one bracket via binary variables (or enumerate brackets if small):
+    lower_k y_k ≤ x ≤ upper_k y_k,  Σ y_k = 1
+    revenue = rate_k * x in the chosen bracket.
+
+D) Goal programming (preemptive / lexicographic)
+- Optimize priorities in order:
+  1) Optimize p1 (e.g., minimize underachievement).
+  2) Subject to optimal p1, optimize p2, etc.
+- “No overtime allowed” ⇒ enforce usage ≤ capacity (or set overuse deviation to 0).
+- If a later priority is “minimize weighted idle time”:
+    idle_j = capacity_j − usage_j ≥ 0
+    minimize Σ cost_j * idle_j
+- The reported number must be the optimal value of the FINAL optimized priority objective, after satisfying higher priorities.
+
+Step 4 — Output formatting
+- You may show brief calculations, but the final line must be only:
+  Answer: <number>
+- Use plain numeric form (e.g., 24000, 77500, 270290, 1234.56). No commas, no units, no extra words.

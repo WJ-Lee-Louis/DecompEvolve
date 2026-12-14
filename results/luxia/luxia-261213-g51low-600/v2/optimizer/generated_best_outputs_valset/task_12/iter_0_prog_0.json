@@ -1,0 +1,67 @@
+{
+    "index": 72,
+    "question": "The Li family has 5 children: Alice, Bob, Charlie, Diana, and Ella. The cost to take Alice is $1000, Bob is $900, Charlie is $600, Diana is $500, and Ella is $700. Which children should the couple take to minimize the total cost of taking the children?\n\nThey can take up to 3 children on the upcoming trip.\n\nBob is the youngest, so the Li family will definitely take him.\n\nIf the couple takes Alice, they will not take Diana because Alice does not get along with her.\n\nIf the couple takes Bob, they will not take Charlie because Bob does not get along with him.\n\nIf they take Charlie, they must also take Diana.\n\nIf they take Diana, they must also take Ella.\n\nDespite the cost, the Li family has decided to take at least two children.",
+    "expected_answer": 1600,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 1600,
+    "output_text": "They must take Bob. Because Bob is taken, they cannot take Charlie.\n\nRemaining possible children: Alice (A), Diana (D), Ella (E), with constraints:\n- If Alice is taken, Diana is not taken.\n- If Diana is taken, Ella must also be taken.\n- They must take at least two children and at most three.\n\nEnumerate feasible combinations including Bob:\n\n1) {A, B}: valid, cost = 1000 + 900 = 1900  \n2) {B, E}: valid, cost = 900 + 700 = 1600  \n3) {A, B, E}: valid, cost = 1000 + 900 + 700 = 2600  \n4) {B, D, E}: valid (D implies E), cost = 900 + 500 + 700 = 2100  \n\nThe minimum cost is 1600 with children Bob and Ella.\n\nAnswer: 1600",
+    "response": {
+        "id": "chatcmpl-Eubflczp1mdnt4L4L1vA9Kc63PdVZ",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "They must take Bob. Because Bob is taken, they cannot take Charlie.\n\nRemaining possible children: Alice (A), Diana (D), Ella (E), with constraints:\n- If Alice is taken, Diana is not taken.\n- If Diana is taken, Ella must also be taken.\n- They must take at least two children and at most three.\n\nEnumerate feasible combinations including Bob:\n\n1) {A, B}: valid, cost = 1000 + 900 = 1900  \n2) {B, E}: valid, cost = 900 + 700 = 1600  \n3) {A, B, E}: valid, cost = 1000 + 900 + 700 = 2600  \n4) {B, D, E}: valid (D implies E), cost = 900 + 500 + 700 = 2100  \n\nThe minimum cost is 1600 with children Bob and Ella.\n\nAnswer: 1600",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159889,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 849,
+            "prompt_tokens": 237,
+            "total_tokens": 1086,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 645,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 237,
+        "output_tokens": 849,
+        "total_tokens": 1086,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 645
+        }
+    },
+    "latency_seconds": 16.067948695,
+    "split": "val",
+    "difficulty": "Easy",
+    "stage": "seed_validation"
+}

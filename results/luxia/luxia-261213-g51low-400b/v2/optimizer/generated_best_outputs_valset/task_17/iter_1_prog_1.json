@@ -1,0 +1,66 @@
+{
+    "index": 89,
+    "question": "A store wants to clear out 200 shirts and 100 pairs of pants from last season. They decide to introduce two promotional packages, A and B. Package A includes one shirt and two pairs of pants, priced at \u00a330. Package B includes three shirts and one pair of pants, priced at \u00a350. The store does not want to sell fewer than 20 A packages and 10 B packages. How many of each package do they need to sell to maximize the revenue from the promotion?\n\nTry to establish a model for this problem.",
+    "expected_answer": 3600,
+    "status": "correct",
+    "correct": true,
+    "parsed_answer": 3600,
+    "output_text": "Let\n\n- \\(x\\) = number of Package A sold  \n- \\(y\\) = number of Package B sold  \n\nEach package uses inventory and brings revenue:\n\n- Package A: 1 shirt, 2 pants, revenue \u00a330  \n- Package B: 3 shirts, 1 pant, revenue \u00a350  \n\nInventory limits:\n\n- Shirts: at most 200  \n  \\[\n  1x + 3y \\le 200\n  \\]\n- Pants: at most 100  \n  \\[\n  2x + 1y \\le 100\n  \\]\n\nMinimum promotion levels:\n\n- At least 20 of A:  \n  \\[\n  x \\ge 20\n  \\]\n- At least 10 of B:  \n  \\[\n  y \\ge 10\n  \\]\n\nNonnegativity:\n\\[\nx \\ge 0,\\quad y \\ge 0\n\\]\n\nObjective: maximize total revenue \\(R\\):\n\\[\n\\text{Maximize } R = 30x + 50y\n\\]\n\nNow solve this linear program.\n\nCheck the intersection of the shirt and pant constraints:\n\n\\[\n\\begin{cases}\nx + 3y = 200 \\\\\n2x + y = 100\n\\end{cases}\n\\]\n\nFrom \\(2x + y = 100\\): \\(x = \\frac{100 - y}{2}\\).\n\nSubstitute into \\(x + 3y = 200\\):\n\n\\[\n\\frac{100 - y}{2} + 3y = 200 \\\\\n100 - y + 6y = 400 \\\\\n100 + 5y = 400 \\\\\n5y = 300 \\Rightarrow y = 60\n\\]\n\\[\nx = \\frac{100 - 60}{2} = 20\n\\]\n\nSo \\((x,y) = (20,60)\\). This satisfies the minimums (\\(x \\ge 20\\), \\(y \\ge 10\\)) and uses all inventory:\n\n- Shirts used: \\(1\\cdot 20 + 3\\cdot 60 = 20 + 180 = 200\\)  \n- Pants used: \\(2\\cdot 20 + 1\\cdot 60 = 40 + 60 = 100\\)\n\nCompute the revenue there:\n\\[\nR = 30(20) + 50(60) = 600 + 3000 = 3600\n\\]\n\nCheck other boundary combinations that meet the constraints (e.g., \\((20,10)\\), \\((45,10)\\)):\n\n- At \\((20,10)\\): \\(R = 30(20) + 50(10) = 1100\\)  \n- At \\((45,10)\\): \\(R = 30(45) + 50(10) = 1850\\)\n\nBoth give less revenue than 3600, so the maximum revenue is at \\((20,60)\\).\n\nConclusion in original terms:\n\n- Sell 20 of Package A  \n- Sell 60 of Package B  \n- This uses exactly all 200 shirts and 100 pairs of pants and maximizes revenue at \u00a33600.\n\nAnswer: 3600",
+    "response": {
+        "id": "chatcmpl-EubkRPaBs84hHVX0X5Fb987EAA5s7",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let\n\n- \\(x\\) = number of Package A sold  \n- \\(y\\) = number of Package B sold  \n\nEach package uses inventory and brings revenue:\n\n- Package A: 1 shirt, 2 pants, revenue \u00a330  \n- Package B: 3 shirts, 1 pant, revenue \u00a350  \n\nInventory limits:\n\n- Shirts: at most 200  \n  \\[\n  1x + 3y \\le 200\n  \\]\n- Pants: at most 100  \n  \\[\n  2x + 1y \\le 100\n  \\]\n\nMinimum promotion levels:\n\n- At least 20 of A:  \n  \\[\n  x \\ge 20\n  \\]\n- At least 10 of B:  \n  \\[\n  y \\ge 10\n  \\]\n\nNonnegativity:\n\\[\nx \\ge 0,\\quad y \\ge 0\n\\]\n\nObjective: maximize total revenue \\(R\\):\n\\[\n\\text{Maximize } R = 30x + 50y\n\\]\n\nNow solve this linear program.\n\nCheck the intersection of the shirt and pant constraints:\n\n\\[\n\\begin{cases}\nx + 3y = 200 \\\\\n2x + y = 100\n\\end{cases}\n\\]\n\nFrom \\(2x + y = 100\\): \\(x = \\frac{100 - y}{2}\\).\n\nSubstitute into \\(x + 3y = 200\\):\n\n\\[\n\\frac{100 - y}{2} + 3y = 200 \\\\\n100 - y + 6y = 400 \\\\\n100 + 5y = 400 \\\\\n5y = 300 \\Rightarrow y = 60\n\\]\n\\[\nx = \\frac{100 - 60}{2} = 20\n\\]\n\nSo \\((x,y) = (20,60)\\). This satisfies the minimums (\\(x \\ge 20\\), \\(y \\ge 10\\)) and uses all inventory:\n\n- Shirts used: \\(1\\cdot 20 + 3\\cdot 60 = 20 + 180 = 200\\)  \n- Pants used: \\(2\\cdot 20 + 1\\cdot 60 = 40 + 60 = 100\\)\n\nCompute the revenue there:\n\\[\nR = 30(20) + 50(60) = 600 + 3000 = 3600\n\\]\n\nCheck other boundary combinations that meet the constraints (e.g., \\((20,10)\\), \\((45,10)\\)):\n\n- At \\((20,10)\\): \\(R = 30(20) + 50(10) = 1100\\)  \n- At \\((45,10)\\): \\(R = 30(45) + 50(10) = 1850\\)\n\nBoth give less revenue than 3600, so the maximum revenue is at \\((20,60)\\).\n\nConclusion in original terms:\n\n- Sell 20 of Package A  \n- Sell 60 of Package B  \n- This uses exactly all 200 shirts and 100 pairs of pants and maximizes revenue at \u00a33600.\n\nAnswer: 3600",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797160179,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1580,
+            "prompt_tokens": 394,
+            "total_tokens": 1974,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 895,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 394,
+        "output_tokens": 1580,
+        "total_tokens": 1974,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 895
+        }
+    },
+    "latency_seconds": 20.722012526000015,
+    "split": "val",
+    "difficulty": "Medium"
+}

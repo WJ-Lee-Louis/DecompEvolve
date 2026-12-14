@@ -88,6 +88,7 @@ def search_budget_reason(ledger, spec, state, val_count):
     # individual request by the short-context limit enforced by RunBudget.
     task = spending.max_request_cost(spec["task"])
     tests = len(spec["split_ids"]["test"]) * (tied + 1) * task
+    tests += spending.wave_reserve(spec["task"], spec["parallelism"])
     iteration = (6 + val_count) * task + spending.max_request_cost(spec["reflection"])
     if spec["condition"] != "reflection-only":
         iteration += 3 * spending.max_request_cost(spec["diagnosis"])
@@ -266,7 +267,11 @@ def search(path, spec, train, val, checkpoint, deadline):
 def main(argv=None, checkpoint=None, deadline=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-dir")
-    parser.add_argument("--max-api-usd", type=float, help="OpenAI Standard token allowance for this run, including finalist tests")
+    parser.add_argument("--config", default=CONFIG)
+    parser.add_argument("--reflection-config")
+    parser.add_argument("--author-config")
+    parser.add_argument("--diagnosis-config")
+    parser.add_argument("--max-api-usd", type=float, help="Token allowance for this run, including finalist tests")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
@@ -289,11 +294,26 @@ def main(argv=None, checkpoint=None, deadline=None):
         parser.error("invalid budget or concurrency")
     if args.max_api_usd is not None and not 0 < args.max_api_usd < float("inf"):
         parser.error("--max-api-usd must specify the available budget for this run including test")
-    if args.author_model not in spending.RATES:
+    task = common.read_config(args.config)
+    reflection = common.read_config(args.reflection_config) if args.reflection_config else dict(
+        task, timeout_seconds=60, max_output_tokens=8192
+    )
+    author = common.read_config(args.author_config) if args.author_config else dict(
+        task, model=args.author_model, timeout_seconds=180, max_output_tokens=16384
+    )
+    if author["model"] not in spending.RATES:
         parser.error("author model has no configured token price")
-    task = common.read_config(CONFIG)
-    if task["model"] != "gpt-5.4-nano" or task["provider"] != "openai":
-        parser.error("V2 requires the nano configuration")
+    diagnosis = common.read_config(args.diagnosis_config) if args.diagnosis_config else dict(
+        task, timeout_seconds=120, reasoning_effort="low", max_output_tokens=8192
+    )
+    if task["provider"] == "luxia":
+        if any(role["provider"] != "luxia" or role["model"] not in spending.RATES
+               for role in (task, reflection, diagnosis, author)):
+            parser.error("Luxia requires configured prices for all roles")
+    elif task["model"] != "gpt-5.4-nano" or task["provider"] != "openai":
+        parser.error("V2 requires the OpenAI nano or Luxia configuration")
+    elif args.diagnosis_config:
+        parser.error("--diagnosis-config applies to the Luxia configuration")
     modules = [
         Path(__file__),
         Path(policy.__file__),
@@ -311,11 +331,10 @@ def main(argv=None, checkpoint=None, deadline=None):
         "seed": args.seed,
         "parallelism": args.parallelism,
         "task": task,
-        "reflection": dict(task, timeout_seconds=60, max_output_tokens=8192),
-        "diagnosis": dict(task, timeout_seconds=120, reasoning_effort="low", max_output_tokens=8192,
-                          response_format=policy.DIAGNOSIS_FORMAT),
+        "reflection": reflection,
+        "diagnosis": dict(diagnosis, response_format=policy.DIAGNOSIS_FORMAT),
         "synthesis_protocol": "author_self_check",
-        "author": dict(task, model=args.author_model, response_format=policy.AUTHOR_FORMAT, timeout_seconds=180, max_output_tokens=16384),
+        "author": dict(author, response_format=policy.AUTHOR_FORMAT),
         "author_token_budget": args.author_token_budget,
         "max_metric_calls": args.max_metric_calls,
         "max_api_usd": args.max_api_usd,
@@ -327,6 +346,8 @@ def main(argv=None, checkpoint=None, deadline=None):
         "versions": {p: version(p) for p in ("gepa", "numpy")},
         "code_sha256": {str(p.relative_to(ROOT)): digest(p) for p in modules},
     }
+    if args.config != CONFIG:
+        spec["task_config"] = args.config
     if args.dry_run:
         print(
             json.dumps(
@@ -431,7 +452,7 @@ def evaluate_finalists(path, checkpoint=None, deadline=None):
             prompt_file.write_text(prompt + "\n")
             test = root / f"node-{node}"
         opts = [
-            "--config", CONFIG, "--split", "test", "--prompt-file", str(prompt_file),
+            "--config", spec.get("task_config", CONFIG), "--split", "test", "--prompt-file", str(prompt_file),
             "--parallelism", str(spec["parallelism"]), "--run-dir", str(test),
         ]
         summary = completed_test(test, spec, prompt)

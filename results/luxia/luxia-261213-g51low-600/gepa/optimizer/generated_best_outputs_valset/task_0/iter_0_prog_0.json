@@ -1,0 +1,67 @@
+{
+    "index": 2,
+    "question": "Each year $t=1,\\dots ,n$ two production lines deliver $a_1=10$ and $a_2=15$ new fighter jets (25 total). $n=10$. Decide how many of that year's 25 aircraft, $x_t$, enter combat immediately and how many, $y_t=25-x_t$, become training platforms. A training jet produces five newly qualified pilots who are available at the start of the next year; every combat jet must be matched with one trained pilot to be operational, and training jets can be reassigned to combat in later years. Starting with no aircraft or pilots, choose integer sequences $\\{x_t,y_t\\}_{t=1}^n$ to maximise the cumulative number of operational combat jet-years $\\sum_{t=1}^{n} x_t$, subject to annual pilot-availability and fleet-balance constraints.",
+    "expected_answer": 1350,
+    "status": "format_error",
+    "correct": false,
+    "parsed_answer": null,
+    "output_text": "Answer: I cannot justify an integer optimum.",
+    "response": {
+        "id": "chatcmpl-EubeCSMi75lqqhq49T9x2iRkGeAyS",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Answer: I cannot justify an integer optimum.",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159792,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1088,
+            "prompt_tokens": 246,
+            "total_tokens": 1334,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 1070,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 246,
+        "output_tokens": 1088,
+        "total_tokens": 1334,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 1070
+        }
+    },
+    "latency_seconds": 24.443944929,
+    "split": "val",
+    "difficulty": "Medium",
+    "stage": "seed_validation"
+}

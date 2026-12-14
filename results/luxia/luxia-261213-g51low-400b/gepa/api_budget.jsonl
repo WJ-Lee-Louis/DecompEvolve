@@ -1,0 +1,888 @@
+{"id": "97cf33bf53084c1c94cf9d77e2df8f95", "model": "gpt-5.1", "charge_usd": 0.65810875, "status": "reserved"}
+{"id": "c5e431ba33934b5f9fc66b1d22263454", "model": "gpt-5.1", "charge_usd": 0.66016875, "status": "reserved"}
+{"id": "35f6baf9cef64bd8ba1e72f6a15aec76", "model": "gpt-5.1", "charge_usd": 0.6582375, "status": "reserved"}
+{"id": "6b87f886f3de4091a70d91b35199b232", "model": "gpt-5.1", "charge_usd": 0.65798375, "status": "reserved"}
+{"id": "b142715907884716b3c789e6fbe71fd7", "model": "gpt-5.1", "charge_usd": 0.6595725, "status": "reserved"}
+{"id": "d90aa17fbc9d4befa85c805d45a9d5ef", "model": "gpt-5.1", "charge_usd": 0.65811375, "status": "reserved"}
+{"id": "39cacb6207b146d0b481a21f9ac8d693", "model": "gpt-5.1", "charge_usd": 0.65781875, "status": "reserved"}
+{"id": "61c1ed5375ea4143b3eb777ece3873bd", "model": "gpt-5.1", "charge_usd": 0.65841375, "status": "reserved"}
+{"id": "d2717cc664d44496aedc12c6f6c64e10", "model": "gpt-5.1", "charge_usd": 0.6579775, "status": "reserved"}
+{"id": "47f25f56eb0c41daadb9fb54efab4226", "model": "gpt-5.1", "charge_usd": 0.6582325, "status": "reserved"}
+{"id": "c5e431ba33934b5f9fc66b1d22263454", "model": "gpt-5.1", "charge_usd": 0.00358625, "status": "settled", "input_tokens": 621, "output_tokens": 281}
+{"id": "61c1ed5375ea4143b3eb777ece3873bd", "model": "gpt-5.1", "charge_usd": 0.00676625, "status": "settled", "input_tokens": 293, "output_tokens": 640}
+{"id": "47f25f56eb0c41daadb9fb54efab4226", "model": "gpt-5.1", "charge_usd": 0.00886875, "status": "settled", "input_tokens": 255, "output_tokens": 855}
+{"id": "97cf33bf53084c1c94cf9d77e2df8f95", "model": "gpt-5.1", "charge_usd": 0.0111875, "status": "settled", "input_tokens": 246, "output_tokens": 1088}
+{"id": "d90aa17fbc9d4befa85c805d45a9d5ef", "model": "gpt-5.1", "charge_usd": 0.0145175, "status": "settled", "input_tokens": 254, "output_tokens": 1420}
+{"id": "35f6baf9cef64bd8ba1e72f6a15aec76", "model": "gpt-5.1", "charge_usd": 0.014715, "status": "settled", "input_tokens": 260, "output_tokens": 1439}
+{"id": "39cacb6207b146d0b481a21f9ac8d693", "model": "gpt-5.1", "charge_usd": 0.01942375, "status": "settled", "input_tokens": 171, "output_tokens": 1921}
+{"id": "b142715907884716b3c789e6fbe71fd7", "model": "gpt-5.1", "charge_usd": 0.02098125, "status": "settled", "input_tokens": 529, "output_tokens": 2032}
+{"id": "6b87f886f3de4091a70d91b35199b232", "model": "gpt-5.1", "charge_usd": 0.03914625, "status": "settled", "input_tokens": 277, "output_tokens": 3880}
+{"id": "d2717cc664d44496aedc12c6f6c64e10", "model": "gpt-5.1", "charge_usd": 0.06266, "status": "settled", "input_tokens": 248, "output_tokens": 6235}
+{"id": "ad80544bfcf44d3b8e9274e2b0cf60c6", "model": "gpt-5.1", "charge_usd": 0.6588375, "status": "reserved"}
+{"id": "9fba51f315f044cdb800040716ff0be5", "model": "gpt-5.1", "charge_usd": 0.6578425, "status": "reserved"}
+{"id": "cbab0d087d3f4a8d8be33314fcf7cb90", "model": "gpt-5.1", "charge_usd": 0.6581375, "status": "reserved"}
+{"id": "aeb4ee3be46843e3982b062839f1bb58", "model": "gpt-5.1", "charge_usd": 0.65787125, "status": "reserved"}
+{"id": "a4df366bac9742e294cf662f155b62b2", "model": "gpt-5.1", "charge_usd": 0.65931875, "status": "reserved"}
+{"id": "71fa3c8196ae4fb7b239cced6276c35c", "model": "gpt-5.1", "charge_usd": 0.65866375, "status": "reserved"}
+{"id": "9917c6c2542149a6823051c301eb590e", "model": "gpt-5.1", "charge_usd": 0.65806375, "status": "reserved"}
+{"id": "0e243d9bec4d4c679a05b3d8782fe2ed", "model": "gpt-5.1", "charge_usd": 0.657815, "status": "reserved"}
+{"id": "1c1f5d6c9efa4cca92f0e6a5587e0b77", "model": "gpt-5.1", "charge_usd": 0.6585725, "status": "reserved"}
+{"id": "4957efbf13fd414c867e8c5fd0c112f4", "model": "gpt-5.1", "charge_usd": 0.65810625, "status": "reserved"}
+{"id": "cbab0d087d3f4a8d8be33314fcf7cb90", "model": "gpt-5.1", "charge_usd": 0.00591625, "status": "settled", "input_tokens": 237, "output_tokens": 562}
+{"id": "aeb4ee3be46843e3982b062839f1bb58", "model": "gpt-5.1", "charge_usd": 0.0129525, "status": "settled", "input_tokens": 210, "output_tokens": 1269}
+{"id": "0e243d9bec4d4c679a05b3d8782fe2ed", "model": "gpt-5.1", "charge_usd": 0.01350875, "status": "settled", "input_tokens": 175, "output_tokens": 1329}
+{"id": "a4df366bac9742e294cf662f155b62b2", "model": "gpt-5.1", "charge_usd": 0.01320875, "status": "settled", "input_tokens": 375, "output_tokens": 1274}
+{"id": "9917c6c2542149a6823051c301eb590e", "model": "gpt-5.1", "charge_usd": 0.0133275, "status": "settled", "input_tokens": 214, "output_tokens": 1306}
+{"id": "ad80544bfcf44d3b8e9274e2b0cf60c6", "model": "gpt-5.1", "charge_usd": 0.01558125, "status": "settled", "input_tokens": 273, "output_tokens": 1524}
+{"id": "1c1f5d6c9efa4cca92f0e6a5587e0b77", "model": "gpt-5.1", "charge_usd": 0.0230675, "status": "settled", "input_tokens": 358, "output_tokens": 2262}
+{"id": "71fa3c8196ae4fb7b239cced6276c35c", "model": "gpt-5.1", "charge_usd": 0.03704, "status": "settled", "input_tokens": 392, "output_tokens": 3655}
+{"id": "4957efbf13fd414c867e8c5fd0c112f4", "model": "gpt-5.1", "charge_usd": 0.05879875, "status": "settled", "input_tokens": 231, "output_tokens": 5851}
+{"id": "9fba51f315f044cdb800040716ff0be5", "model": "gpt-5.1", "charge_usd": 0.05756875, "status": "settled", "input_tokens": 215, "output_tokens": 5730}
+{"id": "c444bd2e2e7f4a2080ec3ba3ba8ccc56", "model": "gpt-5.1", "charge_usd": 0.65908875, "status": "reserved"}
+{"id": "57ab0444c95447c0b8c114953b1b17a1", "model": "gpt-5.1", "charge_usd": 0.65804, "status": "reserved"}
+{"id": "279c9a2d922a44e3bf46fb0d66591ed8", "model": "gpt-5.1", "charge_usd": 0.65824125, "status": "reserved"}
+{"id": "279c9a2d922a44e3bf46fb0d66591ed8", "model": "gpt-5.1", "charge_usd": 0.01103625, "status": "settled", "input_tokens": 253, "output_tokens": 1072}
+{"id": "c444bd2e2e7f4a2080ec3ba3ba8ccc56", "model": "gpt-5.1", "charge_usd": 0.01670875, "status": "settled", "input_tokens": 359, "output_tokens": 1626}
+{"id": "57ab0444c95447c0b8c114953b1b17a1", "model": "gpt-5.1", "charge_usd": 0.02269, "status": "settled", "input_tokens": 240, "output_tokens": 2239}
+{"id": "752a7ab4ccb64e14bc864da8e388b476", "model": "gpt-5.1", "charge_usd": 0.65884375, "status": "reserved"}
+{"id": "2df1c2ba4ce7493cb14672558c97ac1b", "model": "gpt-5.1", "charge_usd": 0.65853375, "status": "reserved"}
+{"id": "cd06551bccef4c9c996b27d71dfde8c0", "model": "gpt-5.1", "charge_usd": 0.6594275, "status": "reserved"}
+{"id": "cd06551bccef4c9c996b27d71dfde8c0", "model": "gpt-5.1", "charge_usd": 0.01186125, "status": "settled", "input_tokens": 505, "output_tokens": 1123}
+{"id": "2df1c2ba4ce7493cb14672558c97ac1b", "model": "gpt-5.1", "charge_usd": 0.010915, "status": "settled", "input_tokens": 348, "output_tokens": 1048}
+{"id": "752a7ab4ccb64e14bc864da8e388b476", "model": "gpt-5.1", "charge_usd": 0.03894125, "status": "settled", "input_tokens": 401, "output_tokens": 3844}
+{"id": "eba0560ccd1045d5bf1b94a36281d33e", "model": "gpt-5.2", "charge_usd": 0.9333275, "status": "reserved"}
+{"id": "eba0560ccd1045d5bf1b94a36281d33e", "model": "gpt-5.2", "charge_usd": 0.032662, "status": "settled", "input_tokens": 2152, "output_tokens": 2064}
+{"id": "809d2bdc94f4481fac8ff4ed0c004cc0", "model": "gpt-5.1", "charge_usd": 0.6626825, "status": "reserved"}
+{"id": "ffd7d396dc1b458ba9b5e5c94856ed62", "model": "gpt-5.1", "charge_usd": 0.6623725, "status": "reserved"}
+{"id": "9b5c1a266d4d44b1bf55d136d4c4211c", "model": "gpt-5.1", "charge_usd": 0.66326625, "status": "reserved"}
+{"id": "ffd7d396dc1b458ba9b5e5c94856ed62", "model": "gpt-5.1", "charge_usd": 0.01592875, "status": "settled", "input_tokens": 1015, "output_tokens": 1466}
+{"id": "9b5c1a266d4d44b1bf55d136d4c4211c", "model": "gpt-5.1", "charge_usd": 0.016365, "status": "settled", "input_tokens": 1172, "output_tokens": 1490}
+{"id": "809d2bdc94f4481fac8ff4ed0c004cc0", "model": "gpt-5.1", "charge_usd": 0.076425, "status": "settled", "input_tokens": 1068, "output_tokens": 7509}
+{"id": "05f648c2fe41498388c6038a30b2a826", "model": "gpt-5.1", "charge_usd": 0.6619475, "status": "reserved"}
+{"id": "7a9c0ee7269241e8abe5bfeac7ca815f", "model": "gpt-5.1", "charge_usd": 0.6640075, "status": "reserved"}
+{"id": "97190f0320b743cbb2f8f1a7871763ea", "model": "gpt-5.1", "charge_usd": 0.66207625, "status": "reserved"}
+{"id": "5d8924e7cd0843b3b9a225ce417904fa", "model": "gpt-5.1", "charge_usd": 0.6618225, "status": "reserved"}
+{"id": "2c40262de57442b59e69db4523d39c89", "model": "gpt-5.1", "charge_usd": 0.66341125, "status": "reserved"}
+{"id": "33af42dbb5874425ac2c7de647819780", "model": "gpt-5.1", "charge_usd": 0.6619525, "status": "reserved"}
+{"id": "44f5edf82b4b4dd3a133f47920249f5e", "model": "gpt-5.1", "charge_usd": 0.6616575, "status": "reserved"}
+{"id": "a1d1cd43fdae4d9b93a50fdd9124ad5f", "model": "gpt-5.1", "charge_usd": 0.6622525, "status": "reserved"}
+{"id": "94a9d0773195415792942a1047ab8210", "model": "gpt-5.1", "charge_usd": 0.66181625, "status": "reserved"}
+{"id": "8fd743f1b0c749379c5f127c178eb116", "model": "gpt-5.1", "charge_usd": 0.66207125, "status": "reserved"}
+{"id": "8fd743f1b0c749379c5f127c178eb116", "model": "gpt-5.1", "charge_usd": 0.0098525, "status": "settled", "input_tokens": 922, "output_tokens": 870}
+{"id": "44f5edf82b4b4dd3a133f47920249f5e", "model": "gpt-5.1", "charge_usd": 0.0174475, "status": "settled", "input_tokens": 838, "output_tokens": 1640}
+{"id": "a1d1cd43fdae4d9b93a50fdd9124ad5f", "model": "gpt-5.1", "charge_usd": 0.01797, "status": "settled", "input_tokens": 960, "output_tokens": 1677}
+{"id": "97190f0320b743cbb2f8f1a7871763ea", "model": "gpt-5.1", "charge_usd": 0.01803875, "status": "settled", "input_tokens": 927, "output_tokens": 1688}
+{"id": "5d8924e7cd0843b3b9a225ce417904fa", "model": "gpt-5.1", "charge_usd": 0.03664, "status": "settled", "input_tokens": 944, "output_tokens": 3546}
+{"id": "05f648c2fe41498388c6038a30b2a826", "model": "gpt-5.1", "charge_usd": 0.03095125, "status": "settled", "input_tokens": 913, "output_tokens": 2981}
+{"id": "33af42dbb5874425ac2c7de647819780", "model": "gpt-5.1", "charge_usd": 0.03364125, "status": "settled", "input_tokens": 921, "output_tokens": 3249}
+{"id": "2c40262de57442b59e69db4523d39c89", "model": "gpt-5.1", "charge_usd": 0.065595, "status": "settled", "input_tokens": 1196, "output_tokens": 6410}
+{"id": "94a9d0773195415792942a1047ab8210", "model": "gpt-5.1", "charge_usd": 0.05680375, "status": "settled", "input_tokens": 915, "output_tokens": 5566}
+{"id": "7a9c0ee7269241e8abe5bfeac7ca815f", "model": "gpt-5.1", "charge_usd": 0.07702, "status": "settled", "input_tokens": 1288, "output_tokens": 7541}
+{"id": "8540389f3d1040148061f5a8b096665e", "model": "gpt-5.1", "charge_usd": 0.66267625, "status": "reserved"}
+{"id": "1aa057e682564c3ba56c107f6a74dc9f", "model": "gpt-5.1", "charge_usd": 0.66168125, "status": "reserved"}
+{"id": "2a2259d1787449f2a7c97faa897da9af", "model": "gpt-5.1", "charge_usd": 0.66197625, "status": "reserved"}
+{"id": "2c8ae9bed1de4433bbde29f02e8497fa", "model": "gpt-5.1", "charge_usd": 0.66171, "status": "reserved"}
+{"id": "4eb3324661714315ac783e4ccd1149c0", "model": "gpt-5.1", "charge_usd": 0.6631575, "status": "reserved"}
+{"id": "84be23a33132424fb237a4f5d6f33803", "model": "gpt-5.1", "charge_usd": 0.6625025, "status": "reserved"}
+{"id": "04cd3b5d64734893aa7550a271d46af1", "model": "gpt-5.1", "charge_usd": 0.6619025, "status": "reserved"}
+{"id": "5b2f584a88cc4480ae29161b6d019661", "model": "gpt-5.1", "charge_usd": 0.66165375, "status": "reserved"}
+{"id": "e8fd943ce8fc468894b22213b39dc7b8", "model": "gpt-5.1", "charge_usd": 0.66241125, "status": "reserved"}
+{"id": "1cc74fb60ebd4930aec33a419fbba666", "model": "gpt-5.1", "charge_usd": 0.661945, "status": "reserved"}
+{"id": "2a2259d1787449f2a7c97faa897da9af", "model": "gpt-5.1", "charge_usd": 0.00489, "status": "settled", "input_tokens": 904, "output_tokens": 376}
+{"id": "5b2f584a88cc4480ae29161b6d019661", "model": "gpt-5.1", "charge_usd": 0.0077725, "status": "settled", "input_tokens": 842, "output_tokens": 672}
+{"id": "1cc74fb60ebd4930aec33a419fbba666", "model": "gpt-5.1", "charge_usd": 0.0244625, "status": "settled", "input_tokens": 898, "output_tokens": 2334}
+{"id": "4eb3324661714315ac783e4ccd1149c0", "model": "gpt-5.1", "charge_usd": 0.0195225, "status": "settled", "input_tokens": 1042, "output_tokens": 1822}
+{"id": "8540389f3d1040148061f5a8b096665e", "model": "gpt-5.1", "charge_usd": 0.019095, "status": "settled", "input_tokens": 940, "output_tokens": 1792}
+{"id": "2c8ae9bed1de4433bbde29f02e8497fa", "model": "gpt-5.1", "charge_usd": 0.03013625, "status": "settled", "input_tokens": 877, "output_tokens": 2904}
+{"id": "e8fd943ce8fc468894b22213b39dc7b8", "model": "gpt-5.1", "charge_usd": 0.03006125, "status": "settled", "input_tokens": 1025, "output_tokens": 2878}
+{"id": "04cd3b5d64734893aa7550a271d46af1", "model": "gpt-5.1", "charge_usd": 0.03626125, "status": "settled", "input_tokens": 881, "output_tokens": 3516}
+{"id": "84be23a33132424fb237a4f5d6f33803", "model": "gpt-5.1", "charge_usd": 0.05958375, "status": "settled", "input_tokens": 1059, "output_tokens": 5826}
+{"id": "1aa057e682564c3ba56c107f6a74dc9f", "model": "gpt-5.1", "charge_usd": 0.0541425, "status": "settled", "input_tokens": 882, "output_tokens": 5304}
+{"id": "a1eb7b842b1045f3b5e09e4a540b856e", "model": "gpt-5.1", "charge_usd": 0.66196, "status": "reserved"}
+{"id": "c044b7bcf33343de8c25bdc30a77025a", "model": "gpt-5.1", "charge_usd": 0.66194625, "status": "reserved"}
+{"id": "a7e8bba2c827464880a49594e3350454", "model": "gpt-5.1", "charge_usd": 0.6615925, "status": "reserved"}
+{"id": "a1eb7b842b1045f3b5e09e4a540b856e", "model": "gpt-5.1", "charge_usd": 0.009655, "status": "settled", "input_tokens": 908, "output_tokens": 852}
+{"id": "a7e8bba2c827464880a49594e3350454", "model": "gpt-5.1", "charge_usd": 0.01840125, "status": "settled", "input_tokens": 889, "output_tokens": 1729}
+{"id": "c044b7bcf33343de8c25bdc30a77025a", "model": "gpt-5.1", "charge_usd": 0.02962125, "status": "settled", "input_tokens": 921, "output_tokens": 2847}
+{"id": "ccb04ed5502545d98b8b63bad73ab96d", "model": "gpt-5.2", "charge_usd": 0.9324175, "status": "reserved"}
+{"id": "ccb04ed5502545d98b8b63bad73ab96d", "model": "gpt-5.2", "charge_usd": 0.0484855, "status": "settled", "input_tokens": 1770, "output_tokens": 3242}
+{"id": "4abb2b5a7cc5438893be8fb70dfff731", "model": "gpt-5.1", "charge_usd": 0.6632975, "status": "reserved"}
+{"id": "fdf3dab64fc14dae9bb6d75641734431", "model": "gpt-5.1", "charge_usd": 0.66328375, "status": "reserved"}
+{"id": "bbd97b164c944c71a71b148417a13e0f", "model": "gpt-5.1", "charge_usd": 0.66293, "status": "reserved"}
+{"id": "4abb2b5a7cc5438893be8fb70dfff731", "model": "gpt-5.1", "charge_usd": 0.011175, "status": "settled", "input_tokens": 1164, "output_tokens": 972}
+{"id": "fdf3dab64fc14dae9bb6d75641734431", "model": "gpt-5.1", "charge_usd": 0.01850125, "status": "settled", "input_tokens": 1177, "output_tokens": 1703}
+{"id": "bbd97b164c944c71a71b148417a13e0f", "model": "gpt-5.1", "charge_usd": 0.03067125, "status": "settled", "input_tokens": 1145, "output_tokens": 2924}
+{"id": "66388c9310c64f24a420c0a2ffbc1591", "model": "gpt-5.1", "charge_usd": 0.66215, "status": "reserved"}
+{"id": "086f673aa93c4110b4348dfcf4b86f89", "model": "gpt-5.1", "charge_usd": 0.662515, "status": "reserved"}
+{"id": "4d40dafd23494782b71111ae520961d4", "model": "gpt-5.1", "charge_usd": 0.662005, "status": "reserved"}
+{"id": "66388c9310c64f24a420c0a2ffbc1591", "model": "gpt-5.1", "charge_usd": 0.0144125, "status": "settled", "input_tokens": 938, "output_tokens": 1324}
+{"id": "4d40dafd23494782b71111ae520961d4", "model": "gpt-5.1", "charge_usd": 0.02894625, "status": "settled", "input_tokens": 901, "output_tokens": 2782}
+{"id": "086f673aa93c4110b4348dfcf4b86f89", "model": "gpt-5.1", "charge_usd": 0.0430325, "status": "settled", "input_tokens": 1050, "output_tokens": 4172}
+{"id": "ba1fdda5b89249e9addeb9d9a91f2cb4", "model": "gpt-5.2", "charge_usd": 0.935179, "status": "reserved"}
+{"id": "ba1fdda5b89249e9addeb9d9a91f2cb4", "model": "gpt-5.2", "charge_usd": 0.02596125, "status": "settled", "input_tokens": 2179, "output_tokens": 1582}
+{"id": "65a3f4ee69d2450ba6cd6a32397fe741", "model": "gpt-5.1", "charge_usd": 0.66506625, "status": "reserved"}
+{"id": "ca14a2bfc9f14faf9ec9cdb5e2214a5b", "model": "gpt-5.1", "charge_usd": 0.66543125, "status": "reserved"}
+{"id": "c568fc96760d4af99fec53e17ca8c3b1", "model": "gpt-5.1", "charge_usd": 0.66492125, "status": "reserved"}
+{"id": "65a3f4ee69d2450ba6cd6a32397fe741", "model": "gpt-5.1", "charge_usd": 0.0102, "status": "settled", "input_tokens": 1408, "output_tokens": 844}
+{"id": "c568fc96760d4af99fec53e17ca8c3b1", "model": "gpt-5.1", "charge_usd": 0.04320375, "status": "settled", "input_tokens": 1371, "output_tokens": 4149}
+{"id": "ca14a2bfc9f14faf9ec9cdb5e2214a5b", "model": "gpt-5.1", "charge_usd": 0.09177, "status": "settled", "input_tokens": 1520, "output_tokens": 8987}
+{"id": "43624b3be00443a19e4d08ccd6ee3b62", "model": "gpt-5.1", "charge_usd": 0.6629825, "status": "reserved"}
+{"id": "b243b056b9604ca194feee805097c16b", "model": "gpt-5.1", "charge_usd": 0.6627475, "status": "reserved"}
+{"id": "b0f734d2c389434d8a4355dc524714bd", "model": "gpt-5.1", "charge_usd": 0.6615925, "status": "reserved"}
+{"id": "43624b3be00443a19e4d08ccd6ee3b62", "model": "gpt-5.1", "charge_usd": 0.0131725, "status": "settled", "input_tokens": 1210, "output_tokens": 1166}
+{"id": "b0f734d2c389434d8a4355dc524714bd", "model": "gpt-5.1", "charge_usd": 0.02435125, "status": "settled", "input_tokens": 889, "output_tokens": 2324}
+{"id": "b243b056b9604ca194feee805097c16b", "model": "gpt-5.1", "charge_usd": 0.03757875, "status": "settled", "input_tokens": 1063, "output_tokens": 3625}
+{"id": "ac48706cec574e288e7ac5a8b79bf832", "model": "gpt-5.1", "charge_usd": 0.66234125, "status": "reserved"}
+{"id": "0b05c6cf771f4efdbb4234f68838f2bd", "model": "gpt-5.1", "charge_usd": 0.661815, "status": "reserved"}
+{"id": "60d865f779b24202831ddfd2659db967", "model": "gpt-5.1", "charge_usd": 0.66208, "status": "reserved"}
+{"id": "ac48706cec574e288e7ac5a8b79bf832", "model": "gpt-5.1", "charge_usd": 0.01416, "status": "settled", "input_tokens": 984, "output_tokens": 1293}
+{"id": "60d865f779b24202831ddfd2659db967", "model": "gpt-5.1", "charge_usd": 0.02898, "status": "settled", "input_tokens": 920, "output_tokens": 2783}
+{"id": "0b05c6cf771f4efdbb4234f68838f2bd", "model": "gpt-5.1", "charge_usd": 0.030425, "status": "settled", "input_tokens": 932, "output_tokens": 2926}
+{"id": "e08bfb29bb44488b990791a0be4546c7", "model": "gpt-5.1", "charge_usd": 0.6618575, "status": "reserved"}
+{"id": "9542e8ced06d4e91a8dff0e78cc3acb2", "model": "gpt-5.1", "charge_usd": 0.662755, "status": "reserved"}
+{"id": "7bab90b300c34982ac1fbecc2d2ce278", "model": "gpt-5.1", "charge_usd": 0.66326625, "status": "reserved"}
+{"id": "e08bfb29bb44488b990791a0be4546c7", "model": "gpt-5.1", "charge_usd": 0.00507375, "status": "settled", "input_tokens": 899, "output_tokens": 395}
+{"id": "7bab90b300c34982ac1fbecc2d2ce278", "model": "gpt-5.1", "charge_usd": 0.019085, "status": "settled", "input_tokens": 1172, "output_tokens": 1762}
+{"id": "9542e8ced06d4e91a8dff0e78cc3acb2", "model": "gpt-5.1", "charge_usd": 0.05640875, "status": "settled", "input_tokens": 1039, "output_tokens": 5511}
+{"id": "abd0ae6ed0ca4cbbab35c7331b7039be", "model": "gpt-5.2", "charge_usd": 0.93534175, "status": "reserved"}
+{"id": "abd0ae6ed0ca4cbbab35c7331b7039be", "model": "gpt-5.2", "charge_usd": 0.0266175, "status": "settled", "input_tokens": 2162, "output_tokens": 1631}
+{"id": "e69dbc01c4b74baab1b2e4693e8b8317", "model": "gpt-5.1", "charge_usd": 0.6633375, "status": "reserved"}
+{"id": "1e0c07bebe3a414ca7ea02bad05f8bc5", "model": "gpt-5.1", "charge_usd": 0.664235, "status": "reserved"}
+{"id": "9f012da757b14338ae7978c4ba6223de", "model": "gpt-5.1", "charge_usd": 0.66474625, "status": "reserved"}
+{"id": "e69dbc01c4b74baab1b2e4693e8b8317", "model": "gpt-5.1", "charge_usd": 0.005545, "status": "settled", "input_tokens": 1180, "output_tokens": 407}
+{"id": "9f012da757b14338ae7978c4ba6223de", "model": "gpt-5.1", "charge_usd": 0.01197625, "status": "settled", "input_tokens": 1453, "output_tokens": 1016}
+{"id": "1e0c07bebe3a414ca7ea02bad05f8bc5", "model": "gpt-5.1", "charge_usd": 0.06058, "status": "settled", "input_tokens": 1320, "output_tokens": 5893}
+{"id": "8d179c81c56c441ebd6decb6783453ce", "model": "gpt-5.1", "charge_usd": 0.66265375, "status": "reserved"}
+{"id": "3f139e6fe6064d08bad73f501e5042cc", "model": "gpt-5.1", "charge_usd": 0.66202125, "status": "reserved"}
+{"id": "448e60879db64f8ca67227097a084016", "model": "gpt-5.1", "charge_usd": 0.662005, "status": "reserved"}
+{"id": "8d179c81c56c441ebd6decb6783453ce", "model": "gpt-5.1", "charge_usd": 0.00956875, "status": "settled", "input_tokens": 1015, "output_tokens": 830}
+{"id": "3f139e6fe6064d08bad73f501e5042cc", "model": "gpt-5.1", "charge_usd": 0.01866875, "status": "settled", "input_tokens": 911, "output_tokens": 1753}
+{"id": "448e60879db64f8ca67227097a084016", "model": "gpt-5.1", "charge_usd": 0.02131625, "status": "settled", "input_tokens": 901, "output_tokens": 2019}
+{"id": "c7831a49cac64dba8dbd947fa0155e8d", "model": "gpt-5.1", "charge_usd": 0.6623925, "status": "reserved"}
+{"id": "262d7b480d31443e828e7d18d93213cc", "model": "gpt-5.1", "charge_usd": 0.6620525, "status": "reserved"}
+{"id": "652862207af042bbb8c58a6fa0b9eac0", "model": "gpt-5.1", "charge_usd": 0.6615925, "status": "reserved"}
+{"id": "262d7b480d31443e828e7d18d93213cc", "model": "gpt-5.1", "charge_usd": 0.0236675, "status": "settled", "input_tokens": 918, "output_tokens": 2252}
+{"id": "c7831a49cac64dba8dbd947fa0155e8d", "model": "gpt-5.1", "charge_usd": 0.022465, "status": "settled", "input_tokens": 932, "output_tokens": 2130}
+{"id": "652862207af042bbb8c58a6fa0b9eac0", "model": "gpt-5.1", "charge_usd": 0.04965125, "status": "settled", "input_tokens": 889, "output_tokens": 4854}
+{"id": "9067ee0a4d664e0d84e38a1e4c8e9f1d", "model": "gpt-5.1", "charge_usd": 0.66178625, "status": "reserved"}
+{"id": "1675b73725f549e58d7b702e011715de", "model": "gpt-5.1", "charge_usd": 0.66244875, "status": "reserved"}
+{"id": "71859960a00e4d57931363049a32e898", "model": "gpt-5.1", "charge_usd": 0.66326625, "status": "reserved"}
+{"id": "71859960a00e4d57931363049a32e898", "model": "gpt-5.1", "charge_usd": 0.017175, "status": "settled", "input_tokens": 1172, "output_tokens": 1571}
+{"id": "1675b73725f549e58d7b702e011715de", "model": "gpt-5.1", "charge_usd": 0.01864625, "status": "settled", "input_tokens": 1109, "output_tokens": 1726}
+{"id": "9067ee0a4d664e0d84e38a1e4c8e9f1d", "model": "gpt-5.1", "charge_usd": 0.0437875, "status": "settled", "input_tokens": 862, "output_tokens": 4271}
+{"id": "19adb8a90d2c411db40bb9a716e57ae5", "model": "gpt-5.1", "charge_usd": 0.6620475, "status": "reserved"}
+{"id": "d11f1ba7c02d457bb4a2743ae93a4494", "model": "gpt-5.1", "charge_usd": 0.66253875, "status": "reserved"}
+{"id": "2be92aaf99654c79aa92a1ee7bc6a25b", "model": "gpt-5.1", "charge_usd": 0.66208, "status": "reserved"}
+{"id": "d11f1ba7c02d457bb4a2743ae93a4494", "model": "gpt-5.1", "charge_usd": 0.03336875, "status": "settled", "input_tokens": 1095, "output_tokens": 3200}
+{"id": "2be92aaf99654c79aa92a1ee7bc6a25b", "model": "gpt-5.1", "charge_usd": 0.04114, "status": "settled", "input_tokens": 920, "output_tokens": 3999}
+{"id": "19adb8a90d2c411db40bb9a716e57ae5", "model": "gpt-5.1", "charge_usd": 0.04401, "status": "settled", "input_tokens": 1000, "output_tokens": 4276}
+{"id": "db50c5ef26db414eb480ab60a7e39eab", "model": "gpt-5.1", "charge_usd": 0.66152, "status": "reserved"}
+{"id": "28116f88e0414122b22281680da82f07", "model": "gpt-5.1", "charge_usd": 0.66195, "status": "reserved"}
+{"id": "d1585c18dc5d46239fd19632edc602f6", "model": "gpt-5.1", "charge_usd": 0.662005, "status": "reserved"}
+{"id": "28116f88e0414122b22281680da82f07", "model": "gpt-5.1", "charge_usd": 0.00879875, "status": "settled", "input_tokens": 887, "output_tokens": 769}
+{"id": "db50c5ef26db414eb480ab60a7e39eab", "model": "gpt-5.1", "charge_usd": 0.01117875, "status": "settled", "input_tokens": 823, "output_tokens": 1015}
+{"id": "d1585c18dc5d46239fd19632edc602f6", "model": "gpt-5.1", "charge_usd": 0.02182625, "status": "settled", "input_tokens": 901, "output_tokens": 2070}
+{"id": "436d0079563942b0a63de9e5ea2cbc62", "model": "gpt-5.2", "charge_usd": 0.93708125, "status": "reserved"}
+{"id": "436d0079563942b0a63de9e5ea2cbc62", "model": "gpt-5.2", "charge_usd": 0.02633225, "status": "settled", "input_tokens": 2527, "output_tokens": 1565}
+{"id": "1eada81576194fe3b0de59dcbc7aaab9", "model": "gpt-5.1", "charge_usd": 0.663005, "status": "reserved"}
+{"id": "e341242f05ec4efebd8a2273cef101c6", "model": "gpt-5.1", "charge_usd": 0.663435, "status": "reserved"}
+{"id": "c4556281e27343c3b1a9c8d2d3b90490", "model": "gpt-5.1", "charge_usd": 0.66349, "status": "reserved"}
+{"id": "e341242f05ec4efebd8a2273cef101c6", "model": "gpt-5.1", "charge_usd": 0.006255, "status": "settled", "input_tokens": 1172, "output_tokens": 479}
+{"id": "1eada81576194fe3b0de59dcbc7aaab9", "model": "gpt-5.1", "charge_usd": 0.011675, "status": "settled", "input_tokens": 1108, "output_tokens": 1029}
+{"id": "c4556281e27343c3b1a9c8d2d3b90490", "model": "gpt-5.1", "charge_usd": 0.0346925, "status": "settled", "input_tokens": 1186, "output_tokens": 3321}
+{"id": "4c8e51b0e8f4465ca8b19f654395e6d5", "model": "gpt-5.1", "charge_usd": 0.6617225, "status": "reserved"}
+{"id": "8bc2de7096b440e4a0dbba2f8cd5f43c", "model": "gpt-5.1", "charge_usd": 0.66224625, "status": "reserved"}
+{"id": "cda57472b5d94c09830989655cd45ed7", "model": "gpt-5.1", "charge_usd": 0.662005, "status": "reserved"}
+{"id": "4c8e51b0e8f4465ca8b19f654395e6d5", "model": "gpt-5.1", "charge_usd": 0.01407625, "status": "settled", "input_tokens": 845, "output_tokens": 1302}
+{"id": "cda57472b5d94c09830989655cd45ed7", "model": "gpt-5.1", "charge_usd": 0.02347625, "status": "settled", "input_tokens": 901, "output_tokens": 2235}
+{"id": "8bc2de7096b440e4a0dbba2f8cd5f43c", "model": "gpt-5.1", "charge_usd": 0.04602875, "status": "settled", "input_tokens": 951, "output_tokens": 4484}
+{"id": "aca087cd9147454ba7d51cce4e20cf0a", "model": "gpt-5.2", "charge_usd": 0.93372125, "status": "reserved"}
+{"id": "aca087cd9147454ba7d51cce4e20cf0a", "model": "gpt-5.2", "charge_usd": 0.02057825, "status": "settled", "input_tokens": 1847, "output_tokens": 1239}
+{"id": "b5132540dfd541b2bec96c12dc150ff5", "model": "gpt-5.1", "charge_usd": 0.663545, "status": "reserved"}
+{"id": "9e03a564dd9a4e7cb2116a998b457ccc", "model": "gpt-5.1", "charge_usd": 0.66406875, "status": "reserved"}
+{"id": "9f567a791b194c32970de469afc12a87", "model": "gpt-5.1", "charge_usd": 0.6638275, "status": "reserved"}
+{"id": "b5132540dfd541b2bec96c12dc150ff5", "model": "gpt-5.1", "charge_usd": 0.01617875, "status": "settled", "input_tokens": 1167, "output_tokens": 1472}
+{"id": "9f567a791b194c32970de469afc12a87", "model": "gpt-5.1", "charge_usd": 0.03033875, "status": "settled", "input_tokens": 1223, "output_tokens": 2881}
+{"id": "9e03a564dd9a4e7cb2116a998b457ccc", "model": "gpt-5.1", "charge_usd": 0.06269125, "status": "settled", "input_tokens": 1273, "output_tokens": 6110}
+{"id": "82e40cd74d9f4967be4208bd836ac1c9", "model": "gpt-5.1", "charge_usd": 0.66377, "status": "reserved"}
+{"id": "4a3e71816b5d4a97a77b8ae04fec5648", "model": "gpt-5.1", "charge_usd": 0.66583, "status": "reserved"}
+{"id": "3155e45762404979a8cec5900b6a2950", "model": "gpt-5.1", "charge_usd": 0.66389875, "status": "reserved"}
+{"id": "3dde8fbc80d7470ebf4e1c049644a6b4", "model": "gpt-5.1", "charge_usd": 0.663645, "status": "reserved"}
+{"id": "8ef07392d7fb46358cd7ae18cfe5fe63", "model": "gpt-5.1", "charge_usd": 0.66523375, "status": "reserved"}
+{"id": "81424c2c9ec744db81474aa3050d5fe7", "model": "gpt-5.1", "charge_usd": 0.663775, "status": "reserved"}
+{"id": "83d1073b4bc648a3acd8ff1996278670", "model": "gpt-5.1", "charge_usd": 0.66348, "status": "reserved"}
+{"id": "0c963d99b569479fbd6a3e12a2aafdd0", "model": "gpt-5.1", "charge_usd": 0.664075, "status": "reserved"}
+{"id": "1ca788ceaa9b42e1a85ed795140c158e", "model": "gpt-5.1", "charge_usd": 0.66363875, "status": "reserved"}
+{"id": "30671b88869f4da0a134eba1a62a5506", "model": "gpt-5.1", "charge_usd": 0.66389375, "status": "reserved"}
+{"id": "30671b88869f4da0a134eba1a62a5506", "model": "gpt-5.1", "charge_usd": 0.013855, "status": "settled", "input_tokens": 1244, "output_tokens": 1230}
+{"id": "3dde8fbc80d7470ebf4e1c049644a6b4", "model": "gpt-5.1", "charge_usd": 0.0303825, "status": "settled", "input_tokens": 1266, "output_tokens": 2880}
+{"id": "0c963d99b569479fbd6a3e12a2aafdd0", "model": "gpt-5.1", "charge_usd": 0.0214025, "status": "settled", "input_tokens": 1282, "output_tokens": 1980}
+{"id": "3155e45762404979a8cec5900b6a2950", "model": "gpt-5.1", "charge_usd": 0.02202125, "status": "settled", "input_tokens": 1249, "output_tokens": 2046}
+{"id": "83d1073b4bc648a3acd8ff1996278670", "model": "gpt-5.1", "charge_usd": 0.02456, "status": "settled", "input_tokens": 1160, "output_tokens": 2311}
+{"id": "81424c2c9ec744db81474aa3050d5fe7", "model": "gpt-5.1", "charge_usd": 0.03481375, "status": "settled", "input_tokens": 1243, "output_tokens": 3326}
+{"id": "8ef07392d7fb46358cd7ae18cfe5fe63", "model": "gpt-5.1", "charge_usd": 0.0395675, "status": "settled", "input_tokens": 1518, "output_tokens": 3767}
+{"id": "1ca788ceaa9b42e1a85ed795140c158e", "model": "gpt-5.1", "charge_usd": 0.05272625, "status": "settled", "input_tokens": 1237, "output_tokens": 5118}
+{"id": "4a3e71816b5d4a97a77b8ae04fec5648", "model": "gpt-5.1", "charge_usd": 0.0859725, "status": "settled", "input_tokens": 1610, "output_tokens": 8396}
+{"id": "82e40cd74d9f4967be4208bd836ac1c9", "model": "gpt-5.1", "charge_usd": 0.09746375, "status": "settled", "input_tokens": 1235, "output_tokens": 9592}
+{"id": "5cc3a8c7bd744ca9a407e8c28464795e", "model": "gpt-5.1", "charge_usd": 0.66449875, "status": "reserved"}
+{"id": "54e992a25663483b99338da0de659bec", "model": "gpt-5.1", "charge_usd": 0.66350375, "status": "reserved"}
+{"id": "4ed717318c5743089b3ce352391b2334", "model": "gpt-5.1", "charge_usd": 0.66379875, "status": "reserved"}
+{"id": "5b08371add444f79923dda76ceb15bf3", "model": "gpt-5.1", "charge_usd": 0.6635325, "status": "reserved"}
+{"id": "8b53214091e7409c92150fafaefa8321", "model": "gpt-5.1", "charge_usd": 0.66498, "status": "reserved"}
+{"id": "0ec5781f4c134410a04d563842552278", "model": "gpt-5.1", "charge_usd": 0.664325, "status": "reserved"}
+{"id": "5981ab51768b4b289741da0970b777b1", "model": "gpt-5.1", "charge_usd": 0.663725, "status": "reserved"}
+{"id": "b7e425b104b045f898c81e2f63010991", "model": "gpt-5.1", "charge_usd": 0.66347625, "status": "reserved"}
+{"id": "e0a4b10d17a643e79aa8e64ae15516cc", "model": "gpt-5.1", "charge_usd": 0.66423375, "status": "reserved"}
+{"id": "1700a5eacc134b12a7c3f0b26558d456", "model": "gpt-5.1", "charge_usd": 0.6637675, "status": "reserved"}
+{"id": "4ed717318c5743089b3ce352391b2334", "model": "gpt-5.1", "charge_usd": 0.0076725, "status": "settled", "input_tokens": 1226, "output_tokens": 614}
+{"id": "b7e425b104b045f898c81e2f63010991", "model": "gpt-5.1", "charge_usd": 0.012095, "status": "settled", "input_tokens": 1164, "output_tokens": 1064}
+{"id": "5b08371add444f79923dda76ceb15bf3", "model": "gpt-5.1", "charge_usd": 0.01489875, "status": "settled", "input_tokens": 1199, "output_tokens": 1340}
+{"id": "5981ab51768b4b289741da0970b777b1", "model": "gpt-5.1", "charge_usd": 0.02174375, "status": "settled", "input_tokens": 1203, "output_tokens": 2024}
+{"id": "5cc3a8c7bd744ca9a407e8c28464795e", "model": "gpt-5.1", "charge_usd": 0.0170875, "status": "settled", "input_tokens": 1262, "output_tokens": 1551}
+{"id": "8b53214091e7409c92150fafaefa8321", "model": "gpt-5.1", "charge_usd": 0.017705, "status": "settled", "input_tokens": 1364, "output_tokens": 1600}
+{"id": "e0a4b10d17a643e79aa8e64ae15516cc", "model": "gpt-5.1", "charge_usd": 0.02777375, "status": "settled", "input_tokens": 1347, "output_tokens": 2609}
+{"id": "0ec5781f4c134410a04d563842552278", "model": "gpt-5.1", "charge_usd": 0.03744625, "status": "settled", "input_tokens": 1381, "output_tokens": 3572}
+{"id": "1700a5eacc134b12a7c3f0b26558d456", "model": "gpt-5.1", "charge_usd": 0.048605, "status": "settled", "input_tokens": 1220, "output_tokens": 4708}
+{"id": "54e992a25663483b99338da0de659bec", "model": "gpt-5.1", "charge_usd": 0.057875, "status": "settled", "input_tokens": 1204, "output_tokens": 5637}
+{"id": "d88a7aecc68f48d28361b3cfa02732b7", "model": "gpt-5.1", "charge_usd": 0.66242, "status": "reserved"}
+{"id": "67827fd4c4c743919e5f69d1b2059b71", "model": "gpt-5.1", "charge_usd": 0.66308375, "status": "reserved"}
+{"id": "374d2df1f31a47328c5ee5e0db5be841", "model": "gpt-5.1", "charge_usd": 0.6615925, "status": "reserved"}
+{"id": "374d2df1f31a47328c5ee5e0db5be841", "model": "gpt-5.1", "charge_usd": 0.02124125, "status": "settled", "input_tokens": 889, "output_tokens": 2013}
+{"id": "67827fd4c4c743919e5f69d1b2059b71", "model": "gpt-5.1", "charge_usd": 0.0216375, "status": "settled", "input_tokens": 1190, "output_tokens": 2015}
+{"id": "d88a7aecc68f48d28361b3cfa02732b7", "model": "gpt-5.1", "charge_usd": 0.04196125, "status": "settled", "input_tokens": 953, "output_tokens": 4077}
+{"id": "d058b789c59d43d69b3de64e14abe29a", "model": "gpt-5.2", "charge_usd": 0.9381995, "status": "reserved"}
+{"id": "d058b789c59d43d69b3de64e14abe29a", "model": "gpt-5.2", "charge_usd": 0.0281505, "status": "settled", "input_tokens": 2446, "output_tokens": 1705}
+{"id": "b5aad014e1f247109e146af3e685c248", "model": "gpt-5.1", "charge_usd": 0.66665375, "status": "reserved"}
+{"id": "c60617bfac414c6d991e20306dafb421", "model": "gpt-5.1", "charge_usd": 0.6673175, "status": "reserved"}
+{"id": "6c9351962fdb441eb8fa0a9b41c4ad76", "model": "gpt-5.1", "charge_usd": 0.66582625, "status": "reserved"}
+{"id": "b5aad014e1f247109e146af3e685c248", "model": "gpt-5.1", "charge_usd": 0.0208225, "status": "settled", "input_tokens": 1650, "output_tokens": 1876}
+{"id": "6c9351962fdb441eb8fa0a9b41c4ad76", "model": "gpt-5.1", "charge_usd": 0.0297625, "status": "settled", "input_tokens": 1586, "output_tokens": 2778}
+{"id": "c60617bfac414c6d991e20306dafb421", "model": "gpt-5.1", "charge_usd": 0.02617875, "status": "settled", "input_tokens": 1887, "output_tokens": 2382}
+{"id": "d7c93b81919845e1b1e30fd8faad8ec4", "model": "gpt-5.1", "charge_usd": 0.66234625, "status": "reserved"}
+{"id": "f93efe2239394e169fd676949a974fb0", "model": "gpt-5.1", "charge_usd": 0.66253875, "status": "reserved"}
+{"id": "cebeb9d2561b47dab45de7e3ed28fa23", "model": "gpt-5.1", "charge_usd": 0.66326625, "status": "reserved"}
+{"id": "cebeb9d2561b47dab45de7e3ed28fa23", "model": "gpt-5.1", "charge_usd": 0.015175, "status": "settled", "input_tokens": 1172, "output_tokens": 1371}
+{"id": "f93efe2239394e169fd676949a974fb0", "model": "gpt-5.1", "charge_usd": 0.01830875, "status": "settled", "input_tokens": 1095, "output_tokens": 1694}
+{"id": "d7c93b81919845e1b1e30fd8faad8ec4", "model": "gpt-5.1", "charge_usd": 0.02281125, "status": "settled", "input_tokens": 961, "output_tokens": 2161}
+{"id": "9c72c1950a8f4437b20e37003fd4182b", "model": "gpt-5.2", "charge_usd": 0.9454795, "status": "reserved"}
+{"id": "9c72c1950a8f4437b20e37003fd4182b", "model": "gpt-5.2", "charge_usd": 0.0454125, "status": "settled", "input_tokens": 4406, "output_tokens": 2693}
+{"id": "0182fbff1f3e4a40b51344d43be613e5", "model": "gpt-5.1", "charge_usd": 0.6647725, "status": "reserved"}
+{"id": "33662bd361dd469fb8f9b5d8d0e90e8f", "model": "gpt-5.1", "charge_usd": 0.664965, "status": "reserved"}
+{"id": "052ed8ba0e1343f288aa131990d90e2a", "model": "gpt-5.1", "charge_usd": 0.6656925, "status": "reserved"}
+{"id": "052ed8ba0e1343f288aa131990d90e2a", "model": "gpt-5.1", "charge_usd": 0.01115, "status": "settled", "input_tokens": 1640, "output_tokens": 910}
+{"id": "33662bd361dd469fb8f9b5d8d0e90e8f", "model": "gpt-5.1", "charge_usd": 0.02495375, "status": "settled", "input_tokens": 1563, "output_tokens": 2300}
+{"id": "0182fbff1f3e4a40b51344d43be613e5", "model": "gpt-5.1", "charge_usd": 0.03598625, "status": "settled", "input_tokens": 1429, "output_tokens": 3420}
+{"id": "928cb3e5a047442d951671a498dec5e1", "model": "gpt-5.1", "charge_usd": 0.66437375, "status": "reserved"}
+{"id": "892293d21dad4dfaaee3f1c2ac6cb779", "model": "gpt-5.1", "charge_usd": 0.66643375, "status": "reserved"}
+{"id": "da957d7cf516467f8155e04c7ad435a3", "model": "gpt-5.1", "charge_usd": 0.6645025, "status": "reserved"}
+{"id": "bac9ea058499458a8d213b69bf8cbfc7", "model": "gpt-5.1", "charge_usd": 0.66424875, "status": "reserved"}
+{"id": "486f39066db54b0d8a4a7240e139f313", "model": "gpt-5.1", "charge_usd": 0.6658375, "status": "reserved"}
+{"id": "2fa4bdced26c43d89405b9f8c34e3d2a", "model": "gpt-5.1", "charge_usd": 0.66437875, "status": "reserved"}
+{"id": "636ab06533354c7bb86fbe1bfeebdbfb", "model": "gpt-5.1", "charge_usd": 0.66408375, "status": "reserved"}
+{"id": "3400de1b9ad04046ac1c256c888c8e07", "model": "gpt-5.1", "charge_usd": 0.66467875, "status": "reserved"}
+{"id": "a03a83a14ae146e8b7e4bc2e66b4e75e", "model": "gpt-5.1", "charge_usd": 0.6642425, "status": "reserved"}
+{"id": "d15426923d014f45931d73b6f9be9c8f", "model": "gpt-5.1", "charge_usd": 0.6644975, "status": "reserved"}
+{"id": "da957d7cf516467f8155e04c7ad435a3", "model": "gpt-5.1", "charge_usd": 0.00611375, "status": "settled", "input_tokens": 1395, "output_tokens": 437}
+{"id": "d15426923d014f45931d73b6f9be9c8f", "model": "gpt-5.1", "charge_usd": 0.0096675, "status": "settled", "input_tokens": 1390, "output_tokens": 793}
+{"id": "636ab06533354c7bb86fbe1bfeebdbfb", "model": "gpt-5.1", "charge_usd": 0.0199825, "status": "settled", "input_tokens": 1306, "output_tokens": 1835}
+{"id": "bac9ea058499458a8d213b69bf8cbfc7", "model": "gpt-5.1", "charge_usd": 0.028285, "status": "settled", "input_tokens": 1412, "output_tokens": 2652}
+{"id": "928cb3e5a047442d951671a498dec5e1", "model": "gpt-5.1", "charge_usd": 0.02587625, "status": "settled", "input_tokens": 1381, "output_tokens": 2415}
+{"id": "3400de1b9ad04046ac1c256c888c8e07", "model": "gpt-5.1", "charge_usd": 0.028055, "status": "settled", "input_tokens": 1428, "output_tokens": 2627}
+{"id": "2fa4bdced26c43d89405b9f8c34e3d2a", "model": "gpt-5.1", "charge_usd": 0.03428625, "status": "settled", "input_tokens": 1389, "output_tokens": 3255}
+{"id": "a03a83a14ae146e8b7e4bc2e66b4e75e", "model": "gpt-5.1", "charge_usd": 0.05245875, "status": "settled", "input_tokens": 1383, "output_tokens": 5073}
+{"id": "486f39066db54b0d8a4a7240e139f313", "model": "gpt-5.1", "charge_usd": 0.07811, "status": "settled", "input_tokens": 1664, "output_tokens": 7603}
+{"id": "892293d21dad4dfaaee3f1c2ac6cb779", "model": "gpt-5.1", "charge_usd": 0.070985, "status": "settled", "input_tokens": 1756, "output_tokens": 6879}
+{"id": "40d30792ebd842aea6d4e3393363fb91", "model": "gpt-5.1", "charge_usd": 0.6651025, "status": "reserved"}
+{"id": "e8eecc6f481645bfab8a790948453aa2", "model": "gpt-5.1", "charge_usd": 0.6641075, "status": "reserved"}
+{"id": "84dacab1f1f84737b1d8be6750586718", "model": "gpt-5.1", "charge_usd": 0.6644025, "status": "reserved"}
+{"id": "664897cc734141528150b7f858bb6d06", "model": "gpt-5.1", "charge_usd": 0.66413625, "status": "reserved"}
+{"id": "367e3e136f4c481f9acab557348e68b4", "model": "gpt-5.1", "charge_usd": 0.66558375, "status": "reserved"}
+{"id": "872c7ddb59c34502a96bcbd29d80a0ac", "model": "gpt-5.1", "charge_usd": 0.66492875, "status": "reserved"}
+{"id": "56e362777dde4ede9a03fc259e6a4101", "model": "gpt-5.1", "charge_usd": 0.66432875, "status": "reserved"}
+{"id": "e4318a3170ae44ce9914142536d1a0a0", "model": "gpt-5.1", "charge_usd": 0.66408, "status": "reserved"}
+{"id": "ad985b2076cf4326b79e2fcdad47e22d", "model": "gpt-5.1", "charge_usd": 0.6648375, "status": "reserved"}
+{"id": "6cf70917ae8b4069ac169b4028fcd126", "model": "gpt-5.1", "charge_usd": 0.66437125, "status": "reserved"}
+{"id": "84dacab1f1f84737b1d8be6750586718", "model": "gpt-5.1", "charge_usd": 0.006925, "status": "settled", "input_tokens": 1372, "output_tokens": 521}
+{"id": "e4318a3170ae44ce9914142536d1a0a0", "model": "gpt-5.1", "charge_usd": 0.0135375, "status": "settled", "input_tokens": 1310, "output_tokens": 1190}
+{"id": "367e3e136f4c481f9acab557348e68b4", "model": "gpt-5.1", "charge_usd": 0.0120875, "status": "settled", "input_tokens": 1510, "output_tokens": 1020}
+{"id": "6cf70917ae8b4069ac169b4028fcd126", "model": "gpt-5.1", "charge_usd": 0.0252575, "status": "settled", "input_tokens": 1366, "output_tokens": 2355}
+{"id": "40d30792ebd842aea6d4e3393363fb91", "model": "gpt-5.1", "charge_usd": 0.02026, "status": "settled", "input_tokens": 1408, "output_tokens": 1850}
+{"id": "664897cc734141528150b7f858bb6d06", "model": "gpt-5.1", "charge_usd": 0.02078125, "status": "settled", "input_tokens": 1345, "output_tokens": 1910}
+{"id": "ad985b2076cf4326b79e2fcdad47e22d", "model": "gpt-5.1", "charge_usd": 0.04303625, "status": "settled", "input_tokens": 1493, "output_tokens": 4117}
+{"id": "872c7ddb59c34502a96bcbd29d80a0ac", "model": "gpt-5.1", "charge_usd": 0.04703875, "status": "settled", "input_tokens": 1527, "output_tokens": 4513}
+{"id": "56e362777dde4ede9a03fc259e6a4101", "model": "gpt-5.1", "charge_usd": 0.04325625, "status": "settled", "input_tokens": 1349, "output_tokens": 4157}
+{"id": "e8eecc6f481645bfab8a790948453aa2", "model": "gpt-5.1", "charge_usd": 0.0475075, "status": "settled", "input_tokens": 1350, "output_tokens": 4582}
+{"id": "de5f30fe83e64531ba43e1586cc361a9", "model": "gpt-5.1", "charge_usd": 0.664065, "status": "reserved"}
+{"id": "922808d33859450db43b36eaf74a0b51", "model": "gpt-5.1", "charge_usd": 0.663875, "status": "reserved"}
+{"id": "507cc2b79cc44fbe8304a1528d646842", "model": "gpt-5.1", "charge_usd": 0.6639025, "status": "reserved"}
+{"id": "922808d33859450db43b36eaf74a0b51", "model": "gpt-5.1", "charge_usd": 0.01364, "status": "settled", "input_tokens": 1240, "output_tokens": 1209}
+{"id": "de5f30fe83e64531ba43e1586cc361a9", "model": "gpt-5.1", "charge_usd": 0.01418375, "status": "settled", "input_tokens": 1251, "output_tokens": 1262}
+{"id": "507cc2b79cc44fbe8304a1528d646842", "model": "gpt-5.1", "charge_usd": 0.0458125, "status": "settled", "input_tokens": 1242, "output_tokens": 4426}
+{"id": "541c0e1ddc024137a9b0a88451123561", "model": "gpt-5.1", "charge_usd": 0.6647675, "status": "reserved"}
+{"id": "cbed55414c90473a8362f51fd33f7a50", "model": "gpt-5.1", "charge_usd": 0.66518125, "status": "reserved"}
+{"id": "bf9dc2ae39704ae68f5978e73f78a64b", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "541c0e1ddc024137a9b0a88451123561", "model": "gpt-5.1", "charge_usd": 0.011395, "status": "settled", "input_tokens": 1452, "output_tokens": 958}
+{"id": "cbed55414c90473a8362f51fd33f7a50", "model": "gpt-5.1", "charge_usd": 0.06401375, "status": "settled", "input_tokens": 1507, "output_tokens": 6213}
+{"id": "bf9dc2ae39704ae68f5978e73f78a64b", "model": "gpt-5.1", "charge_usd": 0.063775, "status": "settled", "input_tokens": 1388, "output_tokens": 6204}
+{"id": "dce73c23f5c14d4cb9f720b3e968f76a", "model": "gpt-5.2", "charge_usd": 0.93894325, "status": "reserved"}
+{"id": "dce73c23f5c14d4cb9f720b3e968f76a", "model": "gpt-5.2", "charge_usd": 0.0346675, "status": "settled", "input_tokens": 2778, "output_tokens": 2129}
+{"id": "651cd3d5f8084f17b6993c4fbf1ced5a", "model": "gpt-5.1", "charge_usd": 0.66383875, "status": "reserved"}
+{"id": "dcef5015b8864f2c9079fba702c5b7e5", "model": "gpt-5.1", "charge_usd": 0.6642525, "status": "reserved"}
+{"id": "a43f373a97a041869f52f3a4054b2d6b", "model": "gpt-5.1", "charge_usd": 0.6635775, "status": "reserved"}
+{"id": "651cd3d5f8084f17b6993c4fbf1ced5a", "model": "gpt-5.1", "charge_usd": 0.01234125, "status": "settled", "input_tokens": 1297, "output_tokens": 1072}
+{"id": "a43f373a97a041869f52f3a4054b2d6b", "model": "gpt-5.1", "charge_usd": 0.04075125, "status": "settled", "input_tokens": 1233, "output_tokens": 3921}
+{"id": "dcef5015b8864f2c9079fba702c5b7e5", "model": "gpt-5.1", "charge_usd": 0.0585, "status": "settled", "input_tokens": 1352, "output_tokens": 5681}
+{"id": "208faa15addd46078f7400af9f43896b", "model": "gpt-5.1", "charge_usd": 0.66387, "status": "reserved"}
+{"id": "a99509a1a9d34bc29b374849042a4c8f", "model": "gpt-5.1", "charge_usd": 0.6637725, "status": "reserved"}
+{"id": "4a8cc5c577e9490998660c1f804dacc3", "model": "gpt-5.1", "charge_usd": 0.663415, "status": "reserved"}
+{"id": "a99509a1a9d34bc29b374849042a4c8f", "model": "gpt-5.1", "charge_usd": 0.01054125, "status": "settled", "input_tokens": 1209, "output_tokens": 903}
+{"id": "208faa15addd46078f7400af9f43896b", "model": "gpt-5.1", "charge_usd": 0.0213325, "status": "settled", "input_tokens": 1322, "output_tokens": 1968}
+{"id": "4a8cc5c577e9490998660c1f804dacc3", "model": "gpt-5.1", "charge_usd": 0.02710375, "status": "settled", "input_tokens": 1211, "output_tokens": 2559}
+{"id": "8092183455ca41b9a6584ab7dc66f575", "model": "gpt-5.1", "charge_usd": 0.66414875, "status": "reserved"}
+{"id": "43e1f21c29c0498c8afa6667a274c340", "model": "gpt-5.1", "charge_usd": 0.664875, "status": "reserved"}
+{"id": "64de274ab48143999453e97a49109e43", "model": "gpt-5.1", "charge_usd": 0.6656925, "status": "reserved"}
+{"id": "64de274ab48143999453e97a49109e43", "model": "gpt-5.1", "charge_usd": 0.01091, "status": "settled", "input_tokens": 1640, "output_tokens": 886}
+{"id": "8092183455ca41b9a6584ab7dc66f575", "model": "gpt-5.1", "charge_usd": 0.01396125, "status": "settled", "input_tokens": 1313, "output_tokens": 1232}
+{"id": "43e1f21c29c0498c8afa6667a274c340", "model": "gpt-5.1", "charge_usd": 0.03681125, "status": "settled", "input_tokens": 1577, "output_tokens": 3484}
+{"id": "434ebeae556c4a5193b5cfea7c0be349", "model": "gpt-5.2", "charge_usd": 0.939421, "status": "reserved"}
+{"id": "434ebeae556c4a5193b5cfea7c0be349", "model": "gpt-5.2", "charge_usd": 0.0267925, "status": "settled", "input_tokens": 2846, "output_tokens": 1558}
+{"id": "2bd1495e28f34ddea5f55e8d20aa3e7d", "model": "gpt-5.1", "charge_usd": 0.66316625, "status": "reserved"}
+{"id": "ef205cbde13342dab8021214db7a9558", "model": "gpt-5.1", "charge_usd": 0.6638925, "status": "reserved"}
+{"id": "d2a3c984108445d191fc54f747cc3ca0", "model": "gpt-5.1", "charge_usd": 0.66471, "status": "reserved"}
+{"id": "d2a3c984108445d191fc54f747cc3ca0", "model": "gpt-5.1", "charge_usd": 0.0101225, "status": "settled", "input_tokens": 1474, "output_tokens": 828}
+{"id": "ef205cbde13342dab8021214db7a9558", "model": "gpt-5.1", "charge_usd": 0.02203375, "status": "settled", "input_tokens": 1411, "output_tokens": 2027}
+{"id": "2bd1495e28f34ddea5f55e8d20aa3e7d", "model": "gpt-5.1", "charge_usd": 0.02639375, "status": "settled", "input_tokens": 1147, "output_tokens": 2496}
+{"id": "9ab2d391a69f45e8a5242d1ab6e23a22", "model": "gpt-5.1", "charge_usd": 0.66339125, "status": "reserved"}
+{"id": "7308170e5a6f48bcb638c72f30e96c6c", "model": "gpt-5.1", "charge_usd": 0.66545125, "status": "reserved"}
+{"id": "ad60c307f61e4ea188a7377611d86f85", "model": "gpt-5.1", "charge_usd": 0.66352, "status": "reserved"}
+{"id": "fd19ab59a54041f8a24480eeec0c36a1", "model": "gpt-5.1", "charge_usd": 0.66326625, "status": "reserved"}
+{"id": "361c2c3a5881462baadaf25d11c99301", "model": "gpt-5.1", "charge_usd": 0.664855, "status": "reserved"}
+{"id": "729d5133238141dea795d60dc80af5cc", "model": "gpt-5.1", "charge_usd": 0.66339625, "status": "reserved"}
+{"id": "50c9eb695c3b4d6d8055a91ff9a84461", "model": "gpt-5.1", "charge_usd": 0.66310125, "status": "reserved"}
+{"id": "d83c87992bda49bda25c8ba326673a0c", "model": "gpt-5.1", "charge_usd": 0.66369625, "status": "reserved"}
+{"id": "f45f7ca69d0d4877b7a38b6a2af325c7", "model": "gpt-5.1", "charge_usd": 0.66326, "status": "reserved"}
+{"id": "19bfb5b5ebf34205b2f0b6305b6ddc06", "model": "gpt-5.1", "charge_usd": 0.663515, "status": "reserved"}
+{"id": "19bfb5b5ebf34205b2f0b6305b6ddc06", "model": "gpt-5.1", "charge_usd": 0.00861, "status": "settled", "input_tokens": 1224, "output_tokens": 708}
+{"id": "fd19ab59a54041f8a24480eeec0c36a1", "model": "gpt-5.1", "charge_usd": 0.0111275, "status": "settled", "input_tokens": 1246, "output_tokens": 957}
+{"id": "50c9eb695c3b4d6d8055a91ff9a84461", "model": "gpt-5.1", "charge_usd": 0.008365, "status": "settled", "input_tokens": 1140, "output_tokens": 694}
+{"id": "ad60c307f61e4ea188a7377611d86f85", "model": "gpt-5.1", "charge_usd": 0.01327625, "status": "settled", "input_tokens": 1229, "output_tokens": 1174}
+{"id": "729d5133238141dea795d60dc80af5cc", "model": "gpt-5.1", "charge_usd": 0.02807875, "status": "settled", "input_tokens": 1223, "output_tokens": 2655}
+{"id": "d83c87992bda49bda25c8ba326673a0c", "model": "gpt-5.1", "charge_usd": 0.0293675, "status": "settled", "input_tokens": 1262, "output_tokens": 2779}
+{"id": "7308170e5a6f48bcb638c72f30e96c6c", "model": "gpt-5.1", "charge_usd": 0.0336475, "status": "settled", "input_tokens": 1590, "output_tokens": 3166}
+{"id": "f45f7ca69d0d4877b7a38b6a2af325c7", "model": "gpt-5.1", "charge_usd": 0.04066125, "status": "settled", "input_tokens": 1217, "output_tokens": 3914}
+{"id": "9ab2d391a69f45e8a5242d1ab6e23a22", "model": "gpt-5.1", "charge_usd": 0.05032875, "status": "settled", "input_tokens": 1215, "output_tokens": 4881}
+{"id": "361c2c3a5881462baadaf25d11c99301", "model": "gpt-5.1", "charge_usd": 0.0647925, "status": "settled", "input_tokens": 1498, "output_tokens": 6292}
+{"id": "21e68a4a19b540349787527629417b40", "model": "gpt-5.1", "charge_usd": 0.66412, "status": "reserved"}
+{"id": "a317e79ad640465e897359e7500b254a", "model": "gpt-5.1", "charge_usd": 0.663125, "status": "reserved"}
+{"id": "29a1de74dee34140921dbb5174b7e15b", "model": "gpt-5.1", "charge_usd": 0.66342, "status": "reserved"}
+{"id": "1fb71fbaa39448e8a088f5fff415e8a7", "model": "gpt-5.1", "charge_usd": 0.66315375, "status": "reserved"}
+{"id": "b5197569cbc74c13a9818dc839852403", "model": "gpt-5.1", "charge_usd": 0.66460125, "status": "reserved"}
+{"id": "b6d499a0275e48b490fba4173eacb49e", "model": "gpt-5.1", "charge_usd": 0.66394625, "status": "reserved"}
+{"id": "f5d4c75e5a304fdfbc806a454dba4bf3", "model": "gpt-5.1", "charge_usd": 0.66334625, "status": "reserved"}
+{"id": "70e523bcfc4840d1a79f633245360c47", "model": "gpt-5.1", "charge_usd": 0.6630975, "status": "reserved"}
+{"id": "3981425ba20a4d21b778ff8ebf446a24", "model": "gpt-5.1", "charge_usd": 0.663855, "status": "reserved"}
+{"id": "57527d1d03ae4d82a1f3206e8fb15b24", "model": "gpt-5.1", "charge_usd": 0.66338875, "status": "reserved"}
+{"id": "70e523bcfc4840d1a79f633245360c47", "model": "gpt-5.1", "charge_usd": 0.00602, "status": "settled", "input_tokens": 1144, "output_tokens": 459}
+{"id": "29a1de74dee34140921dbb5174b7e15b", "model": "gpt-5.1", "charge_usd": 0.0061675, "status": "settled", "input_tokens": 1206, "output_tokens": 466}
+{"id": "b5197569cbc74c13a9818dc839852403", "model": "gpt-5.1", "charge_usd": 0.01386, "status": "settled", "input_tokens": 1344, "output_tokens": 1218}
+{"id": "f5d4c75e5a304fdfbc806a454dba4bf3", "model": "gpt-5.1", "charge_usd": 0.01481875, "status": "settled", "input_tokens": 1183, "output_tokens": 1334}
+{"id": "21e68a4a19b540349787527629417b40", "model": "gpt-5.1", "charge_usd": 0.0152725, "status": "settled", "input_tokens": 1242, "output_tokens": 1372}
+{"id": "1fb71fbaa39448e8a088f5fff415e8a7", "model": "gpt-5.1", "charge_usd": 0.02244375, "status": "settled", "input_tokens": 1179, "output_tokens": 2097}
+{"id": "57527d1d03ae4d82a1f3206e8fb15b24", "model": "gpt-5.1", "charge_usd": 0.04453, "status": "settled", "input_tokens": 1200, "output_tokens": 4303}
+{"id": "a317e79ad640465e897359e7500b254a", "model": "gpt-5.1", "charge_usd": 0.04411, "status": "settled", "input_tokens": 1184, "output_tokens": 4263}
+{"id": "3981425ba20a4d21b778ff8ebf446a24", "model": "gpt-5.1", "charge_usd": 0.04236875, "status": "settled", "input_tokens": 1327, "output_tokens": 4071}
+{"id": "b6d499a0275e48b490fba4173eacb49e", "model": "gpt-5.1", "charge_usd": 0.05648125, "status": "settled", "input_tokens": 1361, "output_tokens": 5478}
+{"id": "9cbef313d48a483cbbb530b47ad4c992", "model": "gpt-5.1", "charge_usd": 0.6642125, "status": "reserved"}
+{"id": "8a601091a41f4df99e9e8d5de9c6789d", "model": "gpt-5.1", "charge_usd": 0.6646725, "status": "reserved"}
+{"id": "7496540c81bd4ceeb4b7d052557a7d2f", "model": "gpt-5.1", "charge_usd": 0.66443125, "status": "reserved"}
+{"id": "9cbef313d48a483cbbb530b47ad4c992", "model": "gpt-5.1", "charge_usd": 0.0208025, "status": "settled", "input_tokens": 1330, "output_tokens": 1914}
+{"id": "7496540c81bd4ceeb4b7d052557a7d2f", "model": "gpt-5.1", "charge_usd": 0.04026125, "status": "settled", "input_tokens": 1369, "output_tokens": 3855}
+{"id": "8a601091a41f4df99e9e8d5de9c6789d", "model": "gpt-5.1", "charge_usd": 0.05397375, "status": "settled", "input_tokens": 1419, "output_tokens": 5220}
+{"id": "7fd56862662d494dac24f9294bc886a1", "model": "gpt-5.1", "charge_usd": 0.66340375, "status": "reserved"}
+{"id": "210f7fac49b84761b2dfa3df2e9c7d77", "model": "gpt-5.1", "charge_usd": 0.6633225, "status": "reserved"}
+{"id": "2a3eeb993b0149c1ab651d6eb98050ae", "model": "gpt-5.1", "charge_usd": 0.66344875, "status": "reserved"}
+{"id": "7fd56862662d494dac24f9294bc886a1", "model": "gpt-5.1", "charge_usd": 0.0115025, "status": "settled", "input_tokens": 1210, "output_tokens": 999}
+{"id": "210f7fac49b84761b2dfa3df2e9c7d77", "model": "gpt-5.1", "charge_usd": 0.03379125, "status": "settled", "input_tokens": 1209, "output_tokens": 3228}
+{"id": "2a3eeb993b0149c1ab651d6eb98050ae", "model": "gpt-5.1", "charge_usd": 0.04595375, "status": "settled", "input_tokens": 1203, "output_tokens": 4445}
+{"id": "306e71ca1b2f4453a32a8b17b4afaedd", "model": "gpt-5.1", "charge_usd": 0.66330125, "status": "reserved"}
+{"id": "44f6b17f7d44432ea2484256633d7232", "model": "gpt-5.1", "charge_usd": 0.66419125, "status": "reserved"}
+{"id": "555347792f1149c5b5e6d6df604f82d1", "model": "gpt-5.1", "charge_usd": 0.66471, "status": "reserved"}
+{"id": "306e71ca1b2f4453a32a8b17b4afaedd", "model": "gpt-5.1", "charge_usd": 0.00491125, "status": "settled", "input_tokens": 1201, "output_tokens": 341}
+{"id": "555347792f1149c5b5e6d6df604f82d1", "model": "gpt-5.1", "charge_usd": 0.0133025, "status": "settled", "input_tokens": 1474, "output_tokens": 1146}
+{"id": "44f6b17f7d44432ea2484256633d7232", "model": "gpt-5.1", "charge_usd": 0.02846625, "status": "settled", "input_tokens": 1365, "output_tokens": 2676}
+{"id": "fb893d003e354a31bed614d471e7afcc", "model": "gpt-5.1", "charge_usd": 0.66540875, "status": "reserved"}
+{"id": "25a1bac104d84a4794d71691a3f9fd95", "model": "gpt-5.1", "charge_usd": 0.6643725, "status": "reserved"}
+{"id": "bad1cbad3fec44748ad254719829fde0", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "fb893d003e354a31bed614d471e7afcc", "model": "gpt-5.1", "charge_usd": 0.0128075, "status": "settled", "input_tokens": 1678, "output_tokens": 1071}
+{"id": "bad1cbad3fec44748ad254719829fde0", "model": "gpt-5.1", "charge_usd": 0.033665, "status": "settled", "input_tokens": 1388, "output_tokens": 3193}
+{"id": "25a1bac104d84a4794d71691a3f9fd95", "model": "gpt-5.1", "charge_usd": 0.03439625, "status": "settled", "input_tokens": 1389, "output_tokens": 3266}
+{"id": "5ab8e7105c284f91a09d67129a145c8a", "model": "gpt-5.1", "charge_usd": 0.6640975, "status": "reserved"}
+{"id": "793b138122d14a5c950b9fb1037dc9bf", "model": "gpt-5.1", "charge_usd": 0.66381625, "status": "reserved"}
+{"id": "9fee6cd3e7624a53aa1a5c026c709f37", "model": "gpt-5.1", "charge_usd": 0.66303625, "status": "reserved"}
+{"id": "5ab8e7105c284f91a09d67129a145c8a", "model": "gpt-5.1", "charge_usd": 0.00879625, "status": "settled", "input_tokens": 1317, "output_tokens": 715}
+{"id": "793b138122d14a5c950b9fb1037dc9bf", "model": "gpt-5.1", "charge_usd": 0.01539625, "status": "settled", "input_tokens": 1317, "output_tokens": 1375}
+{"id": "9fee6cd3e7624a53aa1a5c026c709f37", "model": "gpt-5.1", "charge_usd": 0.02895875, "status": "settled", "input_tokens": 1191, "output_tokens": 2747}
+{"id": "5e3a634271a94782a6eacaf580c227b4", "model": "gpt-5.1", "charge_usd": 0.66535375, "status": "reserved"}
+{"id": "b7825fd60d6a44628e5ee1e33e0829c2", "model": "gpt-5.1", "charge_usd": 0.6644475, "status": "reserved"}
+{"id": "7a4461f98b5a4005bc4ce732fe3eb76e", "model": "gpt-5.1", "charge_usd": 0.6656925, "status": "reserved"}
+{"id": "7a4461f98b5a4005bc4ce732fe3eb76e", "model": "gpt-5.1", "charge_usd": 0.01069, "status": "settled", "input_tokens": 1640, "output_tokens": 864}
+{"id": "b7825fd60d6a44628e5ee1e33e0829c2", "model": "gpt-5.1", "charge_usd": 0.01339375, "status": "settled", "input_tokens": 1379, "output_tokens": 1167}
+{"id": "5e3a634271a94782a6eacaf580c227b4", "model": "gpt-5.1", "charge_usd": 0.0134975, "status": "settled", "input_tokens": 1494, "output_tokens": 1163}
+{"id": "cab348ee68364826a0a09099b1085bea", "model": "gpt-5.1", "charge_usd": 0.66394625, "status": "reserved"}
+{"id": "130acdd6b9594e15994461c26c38263a", "model": "gpt-5.1", "charge_usd": 0.66424125, "status": "reserved"}
+{"id": "609f084fcb7c4438b77e78158ed12452", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "cab348ee68364826a0a09099b1085bea", "model": "gpt-5.1", "charge_usd": 0.01198375, "status": "settled", "input_tokens": 1291, "output_tokens": 1037}
+{"id": "609f084fcb7c4438b77e78158ed12452", "model": "gpt-5.1", "charge_usd": 0.032215, "status": "settled", "input_tokens": 1388, "output_tokens": 3048}
+{"id": "130acdd6b9594e15994461c26c38263a", "model": "gpt-5.1", "charge_usd": 0.03122, "status": "settled", "input_tokens": 1400, "output_tokens": 2947}
+{"id": "6709e03f5baf4c9caea748a53477b47a", "model": "gpt-5.2", "charge_usd": 0.93598925, "status": "reserved"}
+{"id": "6709e03f5baf4c9caea748a53477b47a", "model": "gpt-5.2", "charge_usd": 0.03876075, "status": "settled", "input_tokens": 2309, "output_tokens": 2480}
+{"id": "73a6643d090d4ff5acf8ae0ed44641a4", "model": "gpt-5.1", "charge_usd": 0.662725, "status": "reserved"}
+{"id": "ff2e627e515a466ea5857452c5fc7f8f", "model": "gpt-5.1", "charge_usd": 0.66302, "status": "reserved"}
+{"id": "c03c885b16d2445fb1aad820fc7c4dcb", "model": "gpt-5.1", "charge_usd": 0.663285, "status": "reserved"}
+{"id": "73a6643d090d4ff5acf8ae0ed44641a4", "model": "gpt-5.1", "charge_usd": 0.00951125, "status": "settled", "input_tokens": 1025, "output_tokens": 823}
+{"id": "ff2e627e515a466ea5857452c5fc7f8f", "model": "gpt-5.1", "charge_usd": 0.0250775, "status": "settled", "input_tokens": 1134, "output_tokens": 2366}
+{"id": "c03c885b16d2445fb1aad820fc7c4dcb", "model": "gpt-5.1", "charge_usd": 0.0427125, "status": "settled", "input_tokens": 1122, "output_tokens": 4131}
+{"id": "b7ecd51ffb484bf7b6192bc41fc08835", "model": "gpt-5.1", "charge_usd": 0.6631525, "status": "reserved"}
+{"id": "422a23aa78984b79ab12b15e71fc944a", "model": "gpt-5.1", "charge_usd": 0.6652125, "status": "reserved"}
+{"id": "527eea057ff047778a94c542db10f64b", "model": "gpt-5.1", "charge_usd": 0.66328125, "status": "reserved"}
+{"id": "8d7821b3e1d44d9f94f103dfd6e2bb6f", "model": "gpt-5.1", "charge_usd": 0.6630275, "status": "reserved"}
+{"id": "b528e06083324ef4accd08a1efc9d91a", "model": "gpt-5.1", "charge_usd": 0.66461625, "status": "reserved"}
+{"id": "e9cac45f8fad4b0c8f836279b561fa77", "model": "gpt-5.1", "charge_usd": 0.6631575, "status": "reserved"}
+{"id": "36dc92f210974ef884d3dcce82c471b7", "model": "gpt-5.1", "charge_usd": 0.6628625, "status": "reserved"}
+{"id": "c22b676298f04928b57e3344affd1a73", "model": "gpt-5.1", "charge_usd": 0.6634575, "status": "reserved"}
+{"id": "47e17243e8104a70a3d81581dde8b655", "model": "gpt-5.1", "charge_usd": 0.66302125, "status": "reserved"}
+{"id": "9dd0604b2399497ea4b643650b0aa39a", "model": "gpt-5.1", "charge_usd": 0.66327625, "status": "reserved"}
+{"id": "9dd0604b2399497ea4b643650b0aa39a", "model": "gpt-5.1", "charge_usd": 0.007595, "status": "settled", "input_tokens": 1124, "output_tokens": 619}
+{"id": "36dc92f210974ef884d3dcce82c471b7", "model": "gpt-5.1", "charge_usd": 0.0125, "status": "settled", "input_tokens": 1040, "output_tokens": 1120}
+{"id": "527eea057ff047778a94c542db10f64b", "model": "gpt-5.1", "charge_usd": 0.01989125, "status": "settled", "input_tokens": 1129, "output_tokens": 1848}
+{"id": "8d7821b3e1d44d9f94f103dfd6e2bb6f", "model": "gpt-5.1", "charge_usd": 0.0403725, "status": "settled", "input_tokens": 1146, "output_tokens": 3894}
+{"id": "47e17243e8104a70a3d81581dde8b655", "model": "gpt-5.1", "charge_usd": 0.02998625, "status": "settled", "input_tokens": 1117, "output_tokens": 2859}
+{"id": "e9cac45f8fad4b0c8f836279b561fa77", "model": "gpt-5.1", "charge_usd": 0.04121375, "status": "settled", "input_tokens": 1123, "output_tokens": 3981}
+{"id": "c22b676298f04928b57e3344affd1a73", "model": "gpt-5.1", "charge_usd": 0.0494525, "status": "settled", "input_tokens": 1162, "output_tokens": 4800}
+{"id": "b528e06083324ef4accd08a1efc9d91a", "model": "gpt-5.1", "charge_usd": 0.0590275, "status": "settled", "input_tokens": 1398, "output_tokens": 5728}
+{"id": "b7ecd51ffb484bf7b6192bc41fc08835", "model": "gpt-5.1", "charge_usd": 0.06124375, "status": "settled", "input_tokens": 1115, "output_tokens": 5985}
+{"id": "422a23aa78984b79ab12b15e71fc944a", "model": "gpt-5.1", "charge_usd": 0.0734525, "status": "settled", "input_tokens": 1490, "output_tokens": 7159}
+{"id": "e06eece549ed4802894d2e3206da3884", "model": "gpt-5.1", "charge_usd": 0.66388125, "status": "reserved"}
+{"id": "9de6ffb8ddb347f49ea2e358a6dd7d77", "model": "gpt-5.1", "charge_usd": 0.66288625, "status": "reserved"}
+{"id": "2cc92027e11341ca804d9a19f4e9e86e", "model": "gpt-5.1", "charge_usd": 0.66318125, "status": "reserved"}
+{"id": "58bf6c2699614e78831109ec797ce2fd", "model": "gpt-5.1", "charge_usd": 0.662915, "status": "reserved"}
+{"id": "04ac7915e95d404bb045d44fc3444fa4", "model": "gpt-5.1", "charge_usd": 0.6643625, "status": "reserved"}
+{"id": "bcd80989fca840a08a86281595f8a327", "model": "gpt-5.1", "charge_usd": 0.6637075, "status": "reserved"}
+{"id": "3a9031e29e644ca4948668b209f2a2ec", "model": "gpt-5.1", "charge_usd": 0.6631075, "status": "reserved"}
+{"id": "672197533b044669accecad0eacad136", "model": "gpt-5.1", "charge_usd": 0.66285875, "status": "reserved"}
+{"id": "96a83073914d452bb0ee85032a13c441", "model": "gpt-5.1", "charge_usd": 0.66361625, "status": "reserved"}
+{"id": "ed818bd4f5ee4830bd12543b99cea096", "model": "gpt-5.1", "charge_usd": 0.66315, "status": "reserved"}
+{"id": "2cc92027e11341ca804d9a19f4e9e86e", "model": "gpt-5.1", "charge_usd": 0.0054825, "status": "settled", "input_tokens": 1106, "output_tokens": 410}
+{"id": "672197533b044669accecad0eacad136", "model": "gpt-5.1", "charge_usd": 0.007915, "status": "settled", "input_tokens": 1044, "output_tokens": 661}
+{"id": "e06eece549ed4802894d2e3206da3884", "model": "gpt-5.1", "charge_usd": 0.0132075, "status": "settled", "input_tokens": 1142, "output_tokens": 1178}
+{"id": "58bf6c2699614e78831109ec797ce2fd", "model": "gpt-5.1", "charge_usd": 0.01957875, "status": "settled", "input_tokens": 1079, "output_tokens": 1823}
+{"id": "3a9031e29e644ca4948668b209f2a2ec", "model": "gpt-5.1", "charge_usd": 0.02643375, "status": "settled", "input_tokens": 1083, "output_tokens": 2508}
+{"id": "04ac7915e95d404bb045d44fc3444fa4", "model": "gpt-5.1", "charge_usd": 0.021095, "status": "settled", "input_tokens": 1244, "output_tokens": 1954}
+{"id": "ed818bd4f5ee4830bd12543b99cea096", "model": "gpt-5.1", "charge_usd": 0.038295, "status": "settled", "input_tokens": 1100, "output_tokens": 3692}
+{"id": "96a83073914d452bb0ee85032a13c441", "model": "gpt-5.1", "charge_usd": 0.04021375, "status": "settled", "input_tokens": 1227, "output_tokens": 3868}
+{"id": "9de6ffb8ddb347f49ea2e358a6dd7d77", "model": "gpt-5.1", "charge_usd": 0.041375, "status": "settled", "input_tokens": 1084, "output_tokens": 4002}
+{"id": "bcd80989fca840a08a86281595f8a327", "model": "gpt-5.1", "charge_usd": 0.05268625, "status": "settled", "input_tokens": 1261, "output_tokens": 5111}
+{"id": "5ab534621e5c485dbdfbcf52fc0fab4c", "model": "gpt-5.1", "charge_usd": 0.66484625, "status": "reserved"}
+{"id": "86b7c09c6480485e9c3a4ca9ddf02e81", "model": "gpt-5.1", "charge_usd": 0.66551, "status": "reserved"}
+{"id": "a9e3dd51f7d2439498aa6f51bacd8c9f", "model": "gpt-5.1", "charge_usd": 0.66401875, "status": "reserved"}
+{"id": "86b7c09c6480485e9c3a4ca9ddf02e81", "model": "gpt-5.1", "charge_usd": 0.0243425, "status": "settled", "input_tokens": 1658, "output_tokens": 2227}
+{"id": "a9e3dd51f7d2439498aa6f51bacd8c9f", "model": "gpt-5.1", "charge_usd": 0.02995625, "status": "settled", "input_tokens": 1357, "output_tokens": 2826}
+{"id": "5ab534621e5c485dbdfbcf52fc0fab4c", "model": "gpt-5.1", "charge_usd": 0.05127625, "status": "settled", "input_tokens": 1421, "output_tokens": 4950}
+{"id": "d004282857c3469e9d7eec91d3e7e3fb", "model": "gpt-5.2", "charge_usd": 0.9374015, "status": "reserved"}
+{"id": "d004282857c3469e9d7eec91d3e7e3fb", "model": "gpt-5.2", "charge_usd": 0.02484475, "status": "settled", "input_tokens": 2381, "output_tokens": 1477}
+{"id": "337a0e16b3344b5db08fd8a8482793ab", "model": "gpt-5.1", "charge_usd": 0.66584875, "status": "reserved"}
+{"id": "277c7d5a5f574a44ab590831d83e7950", "model": "gpt-5.1", "charge_usd": 0.6665125, "status": "reserved"}
+{"id": "01024a08899d45b5ae15d23fbcc35084", "model": "gpt-5.1", "charge_usd": 0.66502125, "status": "reserved"}
+{"id": "01024a08899d45b5ae15d23fbcc35084", "model": "gpt-5.1", "charge_usd": 0.0163825, "status": "settled", "input_tokens": 1474, "output_tokens": 1454}
+{"id": "337a0e16b3344b5db08fd8a8482793ab", "model": "gpt-5.1", "charge_usd": 0.0222725, "status": "settled", "input_tokens": 1538, "output_tokens": 2035}
+{"id": "277c7d5a5f574a44ab590831d83e7950", "model": "gpt-5.1", "charge_usd": 0.04077875, "status": "settled", "input_tokens": 1775, "output_tokens": 3856}
+{"id": "a3abb6e2bea54375882524ca6b7a428f", "model": "gpt-5.1", "charge_usd": 0.66355125, "status": "reserved"}
+{"id": "e03a1b1f37164eabaeed7482b98a6fbe", "model": "gpt-5.1", "charge_usd": 0.66372, "status": "reserved"}
+{"id": "0c2b8f87d5e74fb0aee0892d9e628260", "model": "gpt-5.1", "charge_usd": 0.66321, "status": "reserved"}
+{"id": "a3abb6e2bea54375882524ca6b7a428f", "model": "gpt-5.1", "charge_usd": 0.01999375, "status": "settled", "input_tokens": 1163, "output_tokens": 1854}
+{"id": "0c2b8f87d5e74fb0aee0892d9e628260", "model": "gpt-5.1", "charge_usd": 0.02148875, "status": "settled", "input_tokens": 1103, "output_tokens": 2011}
+{"id": "e03a1b1f37164eabaeed7482b98a6fbe", "model": "gpt-5.1", "charge_usd": 0.044275, "status": "settled", "input_tokens": 1252, "output_tokens": 4271}
+{"id": "be85a23a19c54b8095f610c993716798", "model": "gpt-5.2", "charge_usd": 0.93452975, "status": "reserved"}
+{"id": "be85a23a19c54b8095f610c993716798", "model": "gpt-5.2", "charge_usd": 0.02490075, "status": "settled", "input_tokens": 1917, "output_tokens": 1539}
+{"id": "ec173a84aac246d88381d35b5b637561", "model": "gpt-5.1", "charge_usd": 0.66473375, "status": "reserved"}
+{"id": "21022569cfb249688e9776113ca49659", "model": "gpt-5.1", "charge_usd": 0.6649025, "status": "reserved"}
+{"id": "4fb6343551a64be5984d00dbbaea8d61", "model": "gpt-5.1", "charge_usd": 0.6643925, "status": "reserved"}
+{"id": "ec173a84aac246d88381d35b5b637561", "model": "gpt-5.1", "charge_usd": 0.01986, "status": "settled", "input_tokens": 1416, "output_tokens": 1809}
+{"id": "4fb6343551a64be5984d00dbbaea8d61", "model": "gpt-5.1", "charge_usd": 0.038165, "status": "settled", "input_tokens": 1356, "output_tokens": 3647}
+{"id": "21022569cfb249688e9776113ca49659", "model": "gpt-5.1", "charge_usd": 0.05395125, "status": "settled", "input_tokens": 1505, "output_tokens": 5207}
+{"id": "d2ae94b88b194b6b9f18c0ff69656822", "model": "gpt-5.1", "charge_usd": 0.6638875, "status": "reserved"}
+{"id": "4f9de92615c44c82a0d1ac185fdea1ae", "model": "gpt-5.1", "charge_usd": 0.66365375, "status": "reserved"}
+{"id": "301c564a842e4bc8907a763a0dff1acc", "model": "gpt-5.1", "charge_usd": 0.66447125, "status": "reserved"}
+{"id": "301c564a842e4bc8907a763a0dff1acc", "model": "gpt-5.1", "charge_usd": 0.0095075, "status": "settled", "input_tokens": 1374, "output_tokens": 779}
+{"id": "4f9de92615c44c82a0d1ac185fdea1ae", "model": "gpt-5.1", "charge_usd": 0.02329875, "status": "settled", "input_tokens": 1311, "output_tokens": 2166}
+{"id": "d2ae94b88b194b6b9f18c0ff69656822", "model": "gpt-5.1", "charge_usd": 0.0738275, "status": "settled", "input_tokens": 1270, "output_tokens": 7224}
+{"id": "48f4fc1522484a7ab571549f0b7751f1", "model": "gpt-5.2", "charge_usd": 0.9366735, "status": "reserved"}
+{"id": "48f4fc1522484a7ab571549f0b7751f1", "model": "gpt-5.2", "charge_usd": 0.0244615, "status": "settled", "input_tokens": 2354, "output_tokens": 1453}
+{"id": "a972f456dfe9491eb9a2f294efe2fa42", "model": "gpt-5.1", "charge_usd": 0.6645975, "status": "reserved"}
+{"id": "c977722a65b54a6f8aca5f32d5810a6b", "model": "gpt-5.1", "charge_usd": 0.66436375, "status": "reserved"}
+{"id": "0fa7869392034ade94a66cbce97c040b", "model": "gpt-5.1", "charge_usd": 0.66518125, "status": "reserved"}
+{"id": "0fa7869392034ade94a66cbce97c040b", "model": "gpt-5.1", "charge_usd": 0.01089625, "status": "settled", "input_tokens": 1621, "output_tokens": 887}
+{"id": "c977722a65b54a6f8aca5f32d5810a6b", "model": "gpt-5.1", "charge_usd": 0.0273975, "status": "settled", "input_tokens": 1558, "output_tokens": 2545}
+{"id": "a972f456dfe9491eb9a2f294efe2fa42", "model": "gpt-5.1", "charge_usd": 0.05652625, "status": "settled", "input_tokens": 1517, "output_tokens": 5463}
+{"id": "6f0c494f2f204bd7a83bf5269d627ed4", "model": "gpt-5.1", "charge_usd": 0.66457625, "status": "reserved"}
+{"id": "bc8afbce374d4fed905fe939dfec3bf1", "model": "gpt-5.1", "charge_usd": 0.66494125, "status": "reserved"}
+{"id": "2a86827c37eb43de86bfec009ef04362", "model": "gpt-5.1", "charge_usd": 0.66401875, "status": "reserved"}
+{"id": "6f0c494f2f204bd7a83bf5269d627ed4", "model": "gpt-5.1", "charge_usd": 0.0160775, "status": "settled", "input_tokens": 1406, "output_tokens": 1432}
+{"id": "2a86827c37eb43de86bfec009ef04362", "model": "gpt-5.1", "charge_usd": 0.04097625, "status": "settled", "input_tokens": 1357, "output_tokens": 3928}
+{"id": "bc8afbce374d4fed905fe939dfec3bf1", "model": "gpt-5.1", "charge_usd": 0.0606875, "status": "settled", "input_tokens": 1518, "output_tokens": 5879}
+{"id": "dac00d3ec7c44b8987e37961f59667c2", "model": "gpt-5.2", "charge_usd": 0.93538725, "status": "reserved"}
+{"id": "dac00d3ec7c44b8987e37961f59667c2", "model": "gpt-5.2", "charge_usd": 0.179991, "status": "settled", "input_tokens": 2148, "output_tokens": 12588}
+{"id": "fddc36af2c244509bba88cf7cbb46412", "model": "gpt-5.1", "charge_usd": 0.66554125, "status": "reserved"}
+{"id": "0c1cf1c4a5764eda988548bf78683553", "model": "gpt-5.1", "charge_usd": 0.66590625, "status": "reserved"}
+{"id": "f0466c3a11764f55af41a690a2613de9", "model": "gpt-5.1", "charge_usd": 0.66498375, "status": "reserved"}
+{"id": "fddc36af2c244509bba88cf7cbb46412", "model": "gpt-5.1", "charge_usd": 0.0131875, "status": "settled", "input_tokens": 1502, "output_tokens": 1131}
+{"id": "f0466c3a11764f55af41a690a2613de9", "model": "gpt-5.1", "charge_usd": 0.02710625, "status": "settled", "input_tokens": 1453, "output_tokens": 2529}
+{"id": "0c1cf1c4a5764eda988548bf78683553", "model": "gpt-5.1", "charge_usd": 0.0930775, "status": "settled", "input_tokens": 1614, "output_tokens": 9106}
+{"id": "c431aa81a58c4cc8b43f3c6137f139f0", "model": "gpt-5.1", "charge_usd": 0.66466875, "status": "reserved"}
+{"id": "d883173d3cff402d9ae0ca78984f9e6f", "model": "gpt-5.1", "charge_usd": 0.664305, "status": "reserved"}
+{"id": "02719d634ac14b97979f74ce8bba0988", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "c431aa81a58c4cc8b43f3c6137f139f0", "model": "gpt-5.1", "charge_usd": 0.00973625, "status": "settled", "input_tokens": 1397, "output_tokens": 799}
+{"id": "d883173d3cff402d9ae0ca78984f9e6f", "model": "gpt-5.1", "charge_usd": 0.02759875, "status": "settled", "input_tokens": 1375, "output_tokens": 2588}
+{"id": "02719d634ac14b97979f74ce8bba0988", "model": "gpt-5.1", "charge_usd": 0.062045, "status": "settled", "input_tokens": 1388, "output_tokens": 6031}
+{"id": "5332f0e8ac2b4d9dad68fbc4fb7eef6a", "model": "gpt-5.1", "charge_usd": 0.66481875, "status": "reserved"}
+{"id": "22cc8b1d8ce1435f985d5ccd893b5f7a", "model": "gpt-5.1", "charge_usd": 0.664965, "status": "reserved"}
+{"id": "01ed5c27d9c54866832bc38498682bc7", "model": "gpt-5.1", "charge_usd": 0.66443125, "status": "reserved"}
+{"id": "01ed5c27d9c54866832bc38498682bc7", "model": "gpt-5.1", "charge_usd": 0.00702125, "status": "settled", "input_tokens": 1369, "output_tokens": 531}
+{"id": "5332f0e8ac2b4d9dad68fbc4fb7eef6a", "model": "gpt-5.1", "charge_usd": 0.01962, "status": "settled", "input_tokens": 1400, "output_tokens": 1787}
+{"id": "22cc8b1d8ce1435f985d5ccd893b5f7a", "model": "gpt-5.1", "charge_usd": 0.04455375, "status": "settled", "input_tokens": 1563, "output_tokens": 4260}
+{"id": "69f3e15901734717afb14fc3cca67dd2", "model": "gpt-5.2", "charge_usd": 0.938763, "status": "reserved"}
+{"id": "69f3e15901734717afb14fc3cca67dd2", "model": "gpt-5.2", "charge_usd": 0.0253925, "status": "settled", "input_tokens": 2654, "output_tokens": 1482}
+{"id": "eefe30d701a34149933b98698d7cbfb7", "model": "gpt-5.1", "charge_usd": 0.6641975, "status": "reserved"}
+{"id": "a63bfcc9f9b44387a502ad977eeaae66", "model": "gpt-5.1", "charge_usd": 0.66434375, "status": "reserved"}
+{"id": "68a0e92dca7841e6b49d3c764772ee4a", "model": "gpt-5.1", "charge_usd": 0.66381, "status": "reserved"}
+{"id": "eefe30d701a34149933b98698d7cbfb7", "model": "gpt-5.1", "charge_usd": 0.0147625, "status": "settled", "input_tokens": 1266, "output_tokens": 1318}
+{"id": "a63bfcc9f9b44387a502ad977eeaae66", "model": "gpt-5.1", "charge_usd": 0.02759625, "status": "settled", "input_tokens": 1429, "output_tokens": 2581}
+{"id": "68a0e92dca7841e6b49d3c764772ee4a", "model": "gpt-5.1", "charge_usd": 0.03216375, "status": "settled", "input_tokens": 1235, "output_tokens": 3062}
+{"id": "b07b5a72c7b647d39aadeebce2376a57", "model": "gpt-5.1", "charge_usd": 0.6637525, "status": "reserved"}
+{"id": "afa60f267c354a7eafdb56a8c3f13b72", "model": "gpt-5.1", "charge_usd": 0.6658125, "status": "reserved"}
+{"id": "89533c4e23f142dbae2987488aed6433", "model": "gpt-5.1", "charge_usd": 0.66388125, "status": "reserved"}
+{"id": "0bd3a72945a24f3f853d00c8537d06ce", "model": "gpt-5.1", "charge_usd": 0.6636275, "status": "reserved"}
+{"id": "0cb6a09442aa43b2b15d1175e67c37b7", "model": "gpt-5.1", "charge_usd": 0.66521625, "status": "reserved"}
+{"id": "981268950311490d9e5db7f4f75fb5eb", "model": "gpt-5.1", "charge_usd": 0.6637575, "status": "reserved"}
+{"id": "30668820b57d4d899626a93f93ac4b39", "model": "gpt-5.1", "charge_usd": 0.6634625, "status": "reserved"}
+{"id": "e02943a1122d4593ab3915491e7b8842", "model": "gpt-5.1", "charge_usd": 0.6640575, "status": "reserved"}
+{"id": "3fbe9e54f4fe477eb7a23f3b4823451b", "model": "gpt-5.1", "charge_usd": 0.66362125, "status": "reserved"}
+{"id": "dcf9743715bd45f5b7de6f9e3df33bf3", "model": "gpt-5.1", "charge_usd": 0.66387625, "status": "reserved"}
+{"id": "dcf9743715bd45f5b7de6f9e3df33bf3", "model": "gpt-5.1", "charge_usd": 0.00911, "status": "settled", "input_tokens": 1256, "output_tokens": 754}
+{"id": "89533c4e23f142dbae2987488aed6433", "model": "gpt-5.1", "charge_usd": 0.01369625, "status": "settled", "input_tokens": 1261, "output_tokens": 1212}
+{"id": "30668820b57d4d899626a93f93ac4b39", "model": "gpt-5.1", "charge_usd": 0.017345, "status": "settled", "input_tokens": 1172, "output_tokens": 1588}
+{"id": "0bd3a72945a24f3f853d00c8537d06ce", "model": "gpt-5.1", "charge_usd": 0.0270075, "status": "settled", "input_tokens": 1278, "output_tokens": 2541}
+{"id": "e02943a1122d4593ab3915491e7b8842", "model": "gpt-5.1", "charge_usd": 0.0395175, "status": "settled", "input_tokens": 1294, "output_tokens": 3790}
+{"id": "0cb6a09442aa43b2b15d1175e67c37b7", "model": "gpt-5.1", "charge_usd": 0.0454225, "status": "settled", "input_tokens": 1530, "output_tokens": 4351}
+{"id": "981268950311490d9e5db7f4f75fb5eb", "model": "gpt-5.1", "charge_usd": 0.03903875, "status": "settled", "input_tokens": 1255, "output_tokens": 3747}
+{"id": "afa60f267c354a7eafdb56a8c3f13b72", "model": "gpt-5.1", "charge_usd": 0.0430775, "status": "settled", "input_tokens": 1622, "output_tokens": 4105}
+{"id": "3fbe9e54f4fe477eb7a23f3b4823451b", "model": "gpt-5.1", "charge_usd": 0.04860125, "status": "settled", "input_tokens": 1249, "output_tokens": 4704}
+{"id": "b07b5a72c7b647d39aadeebce2376a57", "model": "gpt-5.1", "charge_usd": 0.05382875, "status": "settled", "input_tokens": 1247, "output_tokens": 5227}
+{"id": "f6e29fcba6664b549274aef9dcbe9420", "model": "gpt-5.1", "charge_usd": 0.66448125, "status": "reserved"}
+{"id": "fe0eee6719c24b7d968ac8ec72b3f45e", "model": "gpt-5.1", "charge_usd": 0.66348625, "status": "reserved"}
+{"id": "cd56d723149846928ed836e01d46ae0e", "model": "gpt-5.1", "charge_usd": 0.66378125, "status": "reserved"}
+{"id": "1196f35004d8472584f401ae25cd42c1", "model": "gpt-5.1", "charge_usd": 0.663515, "status": "reserved"}
+{"id": "b46195116125442fa397961ea9925f65", "model": "gpt-5.1", "charge_usd": 0.6649625, "status": "reserved"}
+{"id": "1e4e4816c225402084d3a9b2a7de80df", "model": "gpt-5.1", "charge_usd": 0.6643075, "status": "reserved"}
+{"id": "e50a68df5ce249e9b2ec978256931b91", "model": "gpt-5.1", "charge_usd": 0.6637075, "status": "reserved"}
+{"id": "3635659e89b74e509949084b5f2052e5", "model": "gpt-5.1", "charge_usd": 0.66345875, "status": "reserved"}
+{"id": "0c63cb5705cc4fb280c7155181fb1a06", "model": "gpt-5.1", "charge_usd": 0.66421625, "status": "reserved"}
+{"id": "a85adc1c52c544d39123a846889989d7", "model": "gpt-5.1", "charge_usd": 0.66375, "status": "reserved"}
+{"id": "cd56d723149846928ed836e01d46ae0e", "model": "gpt-5.1", "charge_usd": 0.0059575, "status": "settled", "input_tokens": 1238, "output_tokens": 441}
+{"id": "3635659e89b74e509949084b5f2052e5", "model": "gpt-5.1", "charge_usd": 0.00834, "status": "settled", "input_tokens": 1176, "output_tokens": 687}
+{"id": "e50a68df5ce249e9b2ec978256931b91", "model": "gpt-5.1", "charge_usd": 0.01093875, "status": "settled", "input_tokens": 1215, "output_tokens": 942}
+{"id": "1196f35004d8472584f401ae25cd42c1", "model": "gpt-5.1", "charge_usd": 0.01129375, "status": "settled", "input_tokens": 1211, "output_tokens": 978}
+{"id": "f6e29fcba6664b549274aef9dcbe9420", "model": "gpt-5.1", "charge_usd": 0.0140025, "status": "settled", "input_tokens": 1274, "output_tokens": 1241}
+{"id": "b46195116125442fa397961ea9925f65", "model": "gpt-5.1", "charge_usd": 0.01332, "status": "settled", "input_tokens": 1376, "output_tokens": 1160}
+{"id": "1e4e4816c225402084d3a9b2a7de80df", "model": "gpt-5.1", "charge_usd": 0.04399125, "status": "settled", "input_tokens": 1393, "output_tokens": 4225}
+{"id": "a85adc1c52c544d39123a846889989d7", "model": "gpt-5.1", "charge_usd": 0.03976, "status": "settled", "input_tokens": 1232, "output_tokens": 3822}
+{"id": "0c63cb5705cc4fb280c7155181fb1a06", "model": "gpt-5.1", "charge_usd": 0.04303875, "status": "settled", "input_tokens": 1359, "output_tokens": 4134}
+{"id": "fe0eee6719c24b7d968ac8ec72b3f45e", "model": "gpt-5.1", "charge_usd": 0.04716, "status": "settled", "input_tokens": 1216, "output_tokens": 4564}
+{"id": "c79d0ac736824a6db013409e99e7d3b3", "model": "gpt-5.1", "charge_usd": 0.66355125, "status": "reserved"}
+{"id": "55167f508a01404fb97032576cae9158", "model": "gpt-5.1", "charge_usd": 0.6635775, "status": "reserved"}
+{"id": "9afcf46fd38d437b9c69bc1614e8781c", "model": "gpt-5.1", "charge_usd": 0.66321, "status": "reserved"}
+{"id": "c79d0ac736824a6db013409e99e7d3b3", "model": "gpt-5.1", "charge_usd": 0.02522375, "status": "settled", "input_tokens": 1163, "output_tokens": 2377}
+{"id": "55167f508a01404fb97032576cae9158", "model": "gpt-5.1", "charge_usd": 0.03182125, "status": "settled", "input_tokens": 1217, "output_tokens": 3030}
+{"id": "9afcf46fd38d437b9c69bc1614e8781c", "model": "gpt-5.1", "charge_usd": 0.03316875, "status": "settled", "input_tokens": 1103, "output_tokens": 3179}
+{"id": "1be98f6856dc4bcf8ba847839c454ac1", "model": "gpt-5.2", "charge_usd": 0.93435125, "status": "reserved"}
+{"id": "1be98f6856dc4bcf8ba847839c454ac1", "model": "gpt-5.2", "charge_usd": 0.0269605, "status": "settled", "input_tokens": 1886, "output_tokens": 1690}
+{"id": "84864014e2814bc3a135538d3c5518f7", "model": "gpt-5.1", "charge_usd": 0.66382875, "status": "reserved"}
+{"id": "a5ca73f2c85c4a3ea60b6827273239e0", "model": "gpt-5.1", "charge_usd": 0.663855, "status": "reserved"}
+{"id": "cb8ef3eb390745cc849d39c24563b362", "model": "gpt-5.1", "charge_usd": 0.6634875, "status": "reserved"}
+{"id": "a5ca73f2c85c4a3ea60b6827273239e0", "model": "gpt-5.1", "charge_usd": 0.01634, "status": "settled", "input_tokens": 1264, "output_tokens": 1476}
+{"id": "cb8ef3eb390745cc849d39c24563b362", "model": "gpt-5.1", "charge_usd": 0.0254075, "status": "settled", "input_tokens": 1150, "output_tokens": 2397}
+{"id": "84864014e2814bc3a135538d3c5518f7", "model": "gpt-5.1", "charge_usd": 0.0280625, "status": "settled", "input_tokens": 1210, "output_tokens": 2655}
+{"id": "02f5cb82f39b42e1b94853d4765d30d2", "model": "gpt-5.1", "charge_usd": 0.66343, "status": "reserved"}
+{"id": "c034781de92f4182b8a454c6e37aad42", "model": "gpt-5.1", "charge_usd": 0.66549, "status": "reserved"}
+{"id": "cfd6f0b8593b49329bd3300d6928bc4b", "model": "gpt-5.1", "charge_usd": 0.66355875, "status": "reserved"}
+{"id": "4bddf590540644ad882d9611742eee89", "model": "gpt-5.1", "charge_usd": 0.663305, "status": "reserved"}
+{"id": "c12781bae07140f192e8fb3fabb1fa95", "model": "gpt-5.1", "charge_usd": 0.66489375, "status": "reserved"}
+{"id": "02a3da41988c4ff9908adf8bf8ea88d7", "model": "gpt-5.1", "charge_usd": 0.663435, "status": "reserved"}
+{"id": "0deebd15d2764b189b636b5240fe02bb", "model": "gpt-5.1", "charge_usd": 0.66314, "status": "reserved"}
+{"id": "b3fe62f661dd46139b7630aa9c3345c8", "model": "gpt-5.1", "charge_usd": 0.663735, "status": "reserved"}
+{"id": "472e453e3353469a89a28492a3cbb659", "model": "gpt-5.1", "charge_usd": 0.66329875, "status": "reserved"}
+{"id": "127d7a5779f44564a733947e72193b98", "model": "gpt-5.1", "charge_usd": 0.66355375, "status": "reserved"}
+{"id": "127d7a5779f44564a733947e72193b98", "model": "gpt-5.1", "charge_usd": 0.00998375, "status": "settled", "input_tokens": 1171, "output_tokens": 852}
+{"id": "cfd6f0b8593b49329bd3300d6928bc4b", "model": "gpt-5.1", "charge_usd": 0.00858, "status": "settled", "input_tokens": 1176, "output_tokens": 711}
+{"id": "0deebd15d2764b189b636b5240fe02bb", "model": "gpt-5.1", "charge_usd": 0.01793875, "status": "settled", "input_tokens": 1087, "output_tokens": 1658}
+{"id": "472e453e3353469a89a28492a3cbb659", "model": "gpt-5.1", "charge_usd": 0.021065, "status": "settled", "input_tokens": 1164, "output_tokens": 1961}
+{"id": "4bddf590540644ad882d9611742eee89", "model": "gpt-5.1", "charge_usd": 0.03893125, "status": "settled", "input_tokens": 1193, "output_tokens": 3744}
+{"id": "02a3da41988c4ff9908adf8bf8ea88d7", "model": "gpt-5.1", "charge_usd": 0.0405325, "status": "settled", "input_tokens": 1170, "output_tokens": 3907}
+{"id": "b3fe62f661dd46139b7630aa9c3345c8", "model": "gpt-5.1", "charge_usd": 0.04373125, "status": "settled", "input_tokens": 1209, "output_tokens": 4222}
+{"id": "02f5cb82f39b42e1b94853d4765d30d2", "model": "gpt-5.1", "charge_usd": 0.0477225, "status": "settled", "input_tokens": 1162, "output_tokens": 4627}
+{"id": "c12781bae07140f192e8fb3fabb1fa95", "model": "gpt-5.1", "charge_usd": 0.07358625, "status": "settled", "input_tokens": 1445, "output_tokens": 7178}
+{"id": "c034781de92f4182b8a454c6e37aad42", "model": "gpt-5.1", "charge_usd": 0.14608125, "status": "settled", "input_tokens": 1537, "output_tokens": 14416}
+{"id": "e829778831574f98b514ebaa787ebeb5", "model": "gpt-5.1", "charge_usd": 0.66415875, "status": "reserved"}
+{"id": "d28bbdaf1a9d4ab285729c3e62e0eb7d", "model": "gpt-5.1", "charge_usd": 0.66316375, "status": "reserved"}
+{"id": "09e784098b154f309f77610053a74fc5", "model": "gpt-5.1", "charge_usd": 0.66345875, "status": "reserved"}
+{"id": "6c5b41b4a45a47b79bc33310ee083024", "model": "gpt-5.1", "charge_usd": 0.6631925, "status": "reserved"}
+{"id": "1f46cffb20144ef683da70d32acc2b19", "model": "gpt-5.1", "charge_usd": 0.66464, "status": "reserved"}
+{"id": "4bdceaefe75f453485442f30029df27d", "model": "gpt-5.1", "charge_usd": 0.663985, "status": "reserved"}
+{"id": "1a36c8c3755c47c9b855bdb60ef3d07e", "model": "gpt-5.1", "charge_usd": 0.663385, "status": "reserved"}
+{"id": "b6626684c7d1440f85d533c2e585c1f2", "model": "gpt-5.1", "charge_usd": 0.66313625, "status": "reserved"}
+{"id": "2796f8a66f074c1181f92b372db4c7e9", "model": "gpt-5.1", "charge_usd": 0.66389375, "status": "reserved"}
+{"id": "943acfb737fc4794a03a83a00b649a4e", "model": "gpt-5.1", "charge_usd": 0.6634275, "status": "reserved"}
+{"id": "1a36c8c3755c47c9b855bdb60ef3d07e", "model": "gpt-5.1", "charge_usd": 0.0052325, "status": "settled", "input_tokens": 1130, "output_tokens": 382}
+{"id": "09e784098b154f309f77610053a74fc5", "model": "gpt-5.1", "charge_usd": 0.00628125, "status": "settled", "input_tokens": 1153, "output_tokens": 484}
+{"id": "b6626684c7d1440f85d533c2e585c1f2", "model": "gpt-5.1", "charge_usd": 0.01001375, "status": "settled", "input_tokens": 1091, "output_tokens": 865}
+{"id": "1f46cffb20144ef683da70d32acc2b19", "model": "gpt-5.1", "charge_usd": 0.01301375, "status": "settled", "input_tokens": 1291, "output_tokens": 1140}
+{"id": "e829778831574f98b514ebaa787ebeb5", "model": "gpt-5.1", "charge_usd": 0.01477625, "status": "settled", "input_tokens": 1189, "output_tokens": 1329}
+{"id": "d28bbdaf1a9d4ab285729c3e62e0eb7d", "model": "gpt-5.1", "charge_usd": 0.03370375, "status": "settled", "input_tokens": 1131, "output_tokens": 3229}
+{"id": "943acfb737fc4794a03a83a00b649a4e", "model": "gpt-5.1", "charge_usd": 0.03505375, "status": "settled", "input_tokens": 1147, "output_tokens": 3362}
+{"id": "4bdceaefe75f453485442f30029df27d", "model": "gpt-5.1", "charge_usd": 0.038505, "status": "settled", "input_tokens": 1308, "output_tokens": 3687}
+{"id": "6c5b41b4a45a47b79bc33310ee083024", "model": "gpt-5.1", "charge_usd": 0.0456275, "status": "settled", "input_tokens": 1126, "output_tokens": 4422}
+{"id": "2796f8a66f074c1181f92b372db4c7e9", "model": "gpt-5.1", "charge_usd": 0.0514325, "status": "settled", "input_tokens": 1274, "output_tokens": 4984}
+{"id": "fd9b3e92f695465aa1730e8534095e7b", "model": "gpt-5.1", "charge_usd": 0.66540875, "status": "reserved"}
+{"id": "00f281cae1304a56a9e65f9cd3c4a245", "model": "gpt-5.1", "charge_usd": 0.66518125, "status": "reserved"}
+{"id": "8655d8d65d354d2e9282f3484c192e0b", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "fd9b3e92f695465aa1730e8534095e7b", "model": "gpt-5.1", "charge_usd": 0.0162375, "status": "settled", "input_tokens": 1678, "output_tokens": 1414}
+{"id": "8655d8d65d354d2e9282f3484c192e0b", "model": "gpt-5.1", "charge_usd": 0.047695, "status": "settled", "input_tokens": 1388, "output_tokens": 4596}
+{"id": "00f281cae1304a56a9e65f9cd3c4a245", "model": "gpt-5.1", "charge_usd": 0.06722375, "status": "settled", "input_tokens": 1507, "output_tokens": 6534}
+{"id": "193a7667cd9347d287539ca12c56c12a", "model": "gpt-5.2", "charge_usd": 0.9375765, "status": "reserved"}
+{"id": "193a7667cd9347d287539ca12c56c12a", "model": "gpt-5.2", "charge_usd": 0.026005, "status": "settled", "input_tokens": 2444, "output_tokens": 1552}
+{"id": "297ba2ccd89a4d629170c5d1aa8e4ad9", "model": "gpt-5.1", "charge_usd": 0.665565, "status": "reserved"}
+{"id": "ff8f4121d29b40cf945008fb607036cb", "model": "gpt-5.1", "charge_usd": 0.6653375, "status": "reserved"}
+{"id": "30778ff631dd412398c2fd570857502e", "model": "gpt-5.1", "charge_usd": 0.6646625, "status": "reserved"}
+{"id": "297ba2ccd89a4d629170c5d1aa8e4ad9", "model": "gpt-5.1", "charge_usd": 0.01247875, "status": "settled", "input_tokens": 1695, "output_tokens": 1036}
+{"id": "30778ff631dd412398c2fd570857502e", "model": "gpt-5.1", "charge_usd": 0.03354625, "status": "settled", "input_tokens": 1405, "output_tokens": 3179}
+{"id": "ff8f4121d29b40cf945008fb607036cb", "model": "gpt-5.1", "charge_usd": 0.068805, "status": "settled", "input_tokens": 1524, "output_tokens": 6690}
+{"id": "606b5651157c480986f57c354f6cf4ff", "model": "gpt-5.1", "charge_usd": 0.66481875, "status": "reserved"}
+{"id": "132b17cabcf1445cac664c8151d61071", "model": "gpt-5.1", "charge_usd": 0.66447875, "status": "reserved"}
+{"id": "ffbc0159ab914e9094cf1c039920fb1c", "model": "gpt-5.1", "charge_usd": 0.66401875, "status": "reserved"}
+{"id": "606b5651157c480986f57c354f6cf4ff", "model": "gpt-5.1", "charge_usd": 0.01575, "status": "settled", "input_tokens": 1400, "output_tokens": 1400}
+{"id": "132b17cabcf1445cac664c8151d61071", "model": "gpt-5.1", "charge_usd": 0.0265025, "status": "settled", "input_tokens": 1386, "output_tokens": 2477}
+{"id": "ffbc0159ab914e9094cf1c039920fb1c", "model": "gpt-5.1", "charge_usd": 0.03979625, "status": "settled", "input_tokens": 1357, "output_tokens": 3810}
+{"id": "5809f164f7a64d14ad041176163db587", "model": "gpt-5.1", "charge_usd": 0.663625, "status": "reserved"}
+{"id": "0034d7d0b09c4512947c99fa5f8b8de0", "model": "gpt-5.1", "charge_usd": 0.6639525, "status": "reserved"}
+{"id": "4b004e7e63fb4879907ed62dc3b84259", "model": "gpt-5.1", "charge_usd": 0.66447125, "status": "reserved"}
+{"id": "4b004e7e63fb4879907ed62dc3b84259", "model": "gpt-5.1", "charge_usd": 0.0110175, "status": "settled", "input_tokens": 1374, "output_tokens": 930}
+{"id": "5809f164f7a64d14ad041176163db587", "model": "gpt-5.1", "charge_usd": 0.05524375, "status": "settled", "input_tokens": 1155, "output_tokens": 5380}
+{"id": "0034d7d0b09c4512947c99fa5f8b8de0", "model": "gpt-5.1", "charge_usd": 0.06610125, "status": "settled", "input_tokens": 1265, "output_tokens": 6452}
+{"id": "17a3fc2bf1d44b9c941a6453429c389e", "model": "gpt-5.1", "charge_usd": 0.66466875, "status": "reserved"}
+{"id": "a828087190a44caca2f1be5e4df5e01a", "model": "gpt-5.1", "charge_usd": 0.66437625, "status": "reserved"}
+{"id": "5cfadff49cec40daadeddc0299eab648", "model": "gpt-5.1", "charge_usd": 0.66450625, "status": "reserved"}
+{"id": "17a3fc2bf1d44b9c941a6453429c389e", "model": "gpt-5.1", "charge_usd": 0.00808625, "status": "settled", "input_tokens": 1397, "output_tokens": 634}
+{"id": "a828087190a44caca2f1be5e4df5e01a", "model": "gpt-5.1", "charge_usd": 0.00917375, "status": "settled", "input_tokens": 1355, "output_tokens": 748}
+{"id": "5cfadff49cec40daadeddc0299eab648", "model": "gpt-5.1", "charge_usd": 0.065075, "status": "settled", "input_tokens": 1388, "output_tokens": 6334}
+{"id": "18ad2ff7c0b6412bb01995af24443ba9", "model": "gpt-5.1", "charge_usd": 0.6632525, "status": "reserved"}
+{"id": "50b06cfe02a34cac93e1d3cd864cadbd", "model": "gpt-5.1", "charge_usd": 0.66322625, "status": "reserved"}
+{"id": "6d4097db491d4a4ca809cd9f657bdde4", "model": "gpt-5.1", "charge_usd": 0.66447125, "status": "reserved"}
+{"id": "6d4097db491d4a4ca809cd9f657bdde4", "model": "gpt-5.1", "charge_usd": 0.0093275, "status": "settled", "input_tokens": 1374, "output_tokens": 761}
+{"id": "50b06cfe02a34cac93e1d3cd864cadbd", "model": "gpt-5.1", "charge_usd": 0.00793125, "status": "settled", "input_tokens": 1113, "output_tokens": 654}
+{"id": "18ad2ff7c0b6412bb01995af24443ba9", "model": "gpt-5.1", "charge_usd": 0.0250625, "status": "settled", "input_tokens": 1202, "output_tokens": 2356}
+{"id": "9c38df86acf24ca28bd64fe674b9f756", "model": "gpt-5.1", "charge_usd": 0.6629275, "status": "reserved"}
+{"id": "0b9824cc51984a05bedba4d8f592180e", "model": "gpt-5.1", "charge_usd": 0.66345125, "status": "reserved"}
+{"id": "2d7fdb8a869648aab10cdb44200f85ff", "model": "gpt-5.1", "charge_usd": 0.66321, "status": "reserved"}
+{"id": "9c38df86acf24ca28bd64fe674b9f756", "model": "gpt-5.1", "charge_usd": 0.00644875, "status": "settled", "input_tokens": 1047, "output_tokens": 514}
+{"id": "2d7fdb8a869648aab10cdb44200f85ff", "model": "gpt-5.1", "charge_usd": 0.03371875, "status": "settled", "input_tokens": 1103, "output_tokens": 3234}
+{"id": "0b9824cc51984a05bedba4d8f592180e", "model": "gpt-5.1", "charge_usd": 0.05179125, "status": "settled", "input_tokens": 1153, "output_tokens": 5035}
+{"id": "7112ef0bb2d34c01b8529121425830a5", "model": "gpt-5.2", "charge_usd": 0.9332925, "status": "reserved"}
+{"id": "7112ef0bb2d34c01b8529121425830a5", "model": "gpt-5.2", "charge_usd": 0.071274, "status": "settled", "input_tokens": 1704, "output_tokens": 4878}
+{"id": "f42e00df5da94f07b8cc9298eee48e4b", "model": "gpt-5.1", "charge_usd": 0.6631475, "status": "reserved"}
+{"id": "ffc7804c3da447639c8ea932a2cf1d85", "model": "gpt-5.1", "charge_usd": 0.66367125, "status": "reserved"}
+{"id": "9c5e786d6c084676b21dfe07fd016702", "model": "gpt-5.1", "charge_usd": 0.66343, "status": "reserved"}
+{"id": "f42e00df5da94f07b8cc9298eee48e4b", "model": "gpt-5.1", "charge_usd": 0.01727125, "status": "settled", "input_tokens": 1145, "output_tokens": 1584}
+{"id": "9c5e786d6c084676b21dfe07fd016702", "model": "gpt-5.1", "charge_usd": 0.02613125, "status": "settled", "input_tokens": 1201, "output_tokens": 2463}
+{"id": "ffc7804c3da447639c8ea932a2cf1d85", "model": "gpt-5.1", "charge_usd": 0.03879375, "status": "settled", "input_tokens": 1251, "output_tokens": 3723}
+{"id": "cdda400402cd49cc96135f72d67b9c9b", "model": "gpt-5.1", "charge_usd": 0.66394625, "status": "reserved"}
+{"id": "9c437a27365f4929931ab13939840212", "model": "gpt-5.1", "charge_usd": 0.66551, "status": "reserved"}
+{"id": "26ad4b7809314237b286eac14a0235d1", "model": "gpt-5.1", "charge_usd": 0.66401875, "status": "reserved"}
+{"id": "cdda400402cd49cc96135f72d67b9c9b", "model": "gpt-5.1", "charge_usd": 0.01073375, "status": "settled", "input_tokens": 1291, "output_tokens": 912}
+{"id": "9c437a27365f4929931ab13939840212", "model": "gpt-5.1", "charge_usd": 0.0174625, "status": "settled", "input_tokens": 1658, "output_tokens": 1539}
+{"id": "26ad4b7809314237b286eac14a0235d1", "model": "gpt-5.1", "charge_usd": 0.03046625, "status": "settled", "input_tokens": 1357, "output_tokens": 2877}
+{"id": "f9a454a72fff447e88eb09c73a774af4", "model": "gpt-5.2", "charge_usd": 0.9387945, "status": "reserved"}
+{"id": "f9a454a72fff447e88eb09c73a774af4", "model": "gpt-5.2", "charge_usd": 0.0246645, "status": "settled", "input_tokens": 2654, "output_tokens": 1430}
+{"id": "8add0a1518fb40cfa671d811f4664584", "model": "gpt-5.1", "charge_usd": 0.6648, "status": "reserved"}
+{"id": "57993aa0f24d4096bba044a50129ccf8", "model": "gpt-5.1", "charge_usd": 0.66636375, "status": "reserved"}
+{"id": "693e15feff5947d2a97231dcb5c00d68", "model": "gpt-5.1", "charge_usd": 0.6648725, "status": "reserved"}
+{"id": "8add0a1518fb40cfa671d811f4664584", "model": "gpt-5.1", "charge_usd": 0.01182375, "status": "settled", "input_tokens": 1339, "output_tokens": 1015}
+{"id": "693e15feff5947d2a97231dcb5c00d68", "model": "gpt-5.1", "charge_usd": 0.01706625, "status": "settled", "input_tokens": 1405, "output_tokens": 1531}
+{"id": "57993aa0f24d4096bba044a50129ccf8", "model": "gpt-5.1", "charge_usd": 0.0268425, "status": "settled", "input_tokens": 1706, "output_tokens": 2471}
+{"id": "e9e71f349abd46fcba38d285b2b25d56", "model": "gpt-5.1", "charge_usd": 0.66535375, "status": "reserved"}
+{"id": "09e63ec05c0d4a8b8aadb318641e855c", "model": "gpt-5.1", "charge_usd": 0.6643725, "status": "reserved"}
+{"id": "51c8488a0f9c49faa834e6c0d3e18c55", "model": "gpt-5.1", "charge_usd": 0.6656925, "status": "reserved"}
+{"id": "51c8488a0f9c49faa834e6c0d3e18c55", "model": "gpt-5.1", "charge_usd": 0.01209, "status": "settled", "input_tokens": 1640, "output_tokens": 1004}
+{"id": "09e63ec05c0d4a8b8aadb318641e855c", "model": "gpt-5.1", "charge_usd": 0.02170625, "status": "settled", "input_tokens": 1389, "output_tokens": 1997}
+{"id": "e9e71f349abd46fcba38d285b2b25d56", "model": "gpt-5.1", "charge_usd": 0.0248175, "status": "settled", "input_tokens": 1494, "output_tokens": 2295}
+{"id": "fa6b2f9530d74db2aeafcbb865f40bac", "model": "gpt-5.2", "charge_usd": 0.93884, "status": "reserved"}
+{"id": "fa6b2f9530d74db2aeafcbb865f40bac", "model": "gpt-5.2", "charge_usd": 0.02502325, "status": "settled", "input_tokens": 2523, "output_tokens": 1472}
+{"id": "62a916f0de804457ab4b5ca60c122c4b", "model": "gpt-5.1", "charge_usd": 0.66554375, "status": "reserved"}
+{"id": "62a3d3a175114cd8bbee5d9b748efb0d", "model": "gpt-5.1", "charge_usd": 0.6645625, "status": "reserved"}
+{"id": "181a0ebd34554c9a8298d35d9ef08806", "model": "gpt-5.1", "charge_usd": 0.6658825, "status": "reserved"}
+{"id": "62a916f0de804457ab4b5ca60c122c4b", "model": "gpt-5.1", "charge_usd": 0.008845, "status": "settled", "input_tokens": 1548, "output_tokens": 691}
+{"id": "181a0ebd34554c9a8298d35d9ef08806", "model": "gpt-5.1", "charge_usd": 0.0136175, "status": "settled", "input_tokens": 1694, "output_tokens": 1150}
+{"id": "62a3d3a175114cd8bbee5d9b748efb0d", "model": "gpt-5.1", "charge_usd": 0.04037375, "status": "settled", "input_tokens": 1443, "output_tokens": 3857}
+{"id": "6ea22b1727b14fbc9ec67509f3e34b90", "model": "gpt-5.1", "charge_usd": 0.66456375, "status": "reserved"}
+{"id": "5c03f8ebf91b4cd6926419b95c4c921d", "model": "gpt-5.1", "charge_usd": 0.66662375, "status": "reserved"}
+{"id": "d065d5d9b9f2412c8c12b571640affed", "model": "gpt-5.1", "charge_usd": 0.6646925, "status": "reserved"}
+{"id": "bcdf4320b8cc470aa2dad438abc44480", "model": "gpt-5.1", "charge_usd": 0.66443875, "status": "reserved"}
+{"id": "cd38b405ee434b0184bd3433ce8481fc", "model": "gpt-5.1", "charge_usd": 0.6660275, "status": "reserved"}
+{"id": "bcfeb8c3306c4657916143136011052c", "model": "gpt-5.1", "charge_usd": 0.66456875, "status": "reserved"}
+{"id": "bb65e1a298e647af8f498124a782b7cf", "model": "gpt-5.1", "charge_usd": 0.66427375, "status": "reserved"}
+{"id": "75bd2a86d74e4c55a55da42006d685b4", "model": "gpt-5.1", "charge_usd": 0.66486875, "status": "reserved"}
+{"id": "387ac545184b4d71a32b6ec2b35f5045", "model": "gpt-5.1", "charge_usd": 0.6644325, "status": "reserved"}
+{"id": "4e00ffd8616140e2ae52316dd4701865", "model": "gpt-5.1", "charge_usd": 0.6646875, "status": "reserved"}
+{"id": "4e00ffd8616140e2ae52316dd4701865", "model": "gpt-5.1", "charge_usd": 0.009895, "status": "settled", "input_tokens": 1444, "output_tokens": 809}
+{"id": "75bd2a86d74e4c55a55da42006d685b4", "model": "gpt-5.1", "charge_usd": 0.0134525, "status": "settled", "input_tokens": 1482, "output_tokens": 1160}
+{"id": "d065d5d9b9f2412c8c12b571640affed", "model": "gpt-5.1", "charge_usd": 0.01931125, "status": "settled", "input_tokens": 1449, "output_tokens": 1750}
+{"id": "bb65e1a298e647af8f498124a782b7cf", "model": "gpt-5.1", "charge_usd": 0.02171, "status": "settled", "input_tokens": 1360, "output_tokens": 2001}
+{"id": "bcdf4320b8cc470aa2dad438abc44480", "model": "gpt-5.1", "charge_usd": 0.0386025, "status": "settled", "input_tokens": 1466, "output_tokens": 3677}
+{"id": "387ac545184b4d71a32b6ec2b35f5045", "model": "gpt-5.1", "charge_usd": 0.02887625, "status": "settled", "input_tokens": 1437, "output_tokens": 2708}
+{"id": "bcfeb8c3306c4657916143136011052c", "model": "gpt-5.1", "charge_usd": 0.03201375, "status": "settled", "input_tokens": 1443, "output_tokens": 3021}
+{"id": "5c03f8ebf91b4cd6926419b95c4c921d", "model": "gpt-5.1", "charge_usd": 0.0384525, "status": "settled", "input_tokens": 1810, "output_tokens": 3619}
+{"id": "cd38b405ee434b0184bd3433ce8481fc", "model": "gpt-5.1", "charge_usd": 0.0581075, "status": "settled", "input_tokens": 1718, "output_tokens": 5596}
+{"id": "6ea22b1727b14fbc9ec67509f3e34b90", "model": "gpt-5.1", "charge_usd": 0.05298375, "status": "settled", "input_tokens": 1435, "output_tokens": 5119}
+{"id": "1a7afeed7a794ffdbc0da7bcc56a87ff", "model": "gpt-5.1", "charge_usd": 0.6652925, "status": "reserved"}
+{"id": "455b0fc679eb4090a47c575415207262", "model": "gpt-5.1", "charge_usd": 0.6642975, "status": "reserved"}
+{"id": "6edd563be7964e81af08c86ab3901585", "model": "gpt-5.1", "charge_usd": 0.6645925, "status": "reserved"}
+{"id": "a44c6ff9d5b04e18b3bd8f39beaf570a", "model": "gpt-5.1", "charge_usd": 0.66432625, "status": "reserved"}
+{"id": "90a7676e5eb94758a3aa359fdaf0efc0", "model": "gpt-5.1", "charge_usd": 0.66577375, "status": "reserved"}
+{"id": "71009cd0f91a4a168dc7f3f56ca7bf11", "model": "gpt-5.1", "charge_usd": 0.66511875, "status": "reserved"}
+{"id": "ba9b2a40bd9a455ba6de1fda83cba867", "model": "gpt-5.1", "charge_usd": 0.66451875, "status": "reserved"}
+{"id": "509ce3ab2dea4b99a294df96c57470a2", "model": "gpt-5.1", "charge_usd": 0.66427, "status": "reserved"}
+{"id": "2d9ffa4b00514dd0be95a7c5fcc4dc00", "model": "gpt-5.1", "charge_usd": 0.6650275, "status": "reserved"}
+{"id": "1faf5c74cda84fe681e839a701c4616c", "model": "gpt-5.1", "charge_usd": 0.66456125, "status": "reserved"}
+{"id": "6edd563be7964e81af08c86ab3901585", "model": "gpt-5.1", "charge_usd": 0.0075725, "status": "settled", "input_tokens": 1426, "output_tokens": 579}
+{"id": "509ce3ab2dea4b99a294df96c57470a2", "model": "gpt-5.1", "charge_usd": 0.009925, "status": "settled", "input_tokens": 1364, "output_tokens": 822}
+{"id": "90a7676e5eb94758a3aa359fdaf0efc0", "model": "gpt-5.1", "charge_usd": 0.017275, "status": "settled", "input_tokens": 1564, "output_tokens": 1532}
+{"id": "1a7afeed7a794ffdbc0da7bcc56a87ff", "model": "gpt-5.1", "charge_usd": 0.0178175, "status": "settled", "input_tokens": 1462, "output_tokens": 1599}
+{"id": "ba9b2a40bd9a455ba6de1fda83cba867", "model": "gpt-5.1", "charge_usd": 0.02000375, "status": "settled", "input_tokens": 1403, "output_tokens": 1825}
+{"id": "a44c6ff9d5b04e18b3bd8f39beaf570a", "model": "gpt-5.1", "charge_usd": 0.02265875, "status": "settled", "input_tokens": 1399, "output_tokens": 2091}
+{"id": "1faf5c74cda84fe681e839a701c4616c", "model": "gpt-5.1", "charge_usd": 0.038435, "status": "settled", "input_tokens": 1420, "output_tokens": 3666}
+{"id": "455b0fc679eb4090a47c575415207262", "model": "gpt-5.1", "charge_usd": 0.037625, "status": "settled", "input_tokens": 1404, "output_tokens": 3587}
+{"id": "71009cd0f91a4a168dc7f3f56ca7bf11", "model": "gpt-5.1", "charge_usd": 0.04550625, "status": "settled", "input_tokens": 1581, "output_tokens": 4353}
+{"id": "2d9ffa4b00514dd0be95a7c5fcc4dc00", "model": "gpt-5.1", "charge_usd": 0.05286375, "status": "settled", "input_tokens": 1547, "output_tokens": 5093}
+{"id": "183183e39610413d9025bf6babc12c60", "model": "gpt-5.1", "charge_usd": 0.663355, "status": "reserved"}
+{"id": "e5747003bf9a49ce8df832aedeb277d3", "model": "gpt-5.1", "charge_usd": 0.66302, "status": "reserved"}
+{"id": "d8e2921a2b514b63855ca872679ac9d4", "model": "gpt-5.1", "charge_usd": 0.663285, "status": "reserved"}
+{"id": "183183e39610413d9025bf6babc12c60", "model": "gpt-5.1", "charge_usd": 0.010905, "status": "settled", "input_tokens": 1140, "output_tokens": 948}
+{"id": "e5747003bf9a49ce8df832aedeb277d3", "model": "gpt-5.1", "charge_usd": 0.0285375, "status": "settled", "input_tokens": 1134, "output_tokens": 2712}
+{"id": "d8e2921a2b514b63855ca872679ac9d4", "model": "gpt-5.1", "charge_usd": 0.0356625, "status": "settled", "input_tokens": 1122, "output_tokens": 3426}
+{"id": "c98217707f4e4d2b8253afc16519bc5b", "model": "gpt-5.2", "charge_usd": 0.9333765, "status": "reserved"}
+{"id": "c98217707f4e4d2b8253afc16519bc5b", "model": "gpt-5.2", "charge_usd": 0.0164675, "status": "settled", "input_tokens": 1794, "output_tokens": 952}
+{"id": "52af6489ce664c649da809726be61e4e", "model": "gpt-5.1", "charge_usd": 0.66317875, "status": "reserved"}
+{"id": "93e35eb37fee4217bcc94fcf9fadea8d", "model": "gpt-5.1", "charge_usd": 0.66284375, "status": "reserved"}
+{"id": "50fb65b5d6364c0aa20ac178b20860e1", "model": "gpt-5.1", "charge_usd": 0.66310875, "status": "reserved"}
+{"id": "52af6489ce664c649da809726be61e4e", "model": "gpt-5.1", "charge_usd": 0.01584625, "status": "settled", "input_tokens": 1125, "output_tokens": 1444}
+{"id": "93e35eb37fee4217bcc94fcf9fadea8d", "model": "gpt-5.1", "charge_usd": 0.03297875, "status": "settled", "input_tokens": 1119, "output_tokens": 3158}
+{"id": "50fb65b5d6364c0aa20ac178b20860e1", "model": "gpt-5.1", "charge_usd": 0.03591375, "status": "settled", "input_tokens": 1107, "output_tokens": 3453}
+{"id": "be02a07def384fb3831249534f35b2e8", "model": "gpt-5.1", "charge_usd": 0.66297625, "status": "reserved"}
+{"id": "26e30b436f3548bdac3ddaa10554cf1c", "model": "gpt-5.1", "charge_usd": 0.66503625, "status": "reserved"}
+{"id": "48aa2dbf22b342fcb191c933bdf00966", "model": "gpt-5.1", "charge_usd": 0.663105, "status": "reserved"}
+{"id": "3868adcbca234120a05421c4f6ca4f40", "model": "gpt-5.1", "charge_usd": 0.66285125, "status": "reserved"}
+{"id": "12ca2d6a560645d79aa298444803b134", "model": "gpt-5.1", "charge_usd": 0.66444, "status": "reserved"}
+{"id": "2abe63b2ee994b2aab7ae2e697ec8ee1", "model": "gpt-5.1", "charge_usd": 0.66298125, "status": "reserved"}
+{"id": "0544bde7dc4a447fae25588480bad50d", "model": "gpt-5.1", "charge_usd": 0.66268625, "status": "reserved"}
+{"id": "46e2227e7fc14ce2a80543df1b847f0d", "model": "gpt-5.1", "charge_usd": 0.66328125, "status": "reserved"}
+{"id": "ebaab4e1204f4fffbf04c703fba3fb2c", "model": "gpt-5.1", "charge_usd": 0.662845, "status": "reserved"}
+{"id": "a15c14570b3a4967ac277928374b54a3", "model": "gpt-5.1", "charge_usd": 0.6631, "status": "reserved"}
+{"id": "0544bde7dc4a447fae25588480bad50d", "model": "gpt-5.1", "charge_usd": 0.00746125, "status": "settled", "input_tokens": 1025, "output_tokens": 618}
+{"id": "a15c14570b3a4967ac277928374b54a3", "model": "gpt-5.1", "charge_usd": 0.00975625, "status": "settled", "input_tokens": 1109, "output_tokens": 837}
+{"id": "3868adcbca234120a05421c4f6ca4f40", "model": "gpt-5.1", "charge_usd": 0.02404375, "status": "settled", "input_tokens": 1131, "output_tokens": 2263}
+{"id": "48aa2dbf22b342fcb191c933bdf00966", "model": "gpt-5.1", "charge_usd": 0.0184725, "status": "settled", "input_tokens": 1114, "output_tokens": 1708}
+{"id": "12ca2d6a560645d79aa298444803b134", "model": "gpt-5.1", "charge_usd": 0.02449875, "status": "settled", "input_tokens": 1383, "output_tokens": 2277}
+{"id": "be02a07def384fb3831249534f35b2e8", "model": "gpt-5.1", "charge_usd": 0.022195, "status": "settled", "input_tokens": 1100, "output_tokens": 2082}
+{"id": "ebaab4e1204f4fffbf04c703fba3fb2c", "model": "gpt-5.1", "charge_usd": 0.0362475, "status": "settled", "input_tokens": 1102, "output_tokens": 3487}
+{"id": "46e2227e7fc14ce2a80543df1b847f0d", "model": "gpt-5.1", "charge_usd": 0.04666375, "status": "settled", "input_tokens": 1147, "output_tokens": 4523}
+{"id": "2abe63b2ee994b2aab7ae2e697ec8ee1", "model": "gpt-5.1", "charge_usd": 0.066625, "status": "settled", "input_tokens": 1108, "output_tokens": 6524}
+{"id": "26e30b436f3548bdac3ddaa10554cf1c", "model": "gpt-5.1", "charge_usd": 0.10732375, "status": "settled", "input_tokens": 1475, "output_tokens": 10548}
+{"id": "ec931dbbadea4938970c635b34fb35e9", "model": "gpt-5.1", "charge_usd": 0.663705, "status": "reserved"}
+{"id": "e2269ae3808747349ce74ff99e277932", "model": "gpt-5.1", "charge_usd": 0.66271, "status": "reserved"}
+{"id": "a57f3c9f53fb415f85260b904122b08e", "model": "gpt-5.1", "charge_usd": 0.663005, "status": "reserved"}
+{"id": "defb0a8b96724b0ab8d9caba79666c71", "model": "gpt-5.1", "charge_usd": 0.66273875, "status": "reserved"}
+{"id": "2ce740acaf3f4e5c86a0a9cbe11d2371", "model": "gpt-5.1", "charge_usd": 0.66418625, "status": "reserved"}
+{"id": "89b6f8d49d8c4086ac65d329e6c19015", "model": "gpt-5.1", "charge_usd": 0.66353125, "status": "reserved"}
+{"id": "7f0ee5a0519645a6a11abc5aecf2c6d4", "model": "gpt-5.1", "charge_usd": 0.66293125, "status": "reserved"}
+{"id": "72e170d4e6364364a3b3c2740ea9e989", "model": "gpt-5.1", "charge_usd": 0.6626825, "status": "reserved"}
+{"id": "b639b10461ef4b20854fa490581e9589", "model": "gpt-5.1", "charge_usd": 0.66344, "status": "reserved"}
+{"id": "32be4e22f4d1424db459015e1a7f7935", "model": "gpt-5.1", "charge_usd": 0.66297375, "status": "reserved"}
+{"id": "a57f3c9f53fb415f85260b904122b08e", "model": "gpt-5.1", "charge_usd": 0.00658375, "status": "settled", "input_tokens": 1091, "output_tokens": 522}
+{"id": "72e170d4e6364364a3b3c2740ea9e989", "model": "gpt-5.1", "charge_usd": 0.00782625, "status": "settled", "input_tokens": 1029, "output_tokens": 654}
+{"id": "7f0ee5a0519645a6a11abc5aecf2c6d4", "model": "gpt-5.1", "charge_usd": 0.015385, "status": "settled", "input_tokens": 1068, "output_tokens": 1405}
+{"id": "2ce740acaf3f4e5c86a0a9cbe11d2371", "model": "gpt-5.1", "charge_usd": 0.01269625, "status": "settled", "input_tokens": 1229, "output_tokens": 1116}
+{"id": "defb0a8b96724b0ab8d9caba79666c71", "model": "gpt-5.1", "charge_usd": 0.01597, "status": "settled", "input_tokens": 1064, "output_tokens": 1464}
+{"id": "ec931dbbadea4938970c635b34fb35e9", "model": "gpt-5.1", "charge_usd": 0.01565875, "status": "settled", "input_tokens": 1127, "output_tokens": 1425}
+{"id": "32be4e22f4d1424db459015e1a7f7935", "model": "gpt-5.1", "charge_usd": 0.03703625, "status": "settled", "input_tokens": 1085, "output_tokens": 3568}
+{"id": "b639b10461ef4b20854fa490581e9589", "model": "gpt-5.1", "charge_usd": 0.038035, "status": "settled", "input_tokens": 1212, "output_tokens": 3652}
+{"id": "89b6f8d49d8c4086ac65d329e6c19015", "model": "gpt-5.1", "charge_usd": 0.0415375, "status": "settled", "input_tokens": 1246, "output_tokens": 3998}
+{"id": "e2269ae3808747349ce74ff99e277932", "model": "gpt-5.1", "charge_usd": 0.06103625, "status": "settled", "input_tokens": 1069, "output_tokens": 5970}
+{"id": "885c62e353264434b55aa619880c4f05", "model": "gpt-5.1", "charge_usd": 0.66498, "status": "reserved"}
+{"id": "0baf0df3b2af474d9d5f80fc3243f219", "model": "gpt-5.1", "charge_usd": 0.6656725, "status": "reserved"}
+{"id": "703e3bdbb0564953af2d389398228ec2", "model": "gpt-5.1", "charge_usd": 0.66490625, "status": "reserved"}
+{"id": "c52fc471b4124a688eccb2040dc666ce", "model": "gpt-5.1", "charge_usd": 0.6645525, "status": "reserved"}
+{"id": "34425d1749cd45c6823b37ec6a00b667", "model": "gpt-5.1", "charge_usd": 0.66460375, "status": "reserved"}
+{"id": "d47024d6ac4b45439be968b5dcbe5179", "model": "gpt-5.1", "charge_usd": 0.66458875, "status": "reserved"}
+{"id": "fcfde25fe1564d1b9bd0b23b746d7ae4", "model": "gpt-5.1", "charge_usd": 0.66496125, "status": "reserved"}
+{"id": "f6f7d2fb7f274a57b73e6a9042586196", "model": "gpt-5.1", "charge_usd": 0.66591375, "status": "reserved"}
+{"id": "f782c9d54a904ceb99a5f624421040f0", "model": "gpt-5.1", "charge_usd": 0.66498875, "status": "reserved"}
+{"id": "51ed6796d95e4eb99ade344b85fd2104", "model": "gpt-5.1", "charge_usd": 0.66482125, "status": "reserved"}
+{"id": "34425d1749cd45c6823b37ec6a00b667", "model": "gpt-5.1", "charge_usd": 0.0081075, "status": "settled", "input_tokens": 1390, "output_tokens": 637}
+{"id": "51ed6796d95e4eb99ade344b85fd2104", "model": "gpt-5.1", "charge_usd": 0.01226375, "status": "settled", "input_tokens": 1475, "output_tokens": 1042}
+{"id": "c52fc471b4124a688eccb2040dc666ce", "model": "gpt-5.1", "charge_usd": 0.0142, "status": "settled", "input_tokens": 1408, "output_tokens": 1244}
+{"id": "f782c9d54a904ceb99a5f624421040f0", "model": "gpt-5.1", "charge_usd": 0.01281875, "status": "settled", "input_tokens": 1471, "output_tokens": 1098}
+{"id": "d47024d6ac4b45439be968b5dcbe5179", "model": "gpt-5.1", "charge_usd": 0.03358875, "status": "settled", "input_tokens": 1391, "output_tokens": 3185}
+{"id": "fcfde25fe1564d1b9bd0b23b746d7ae4", "model": "gpt-5.1", "charge_usd": 0.0414175, "status": "settled", "input_tokens": 1462, "output_tokens": 3959}
+{"id": "703e3bdbb0564953af2d389398228ec2", "model": "gpt-5.1", "charge_usd": 0.05044625, "status": "settled", "input_tokens": 1525, "output_tokens": 4854}
+{"id": "885c62e353264434b55aa619880c4f05", "model": "gpt-5.1", "charge_usd": 0.06086625, "status": "settled", "input_tokens": 1509, "output_tokens": 5898}
+{"id": "0baf0df3b2af474d9d5f80fc3243f219", "model": "gpt-5.1", "charge_usd": 0.09054, "status": "settled", "input_tokens": 1784, "output_tokens": 8831}
+{"id": "f6f7d2fb7f274a57b73e6a9042586196", "model": "gpt-5.1", "charge_usd": 0.08459125, "status": "settled", "input_tokens": 1665, "output_tokens": 8251}
+{"id": "4fd11da7e03b43b3b2e711746af8fb39", "model": "gpt-5.1", "charge_usd": 0.6646275, "status": "reserved"}
+{"id": "fe9025ef6ae8410ea4052dd614e2eb92", "model": "gpt-5.1", "charge_usd": 0.66474, "status": "reserved"}
+{"id": "df596b9471aa44dfa77ae6bfcccb4a50", "model": "gpt-5.1", "charge_usd": 0.66413625, "status": "reserved"}
+{"id": "ea3aea00c7db4240b9a54d6c66fd42ba", "model": "gpt-5.1", "charge_usd": 0.66492625, "status": "reserved"}
+{"id": "b8334e64ba8f4147b5e0d43cb18bd2d9", "model": "gpt-5.1", "charge_usd": 0.66417875, "status": "reserved"}
+{"id": "3fe95bd1bab04a018aea90ef8f053b59", "model": "gpt-5.1", "charge_usd": 0.66427375, "status": "reserved"}
+{"id": "3cd24459fe1547ee86be50a973d86a02", "model": "gpt-5.1", "charge_usd": 0.66459875, "status": "reserved"}
+{"id": "456da4e785574d3d917e4859c59db225", "model": "gpt-5.1", "charge_usd": 0.66532, "status": "reserved"}
+{"id": "e7245323723045dca4e0f8a06ed1fa18", "model": "gpt-5.1", "charge_usd": 0.6644525, "status": "reserved"}
+{"id": "f9709c9cf81841ee9253fbfb890546d8", "model": "gpt-5.1", "charge_usd": 0.66519875, "status": "reserved"}
+{"id": "3fe95bd1bab04a018aea90ef8f053b59", "model": "gpt-5.1", "charge_usd": 0.00522125, "status": "settled", "input_tokens": 1345, "output_tokens": 354}
+{"id": "3cd24459fe1547ee86be50a973d86a02", "model": "gpt-5.1", "charge_usd": 0.00557, "status": "settled", "input_tokens": 1392, "output_tokens": 383}
+{"id": "df596b9471aa44dfa77ae6bfcccb4a50", "model": "gpt-5.1", "charge_usd": 0.01205875, "status": "settled", "input_tokens": 1327, "output_tokens": 1040}
+{"id": "e7245323723045dca4e0f8a06ed1fa18", "model": "gpt-5.1", "charge_usd": 0.01607875, "status": "settled", "input_tokens": 1375, "output_tokens": 1436}
+{"id": "456da4e785574d3d917e4859c59db225", "model": "gpt-5.1", "charge_usd": 0.01705, "status": "settled", "input_tokens": 1512, "output_tokens": 1516}
+{"id": "ea3aea00c7db4240b9a54d6c66fd42ba", "model": "gpt-5.1", "charge_usd": 0.02411375, "status": "settled", "input_tokens": 1499, "output_tokens": 2224}
+{"id": "fe9025ef6ae8410ea4052dd614e2eb92", "model": "gpt-5.1", "charge_usd": 0.02345125, "status": "settled", "input_tokens": 1425, "output_tokens": 2167}
+{"id": "4fd11da7e03b43b3b2e711746af8fb39", "model": "gpt-5.1", "charge_usd": 0.0239325, "status": "settled", "input_tokens": 1378, "output_tokens": 2221}
+{"id": "b8334e64ba8f4147b5e0d43cb18bd2d9", "model": "gpt-5.1", "charge_usd": 0.03137375, "status": "settled", "input_tokens": 1435, "output_tokens": 2958}
+{"id": "f9709c9cf81841ee9253fbfb890546d8", "model": "gpt-5.1", "charge_usd": 0.0478275, "status": "settled", "input_tokens": 1502, "output_tokens": 4595}
+{"id": "b02583246cc4418eaf3b34305bd1fa0b", "model": "gpt-5.1", "charge_usd": 0.66390375, "status": "reserved"}
+{"id": "f38af9d3a1464ecba06e28f90821224c", "model": "gpt-5.1", "charge_usd": 0.66444875, "status": "reserved"}
+{"id": "28181af2db6641aebaf4002b858b4e93", "model": "gpt-5.1", "charge_usd": 0.664415, "status": "reserved"}
+{"id": "be631f1243634d92b62aa9e8af805500", "model": "gpt-5.1", "charge_usd": 0.664715, "status": "reserved"}
+{"id": "0d16635eb75f4d8abb1466d445333cdd", "model": "gpt-5.1", "charge_usd": 0.664285, "status": "reserved"}
+{"id": "a07dc689774c43348164fd2427cdff74", "model": "gpt-5.1", "charge_usd": 0.66440875, "status": "reserved"}
+{"id": "10082cbdb16d4aa1bad9502183b7f226", "model": "gpt-5.1", "charge_usd": 0.66472, "status": "reserved"}
+{"id": "fe99a0c4234846578b1459b759297080", "model": "gpt-5.1", "charge_usd": 0.66466125, "status": "reserved"}
+{"id": "1f12143cd88e400394ac04f4acea9c12", "model": "gpt-5.1", "charge_usd": 0.664455, "status": "reserved"}
+{"id": "641163b4e91f419cb48a620a2e8c754b", "model": "gpt-5.1", "charge_usd": 0.66478375, "status": "reserved"}
+{"id": "f38af9d3a1464ecba06e28f90821224c", "model": "gpt-5.1", "charge_usd": 0.0048275, "status": "settled", "input_tokens": 1422, "output_tokens": 305}
+{"id": "28181af2db6641aebaf4002b858b4e93", "model": "gpt-5.1", "charge_usd": 0.008125, "status": "settled", "input_tokens": 1380, "output_tokens": 640}
+{"id": "0d16635eb75f4d8abb1466d445333cdd", "model": "gpt-5.1", "charge_usd": 0.00775625, "status": "settled", "input_tokens": 1405, "output_tokens": 600}
+{"id": "1f12143cd88e400394ac04f4acea9c12", "model": "gpt-5.1", "charge_usd": 0.009255, "status": "settled", "input_tokens": 1412, "output_tokens": 749}
+{"id": "fe99a0c4234846578b1459b759297080", "model": "gpt-5.1", "charge_usd": 0.014965, "status": "settled", "input_tokens": 1412, "output_tokens": 1320}
+{"id": "641163b4e91f419cb48a620a2e8c754b", "model": "gpt-5.1", "charge_usd": 0.01802375, "status": "settled", "input_tokens": 1499, "output_tokens": 1615}
+{"id": "be631f1243634d92b62aa9e8af805500", "model": "gpt-5.1", "charge_usd": 0.026675, "status": "settled", "input_tokens": 1436, "output_tokens": 2488}
+{"id": "a07dc689774c43348164fd2427cdff74", "model": "gpt-5.1", "charge_usd": 0.02641625, "status": "settled", "input_tokens": 1365, "output_tokens": 2471}
+{"id": "b02583246cc4418eaf3b34305bd1fa0b", "model": "gpt-5.1", "charge_usd": 0.037675, "status": "settled", "input_tokens": 1276, "output_tokens": 3608}
+{"id": "10082cbdb16d4aa1bad9502183b7f226", "model": "gpt-5.1", "charge_usd": 0.0542975, "status": "settled", "input_tokens": 1414, "output_tokens": 5253}

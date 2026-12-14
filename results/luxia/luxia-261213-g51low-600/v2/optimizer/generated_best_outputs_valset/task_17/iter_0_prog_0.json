@@ -1,0 +1,67 @@
+{
+    "index": 89,
+    "question": "A store wants to clear out 200 shirts and 100 pairs of pants from last season. They decide to introduce two promotional packages, A and B. Package A includes one shirt and two pairs of pants, priced at \u00a330. Package B includes three shirts and one pair of pants, priced at \u00a350. The store does not want to sell fewer than 20 A packages and 10 B packages. How many of each package do they need to sell to maximize the revenue from the promotion?\n\nTry to establish a model for this problem.",
+    "expected_answer": 3600,
+    "status": "format_error",
+    "correct": false,
+    "parsed_answer": null,
+    "output_text": "Let  \nx = number of Package A sold  \ny = number of Package B sold  \n\nRevenue to be maximized:  \nMaximize  \nR = 30x + 50y  \n\nSubject to stock constraints:\n\n- Shirts: each A uses 1, each B uses 3; at most 200 shirts:\n  x + 3y \u2264 200  \n\n- Pants: each A uses 2, each B uses 1; at most 100 pants:\n  2x + y \u2264 100  \n\nMinimum promotion requirements:\n\n- At least 20 A packages:  \n  x \u2265 20  \n\n- At least 10 B packages:  \n  y \u2265 10  \n\nAnd nonnegativity:\nx, y \u2265 0  \n\nSolve at the corner points of the feasible region:\n\n1) Intersection of shirt and pants constraints:  \n   x + 3y = 200  \n   2x + y = 100  \n   \u21d2 (x, y) = (20, 60), which satisfies x \u2265 20, y \u2265 10  \n   Revenue: 30\u00b720 + 50\u00b760 = 3600  \n\n2) Intersection of pants constraint with y = 10:  \n   2x + 10 = 100 \u21d2 x = 45  \n   Revenue: 30\u00b745 + 50\u00b710 = 1850  \n\n3) Minimums only (20,10):  \n   Revenue: 30\u00b720 + 50\u00b710 = 1100  \n\nThe maximum revenue is at (x, y) = (20, 60).\n\nSo the store should sell 20 of Package A and 60 of Package B.\n\nAnswer: 20 60",
+    "response": {
+        "id": "chatcmpl-EubfluviAIFmkrk2eWEUDapqgorQH",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Let  \nx = number of Package A sold  \ny = number of Package B sold  \n\nRevenue to be maximized:  \nMaximize  \nR = 30x + 50y  \n\nSubject to stock constraints:\n\n- Shirts: each A uses 1, each B uses 3; at most 200 shirts:\n  x + 3y \u2264 200  \n\n- Pants: each A uses 2, each B uses 1; at most 100 pants:\n  2x + y \u2264 100  \n\nMinimum promotion requirements:\n\n- At least 20 A packages:  \n  x \u2265 20  \n\n- At least 10 B packages:  \n  y \u2265 10  \n\nAnd nonnegativity:\nx, y \u2265 0  \n\nSolve at the corner points of the feasible region:\n\n1) Intersection of shirt and pants constraints:  \n   x + 3y = 200  \n   2x + y = 100  \n   \u21d2 (x, y) = (20, 60), which satisfies x \u2265 20, y \u2265 10  \n   Revenue: 30\u00b720 + 50\u00b760 = 3600  \n\n2) Intersection of pants constraint with y = 10:  \n   2x + 10 = 100 \u21d2 x = 45  \n   Revenue: 30\u00b745 + 50\u00b710 = 1850  \n\n3) Minimums only (20,10):  \n   Revenue: 30\u00b720 + 50\u00b710 = 1100  \n\nThe maximum revenue is at (x, y) = (20, 60).\n\nSo the store should sell 20 of Package A and 60 of Package B.\n\nAnswer: 20 60",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1797159889,
+        "model": "gpt-5.1-2025-11-13",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 1300,
+            "prompt_tokens": 175,
+            "total_tokens": 1475,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 943,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": null,
+                "cached_tokens": 0
+            }
+        }
+    },
+    "usage": {
+        "input_tokens": 175,
+        "output_tokens": 1300,
+        "total_tokens": 1475,
+        "input_tokens_details": {
+            "audio_tokens": 0,
+            "cache_write_tokens": null,
+            "cached_tokens": 0
+        },
+        "output_tokens_details": {
+            "reasoning_tokens": 943
+        }
+    },
+    "latency_seconds": 18.39437799800001,
+    "split": "val",
+    "difficulty": "Medium",
+    "stage": "seed_validation"
+}

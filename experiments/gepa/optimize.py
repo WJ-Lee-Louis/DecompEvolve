@@ -4,7 +4,7 @@ import json
 import random
 import sys
 from contextlib import ExitStack
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 from time import monotonic
 
@@ -123,7 +123,7 @@ def read_config(path, model=None):
     return config
 
 
-def optimize_prompt(run_dir, spec, train, val, checkpoint, deadline):
+def optimize_prompt(run_dir, spec, train, val, checkpoint, deadline, budget=None):
     from gepa import optimize
     from gepa.logging.logger import Logger
     from gepa.proposer.reflective_mutation.reflection_lm import ReflectionProposal, StatelessReflectionLM
@@ -136,6 +136,13 @@ def optimize_prompt(run_dir, spec, train, val, checkpoint, deadline):
         reflection_config = spec["reflection"]
         task_client = stack.enter_context(providers.create_client(config))
         reflection_client = stack.enter_context(providers.create_client(reflection_config))
+        if budget is not None:
+            from experiments.decompevolve_v2.budget import max_request_cost, wave_reserve
+
+            task_client.budget = reflection_client.budget = budget
+            task_cost = max_request_cost(config)
+            test_reserve = (len(spec["split_ids"]["test"]) * task_cost
+                            + wave_reserve(config, spec["parallelism"]))
         parallelism = spec["parallelism"]
         adapter_args = dict(client=task_client, config=config, run_dir=run_dir,
                             max_calls=spec["max_metric_calls"], parallelism=parallelism, checkpoint=checkpoint)
@@ -223,6 +230,10 @@ def optimize_prompt(run_dir, spec, train, val, checkpoint, deadline):
             nonlocal paused
             if reflection_error is not None or adapter.calls + iteration_budget > spec["max_metric_calls"]:
                 return True
+            if budget is not None and budget.limit is not None:
+                iteration_cost = iteration_budget * task_cost + max_request_cost(reflection_config)
+                if budget.charged + iteration_cost + test_reserve > budget.limit:
+                    return True
             paused = deadline is not None and monotonic() + iteration_time > deadline
             return paused
 
@@ -273,6 +284,7 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
     parser.add_argument("--max-metric-calls", type=int, default=DEFAULT_METRIC_CALLS, help="Train and validation rollout budget")
     parser.add_argument("--parallelism", type=int, default=DEFAULT_PARALLELISM, help="Concurrent requests within one batch")
     parser.add_argument("--run-dir")
+    parser.add_argument("--max-api-usd", type=float, help="Token allowance for a Luxia run including test")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--resume", action="store_true")
     if decompevolve:
@@ -284,7 +296,8 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
         reflection_model = args.reflection_model or (args.model if not args.reflection_config else None)
         reflection_config = read_config(args.reflection_config or args.config, reflection_model)
         reflection_config.setdefault("provider", "openai")
-        reflection_config.update(timeout_seconds=REFLECTION_TIMEOUT, max_output_tokens=REFLECTION_MAX_TOKENS)
+        if reflection_config["provider"] != "luxia":
+            reflection_config.update(timeout_seconds=REFLECTION_TIMEOUT, max_output_tokens=REFLECTION_MAX_TOKENS)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
     if config.get("dataset") != "industryor_optimind":
@@ -297,6 +310,11 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
     minimum_budget = 2 * len(val) + 2 * len(DIFFICULTIES)
     if args.max_metric_calls < minimum_budget:
         parser.error(f"Use at least {minimum_budget} metric calls for the seed validation and one full iteration")
+    if args.max_api_usd is not None:
+        if decompevolve or config["provider"] != "luxia" or reflection_config["provider"] != "luxia":
+            parser.error("--max-api-usd requires the Luxia GEPA configurations")
+        if not isfinite(args.max_api_usd) or args.max_api_usd <= 0:
+            parser.error("--max-api-usd must be positive and finite")
     method = {}
     if decompevolve:
         from experiments.decompevolve import curriculum, diagnosis
@@ -330,7 +348,8 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
             "max_synthetic_replacements": int(decompevolve and not args.diagnosis_only), "max_metric_calls": args.max_metric_calls,
             "parallelism": args.parallelism, "task_timeout_seconds": config["timeout_seconds"],
             "task_max_output_tokens": config["max_output_tokens"],
-            "reflection_timeout_seconds": REFLECTION_TIMEOUT, "reflection_max_output_tokens": REFLECTION_MAX_TOKENS,
+            "reflection_timeout_seconds": reflection_config["timeout_seconds"],
+            "reflection_max_output_tokens": reflection_config["max_output_tokens"],
             "final_test_calls": len(splits["test"]),
         }, indent=2))
         return 0
@@ -348,6 +367,8 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
         "code_sha256": {Path(module.__file__).name: digest(module.__file__) for module in (providers, evaluation)},
         "optimizer_sha256": digest(__file__),
     }
+    if args.max_api_usd is not None:
+        spec["max_api_usd"] = args.max_api_usd
     manifest = run_dir / "manifest.json"
     if args.resume:
         if json.loads(manifest.read_text(encoding="utf-8")) != spec:
@@ -356,10 +377,15 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
         run_dir.mkdir(parents=True, exist_ok=False)
         manifest.write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     load_environment()
+    budget = None
+    if config["provider"] == "luxia" and reflection_config["provider"] == "luxia":
+        from experiments.decompevolve_v2.budget import RunBudget
+
+        budget = RunBudget(run_dir, args.max_api_usd, checkpoint)
     best_prompt = run_dir / "best_prompt.txt"
     if not best_prompt.exists():
         try:
-            if optimize_prompt(run_dir, spec, train, val, checkpoint, deadline) == evaluate.PAUSED:
+            if optimize_prompt(run_dir, spec, train, val, checkpoint, deadline, budget) == evaluate.PAUSED:
                 return evaluate.PAUSED
         except (ValueError, RuntimeError) as exc:
             parser.error(str(exc))
@@ -367,9 +393,11 @@ def main(argv=None, checkpoint=None, deadline=None, decompevolve=False):
     test_dir = run_dir / "test"
     test_args = ["--config", args.config, "--model", config["model"], "--split", "test",
                  "--prompt-file", str(best_prompt), "--run-dir", str(test_dir)]
+    if config["provider"] == "luxia":
+        test_args.extend(["--parallelism", str(args.parallelism)])
     if test_dir.exists():
         test_args.append("--resume")
-    return evaluate.main(test_args, checkpoint=checkpoint, deadline=deadline)
+    return evaluate.main(test_args, checkpoint=checkpoint, deadline=deadline, budget=budget)
 
 
 if __name__ == "__main__":

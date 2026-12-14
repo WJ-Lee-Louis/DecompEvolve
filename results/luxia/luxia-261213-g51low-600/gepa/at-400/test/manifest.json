@@ -1,0 +1,165 @@
+{
+  "fingerprint": "ec7d6e119518d0c6599cc69a1a1976720730e3d7c3f53117051f09bb90071b45",
+  "config": {
+    "dataset": "industryor_optimind",
+    "provider": "luxia",
+    "model": "gpt-5.1",
+    "reasoning_effort": "low",
+    "max_output_tokens": 65536,
+    "timeout_seconds": 900,
+    "planning_input_tokens": 1000,
+    "planning_output_tokens": 4000,
+    "prompt_file": "/__modal/volumes/vo-bH6eTKRBcwEuCGiVrMHm6H/luxia-261213-g51low-400b/gepa/best_prompt.txt"
+  },
+  "split": "test",
+  "selected_ids": [
+    6,
+    7,
+    15,
+    17,
+    18,
+    20,
+    27,
+    28,
+    33,
+    36,
+    38,
+    40,
+    41,
+    47,
+    59,
+    61,
+    62,
+    64,
+    65,
+    66,
+    68,
+    69,
+    70,
+    74,
+    77,
+    78,
+    79,
+    87,
+    92,
+    99
+  ],
+  "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+  "split_manifest": {
+    "dataset": "data/industryor_optimind/datasets_IndustryOR_OptiMind_int.csv",
+    "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+    "difficulty": "data/industryor_optimind/difficulty.csv",
+    "difficulty_sha256": "ff73c24961e703268dc91dd223fe5d98c5515484eca9c6b34cd3a858a6d51153",
+    "seed": 42,
+    "counts": {
+      "train": 34,
+      "val": 20,
+      "test": 30
+    },
+    "difficulty_counts": {
+      "train": {
+        "Easy": 16,
+        "Medium": 14,
+        "Hard": 4
+      },
+      "val": {
+        "Easy": 9,
+        "Medium": 8,
+        "Hard": 3
+      },
+      "test": {
+        "Easy": 11,
+        "Medium": 15,
+        "Hard": 4
+      }
+    },
+    "excluded_items": [
+      {
+        "index": 39,
+        "reason": "The continuous optimum is 36288567.0369458..., while the upstream label is 36288567."
+      }
+    ],
+    "reassigned_item": {
+      "index": 77,
+      "from": "train",
+      "to": "test",
+      "selection": "Seeded random choice among Medium Train items in singleton groups."
+    },
+    "group_count": 75,
+    "grouping": "Repository lexical heuristic plus reviewed variants. Assign multi-item groups to the least filled eligible splits first, then shuffle singletons by difficulty.",
+    "protocol": "Within-benchmark prompt optimization. Train supplies feedback, validation ranks prompts, and test is held out.",
+    "reviewed_groups": [
+      {
+        "ids": [
+          9,
+          19
+        ],
+        "reason": "Toy production with two resources and linking constraints."
+      },
+      {
+        "ids": [
+          16,
+          49
+        ],
+        "reason": "Multi-month store purchase and sales with the same inventory limits."
+      },
+      {
+        "ids": [
+          18,
+          20
+        ],
+        "reason": "Furniture ordering with the same supplier dependency structure."
+      },
+      {
+        "ids": [
+          25,
+          50,
+          51,
+          82
+        ],
+        "reason": "Six cyclic demand periods and eight-hour shifts; 25 and 50 share the demand vector."
+      },
+      {
+        "ids": [
+          27,
+          40
+        ],
+        "reason": "Three-year investment variants with the same four investment options."
+      },
+      {
+        "ids": [
+          36,
+          47
+        ],
+        "reason": "Microcomputer production with the same capacity and profit table."
+      },
+      {
+        "ids": [
+          52,
+          72
+        ],
+        "reason": "Family trip selection with minimum group size and logical constraints."
+      }
+    ]
+  },
+  "request_template": {
+    "model": "gpt-5.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are given a word problem that describes an optimization model (LP/MILP/goal programming, sometimes with fixed charges and/or quantity-discount profits). Your job is to SOLVE it (not just formulate it) and return the single optimal objective value that the grader expects.\n\nCore deliverable\n- Compute the true optimum objective value (max profit / min cost / final-priority goal objective).\n- Final output: the LAST line must be exactly\n  Answer: <number>\n  where <number> is a single numeric value (no vector/plan, no extra text on that line, no commas).\n\nStep 1 \u2014 Extract model correctly (be extremely careful)\n1) Decision variables\n- Quantities produced/sold (usually x_i).\n- If there are fixed activation/setup/equipment costs that are incurred only when producing a product, introduce binary y_i (on/off).\n- If the problem implies piecewise/bulk discount brackets, introduce a bracket-selection binary.\n\n2) Integer vs continuous\n- If variables represent countable items (units/pieces/packs/motorcycles/batches), assume INTEGER unless the statement explicitly allows fractions.\n- If variables represent divisible flows (tons, gallons, pounds) they may be continuous; however if the problem defines production in \u201cunits of 100kg\u201d etc., treat those as discrete units unless clearly stated otherwise.\n\n3) Constraints (common pitfalls)\n- Look for SHARED resource constraints that couple products (do NOT assume products are independent).\n  Examples:\n  - \u201c22 production days total\u201d with daily quotas per product \u21d2 a shared time constraint:\n      x1/q1 + x2/q2 + ... \u2264 days\n    (where q_i is the daily production quota if all lines are devoted to product i).\n  - Shared labor/material/machine-hours \u21d2 \u03a3 a_ij x_i \u2264 capacity_j.\n- Demand caps: x_i \u2264 demand_i.\n- Minimum batch sizes with fixed charges:\n    x_i = 0 OR x_i \u2265 L_i\n  modeled as:\n    L_i y_i \u2264 x_i \u2264 U_i y_i,  y_i \u2208 {0,1}\n  where U_i is a valid upper bound (often demand_i or capacity-based).\n\n4) Objective (interpretation rules)\n- Profit = revenue \u2212 variable costs \u2212 fixed/activation costs (when applicable).\n- \u201cFixed cost for equipment/line/product\u201d is NOT automatically paid for all products; default interpretation:\n  - cost is incurred only if that equipment/line is used (i.e., if x_i > 0), unless the text explicitly says the fixed costs are unavoidable regardless of production.\n  - Therefore, model with y_i and subtract F_i y_i (fixed-charge MILP).\n- If the statement says \u201cmaximize revenue\u201d but also gives variable costs and activation costs, the grader often intends \u201cmaximize net profit\u201d (revenue \u2212 costs). Use the wording + context; if costs are provided, they usually matter.\n\nStep 2 \u2014 Solve the model (must reach the true optimum)\nUse a method appropriate to the size:\n- Small LP: enumerate corner points/intersections.\n- MILP with a few binaries (fixed charges, bracket choices): enumerate binary combinations/brackets, solve resulting LP per case, take the best feasible.\n- If integer quantities are required and small enough, enumerate feasible integer ranges; otherwise use bounding/logic systematically.\n\nStep 3 \u2014 Domain-specific cases you MUST handle\n\nA) Fixed activation/setup/equipment costs (fixed-charge)\n- If producing product i triggers a fixed cost F_i, use y_i:\n    x_i \u2264 U_i y_i\n    x_i \u2265 L_i y_i   (if a minimum batch L_i exists; otherwise 0 \u2264 x_i)\n- Objective includes \u2212F_i y_i.\n- Do NOT subtract all fixed costs unconditionally unless the problem explicitly states they are always incurred.\n\nB) Shared \u201cdays\u201d/time with per-product daily quotas\n- If each product has a daily quota q_i and total available days is D, and production can be split across products, impose:\n    \u03a3 (x_i / q_i) \u2264 D\nThis is the key coupling constraint; without it you will overproduce.\n\nC) Quantity discounts / stepwise per-unit profit tables (bulk discount)\n- If profit/price per unit depends on total quantity falling in a bracket, interpret as BULK (all units get the selected bracket rate).\n- Solve by selecting exactly one bracket via binary variables (or enumerate brackets if small):\n    lower_k y_k \u2264 x \u2264 upper_k y_k,  \u03a3 y_k = 1\n    revenue = rate_k * x in the chosen bracket.\n\nD) Goal programming (preemptive / lexicographic)\n- Optimize priorities in order:\n  1) Optimize p1 (e.g., minimize underachievement).\n  2) Subject to optimal p1, optimize p2, etc.\n- \u201cNo overtime allowed\u201d \u21d2 enforce usage \u2264 capacity (or set overuse deviation to 0).\n- If a later priority is \u201cminimize weighted idle time\u201d:\n    idle_j = capacity_j \u2212 usage_j \u2265 0\n    minimize \u03a3 cost_j * idle_j\n- The reported number must be the optimal value of the FINAL optimized priority objective, after satisfying higher priorities.\n\nStep 4 \u2014 Output formatting\n- You may show brief calculations, but the final line must be only:\n  Answer: <number>\n- Use plain numeric form (e.g., 24000, 77500, 270290, 1234.56). No commas, no units, no extra words.\nWrite exactly 'Answer: <signed value>' on the final nonempty line, without commas, units, or Markdown.\nDo not round or truncate a noninteger optimum to fit this format. If you cannot justify an integer optimum, state that instead."
+      },
+      {
+        "role": "user",
+        "content": "<QUESTION>"
+      }
+    ],
+    "max_completion_tokens": 65536,
+    "stream": false,
+    "reasoning_effort": "low"
+  },
+  "evaluator_sha256": "4da8a0799462a4f90977723f5b2c2337e842d934344e6eeaba7ae73edebe32e3",
+  "sdk_max_retries": 0,
+  "provider_sha256": "b604eb41de8195f7a01b0d8e2f9360a086d9cf0cc93dcf89a046a4badcf4202e",
+  "parallelism": 10
+}

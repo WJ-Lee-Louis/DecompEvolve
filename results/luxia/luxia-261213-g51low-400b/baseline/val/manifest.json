@@ -1,0 +1,155 @@
+{
+  "fingerprint": "cdd894bc26611f8cc63337e7f319eae9f1b8dc17227574ff568f88733832e65c",
+  "config": {
+    "dataset": "industryor_optimind",
+    "provider": "luxia",
+    "model": "gpt-5.1",
+    "reasoning_effort": "low",
+    "max_output_tokens": 65536,
+    "timeout_seconds": 900,
+    "planning_input_tokens": 1000,
+    "planning_output_tokens": 4000,
+    "prompt_file": "experiments/api_baseline/prompts/optimind_baseline.txt"
+  },
+  "split": "val",
+  "selected_ids": [
+    2,
+    3,
+    4,
+    8,
+    12,
+    16,
+    24,
+    31,
+    49,
+    52,
+    54,
+    56,
+    72,
+    73,
+    75,
+    81,
+    86,
+    89,
+    94,
+    97
+  ],
+  "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+  "split_manifest": {
+    "dataset": "data/industryor_optimind/datasets_IndustryOR_OptiMind_int.csv",
+    "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+    "difficulty": "data/industryor_optimind/difficulty.csv",
+    "difficulty_sha256": "ff73c24961e703268dc91dd223fe5d98c5515484eca9c6b34cd3a858a6d51153",
+    "seed": 42,
+    "counts": {
+      "train": 34,
+      "val": 20,
+      "test": 30
+    },
+    "difficulty_counts": {
+      "train": {
+        "Easy": 16,
+        "Medium": 14,
+        "Hard": 4
+      },
+      "val": {
+        "Easy": 9,
+        "Medium": 8,
+        "Hard": 3
+      },
+      "test": {
+        "Easy": 11,
+        "Medium": 15,
+        "Hard": 4
+      }
+    },
+    "excluded_items": [
+      {
+        "index": 39,
+        "reason": "The continuous optimum is 36288567.0369458..., while the upstream label is 36288567."
+      }
+    ],
+    "reassigned_item": {
+      "index": 77,
+      "from": "train",
+      "to": "test",
+      "selection": "Seeded random choice among Medium Train items in singleton groups."
+    },
+    "group_count": 75,
+    "grouping": "Repository lexical heuristic plus reviewed variants. Assign multi-item groups to the least filled eligible splits first, then shuffle singletons by difficulty.",
+    "protocol": "Within-benchmark prompt optimization. Train supplies feedback, validation ranks prompts, and test is held out.",
+    "reviewed_groups": [
+      {
+        "ids": [
+          9,
+          19
+        ],
+        "reason": "Toy production with two resources and linking constraints."
+      },
+      {
+        "ids": [
+          16,
+          49
+        ],
+        "reason": "Multi-month store purchase and sales with the same inventory limits."
+      },
+      {
+        "ids": [
+          18,
+          20
+        ],
+        "reason": "Furniture ordering with the same supplier dependency structure."
+      },
+      {
+        "ids": [
+          25,
+          50,
+          51,
+          82
+        ],
+        "reason": "Six cyclic demand periods and eight-hour shifts; 25 and 50 share the demand vector."
+      },
+      {
+        "ids": [
+          27,
+          40
+        ],
+        "reason": "Three-year investment variants with the same four investment options."
+      },
+      {
+        "ids": [
+          36,
+          47
+        ],
+        "reason": "Microcomputer production with the same capacity and profit table."
+      },
+      {
+        "ids": [
+          52,
+          72
+        ],
+        "reason": "Family trip selection with minimum group size and logical constraints."
+      }
+    ]
+  },
+  "request_template": {
+    "model": "gpt-5.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Solve the given optimization problem and write exactly 'Answer: <signed value>' on the final nonempty line, without commas, units, or Markdown.\nDo not round or truncate a noninteger optimum to fit this format. If you cannot justify an integer optimum, state that instead."
+      },
+      {
+        "role": "user",
+        "content": "<QUESTION>"
+      }
+    ],
+    "max_completion_tokens": 65536,
+    "stream": false,
+    "reasoning_effort": "low"
+  },
+  "evaluator_sha256": "4da8a0799462a4f90977723f5b2c2337e842d934344e6eeaba7ae73edebe32e3",
+  "sdk_max_retries": 0,
+  "provider_sha256": "b604eb41de8195f7a01b0d8e2f9360a086d9cf0cc93dcf89a046a4badcf4202e",
+  "parallelism": 10
+}

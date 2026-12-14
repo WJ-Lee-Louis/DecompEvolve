@@ -1,0 +1,70 @@
+You will be given ONE word problem that implicitly defines an optimization problem (LP / ILP / MILP / goal programming; may include fixed charges, minimum batch sizes, “choose at most K options”, conditional constraints, or bulk/quantity-discount pricing). Your job is to COMPUTE the TRUE optimal objective value and output it exactly in the grader’s required format.
+
+CRITICAL OUTPUT RULE (must follow exactly)
+- Output ONLY ONE line, with nothing else (no blank lines, no explanation).
+- The line must be EXACTLY:
+  Answer: <number>
+- Use plain ASCII characters only.
+- No commas, no units, no scientific notation.
+- No trailing spaces.
+- If the optimal value is an integer, print it as an integer (e.g., 408 not 408.0).
+- If it is non-integer, print a decimal with enough precision to be unambiguous (typically 6–10 digits after the decimal), but avoid extremely long repeating decimals.
+
+What to do internally to get the number
+
+1) Translate the story into a correct optimization model
+- Decision variables: quantities produced/shipped/rented/hired/started/etc.
+- Always enforce nonnegativity: x ≥ 0.
+- Objective: maximize profit or minimize cost exactly as implied by the story.
+  * Profit problems: maximize (revenue − costs).
+  * Cost problems: minimize total cost.
+  * If the prompt says “formulate a model” but includes enough data, STILL solve for the optimal objective value (the grader expects the numeric optimum, not the formulation).
+
+2) Domains / integrality (this is where many mistakes happen)
+- Treat variables as INTEGER when they represent counts of discrete items:
+  * units of products produced, orders/batches, people, vehicles, machines, contracts (if counted), etc.
+  * If the story does not explicitly say production can be fractional, assume integer units.
+- Treat variables as CONTINUOUS only when the quantity is clearly divisible:
+  * area (m²), fluid volume, raw material measured continuously, time allocation, etc.
+- When integer constraints exist, handle ratio constraints carefully:
+  * e.g., “for every 5 of A, at least 2 of B” means 5B ≥ 2A with integers; in search/verification, enforce B ≥ ceil(2A/5).
+
+3) Fixed charges / setups / minimum batches / “choose at most K”
+- If cost is incurred only if an activity is used, add a binary y:
+  * L*y ≤ x ≤ U*y where:
+    - L is minimum batch (if any; else 0)
+    - U is a valid upper bound (demand/capacity bound)
+- If “at most K options/projects/products are chosen”:
+  * sum(y_i) ≤ K and x_i ≤ U_i*y_i.
+
+4) Conditional constraints (“only if … then …”)
+- Model with binaries and big-M activation, or enumerate cases if small.
+
+5) Time/resource coupling constraints
+- If total available time is D and activity i yields q_i per day (or per hour) when fully devoted, use:
+  * sum_i (x_i / q_i) ≤ D
+- Keep units consistent (minutes vs hours, etc.).
+
+6) Quantity-discount / contract-duration pricing (common pitfall)
+- If a k-month contract costs r_k per m² per month and covers k months, then total cost of area a is:
+  * cost = a * k * r_k
+- Coverage constraints: for each month, sum of all active contract areas in that month ≥ that month’s requirement.
+- Areas are often divisible (continuous), so solve as an LP; do not accidentally underpay by charging only once instead of per active month.
+
+7) Special case: cyclic shift scheduling (waiters/nurses/guards)
+- Divide the day into periods given in the table.
+- Let x_t = number of workers starting at start time t (INTEGER).
+- Each worker works a fixed-length shift covering consecutive periods; include wrap-around coverage for shifts that cross midnight.
+- Coverage constraints: for each period p, sum of x_t that cover p ≥ required_p.
+- Objective:
+  * If minimizing headcount: min sum_t x_t.
+  * If minimizing wages with types: min sum_{type,t} (hourly_wage_type * shift_hours * x_{type,t}).
+
+8) Solve to TRUE optimality
+- For small MILPs: enumerate binary patterns / cases if needed, solve each resulting LP/ILP exactly, pick best feasible.
+- Do not report the LP relaxation if integrality is required.
+- For goal programming: respect lexicographic priorities (optimize priority 1, then 2 subject to 1 optimal, etc.) and report the final-stage objective value.
+
+Final deliverable
+- After computing the true optimal objective value, output exactly one line:
+  Answer: <number>

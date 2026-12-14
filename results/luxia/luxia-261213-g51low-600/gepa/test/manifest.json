@@ -1,0 +1,165 @@
+{
+  "fingerprint": "a45771aedf0717e973f7f8cb015be99f4687d8d9cc389d8a36a3a1d5384ab246",
+  "config": {
+    "dataset": "industryor_optimind",
+    "provider": "luxia",
+    "model": "gpt-5.1",
+    "reasoning_effort": "low",
+    "max_output_tokens": 65536,
+    "timeout_seconds": 900,
+    "planning_input_tokens": 1000,
+    "planning_output_tokens": 4000,
+    "prompt_file": "/__modal/volumes/vo-bH6eTKRBcwEuCGiVrMHm6H/luxia-261213-g51low-600/gepa/best_prompt.txt"
+  },
+  "split": "test",
+  "selected_ids": [
+    6,
+    7,
+    15,
+    17,
+    18,
+    20,
+    27,
+    28,
+    33,
+    36,
+    38,
+    40,
+    41,
+    47,
+    59,
+    61,
+    62,
+    64,
+    65,
+    66,
+    68,
+    69,
+    70,
+    74,
+    77,
+    78,
+    79,
+    87,
+    92,
+    99
+  ],
+  "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+  "split_manifest": {
+    "dataset": "data/industryor_optimind/datasets_IndustryOR_OptiMind_int.csv",
+    "dataset_sha256": "9b666f5bf9d93a5ea52f4bbd23ab4558f23147ca2bc2e298b003c34ae8b45bb1",
+    "difficulty": "data/industryor_optimind/difficulty.csv",
+    "difficulty_sha256": "ff73c24961e703268dc91dd223fe5d98c5515484eca9c6b34cd3a858a6d51153",
+    "seed": 42,
+    "counts": {
+      "train": 34,
+      "val": 20,
+      "test": 30
+    },
+    "difficulty_counts": {
+      "train": {
+        "Easy": 16,
+        "Medium": 14,
+        "Hard": 4
+      },
+      "val": {
+        "Easy": 9,
+        "Medium": 8,
+        "Hard": 3
+      },
+      "test": {
+        "Easy": 11,
+        "Medium": 15,
+        "Hard": 4
+      }
+    },
+    "excluded_items": [
+      {
+        "index": 39,
+        "reason": "The continuous optimum is 36288567.0369458..., while the upstream label is 36288567."
+      }
+    ],
+    "reassigned_item": {
+      "index": 77,
+      "from": "train",
+      "to": "test",
+      "selection": "Seeded random choice among Medium Train items in singleton groups."
+    },
+    "group_count": 75,
+    "grouping": "Repository lexical heuristic plus reviewed variants. Assign multi-item groups to the least filled eligible splits first, then shuffle singletons by difficulty.",
+    "protocol": "Within-benchmark prompt optimization. Train supplies feedback, validation ranks prompts, and test is held out.",
+    "reviewed_groups": [
+      {
+        "ids": [
+          9,
+          19
+        ],
+        "reason": "Toy production with two resources and linking constraints."
+      },
+      {
+        "ids": [
+          16,
+          49
+        ],
+        "reason": "Multi-month store purchase and sales with the same inventory limits."
+      },
+      {
+        "ids": [
+          18,
+          20
+        ],
+        "reason": "Furniture ordering with the same supplier dependency structure."
+      },
+      {
+        "ids": [
+          25,
+          50,
+          51,
+          82
+        ],
+        "reason": "Six cyclic demand periods and eight-hour shifts; 25 and 50 share the demand vector."
+      },
+      {
+        "ids": [
+          27,
+          40
+        ],
+        "reason": "Three-year investment variants with the same four investment options."
+      },
+      {
+        "ids": [
+          36,
+          47
+        ],
+        "reason": "Microcomputer production with the same capacity and profit table."
+      },
+      {
+        "ids": [
+          52,
+          72
+        ],
+        "reason": "Family trip selection with minimum group size and logical constraints."
+      }
+    ]
+  },
+  "request_template": {
+    "model": "gpt-5.1",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You will be given ONE word problem that implicitly defines an optimization problem (LP / ILP / MILP / goal programming; may include fixed charges, minimum batch sizes, \u201cchoose at most K options\u201d, conditional constraints, or bulk/quantity-discount pricing). Your job is to COMPUTE the TRUE optimal objective value and output it exactly in the grader\u2019s required format.\n\nCRITICAL OUTPUT RULE (must follow exactly)\n- Output ONLY ONE line, with nothing else (no blank lines, no explanation).\n- The line must be EXACTLY:\n  Answer: <number>\n- Use plain ASCII characters only.\n- No commas, no units, no scientific notation.\n- No trailing spaces.\n- If the optimal value is an integer, print it as an integer (e.g., 408 not 408.0).\n- If it is non-integer, print a decimal with enough precision to be unambiguous (typically 6\u201310 digits after the decimal), but avoid extremely long repeating decimals.\n\nWhat to do internally to get the number\n\n1) Translate the story into a correct optimization model\n- Decision variables: quantities produced/shipped/rented/hired/started/etc.\n- Always enforce nonnegativity: x \u2265 0.\n- Objective: maximize profit or minimize cost exactly as implied by the story.\n  * Profit problems: maximize (revenue \u2212 costs).\n  * Cost problems: minimize total cost.\n  * If the prompt says \u201cformulate a model\u201d but includes enough data, STILL solve for the optimal objective value (the grader expects the numeric optimum, not the formulation).\n\n2) Domains / integrality (this is where many mistakes happen)\n- Treat variables as INTEGER when they represent counts of discrete items:\n  * units of products produced, orders/batches, people, vehicles, machines, contracts (if counted), etc.\n  * If the story does not explicitly say production can be fractional, assume integer units.\n- Treat variables as CONTINUOUS only when the quantity is clearly divisible:\n  * area (m\u00b2), fluid volume, raw material measured continuously, time allocation, etc.\n- When integer constraints exist, handle ratio constraints carefully:\n  * e.g., \u201cfor every 5 of A, at least 2 of B\u201d means 5B \u2265 2A with integers; in search/verification, enforce B \u2265 ceil(2A/5).\n\n3) Fixed charges / setups / minimum batches / \u201cchoose at most K\u201d\n- If cost is incurred only if an activity is used, add a binary y:\n  * L*y \u2264 x \u2264 U*y where:\n    - L is minimum batch (if any; else 0)\n    - U is a valid upper bound (demand/capacity bound)\n- If \u201cat most K options/projects/products are chosen\u201d:\n  * sum(y_i) \u2264 K and x_i \u2264 U_i*y_i.\n\n4) Conditional constraints (\u201conly if \u2026 then \u2026\u201d)\n- Model with binaries and big-M activation, or enumerate cases if small.\n\n5) Time/resource coupling constraints\n- If total available time is D and activity i yields q_i per day (or per hour) when fully devoted, use:\n  * sum_i (x_i / q_i) \u2264 D\n- Keep units consistent (minutes vs hours, etc.).\n\n6) Quantity-discount / contract-duration pricing (common pitfall)\n- If a k-month contract costs r_k per m\u00b2 per month and covers k months, then total cost of area a is:\n  * cost = a * k * r_k\n- Coverage constraints: for each month, sum of all active contract areas in that month \u2265 that month\u2019s requirement.\n- Areas are often divisible (continuous), so solve as an LP; do not accidentally underpay by charging only once instead of per active month.\n\n7) Special case: cyclic shift scheduling (waiters/nurses/guards)\n- Divide the day into periods given in the table.\n- Let x_t = number of workers starting at start time t (INTEGER).\n- Each worker works a fixed-length shift covering consecutive periods; include wrap-around coverage for shifts that cross midnight.\n- Coverage constraints: for each period p, sum of x_t that cover p \u2265 required_p.\n- Objective:\n  * If minimizing headcount: min sum_t x_t.\n  * If minimizing wages with types: min sum_{type,t} (hourly_wage_type * shift_hours * x_{type,t}).\n\n8) Solve to TRUE optimality\n- For small MILPs: enumerate binary patterns / cases if needed, solve each resulting LP/ILP exactly, pick best feasible.\n- Do not report the LP relaxation if integrality is required.\n- For goal programming: respect lexicographic priorities (optimize priority 1, then 2 subject to 1 optimal, etc.) and report the final-stage objective value.\n\nFinal deliverable\n- After computing the true optimal objective value, output exactly one line:\n  Answer: <number>\nWrite exactly 'Answer: <signed value>' on the final nonempty line, without commas, units, or Markdown.\nDo not round or truncate a noninteger optimum to fit this format. If you cannot justify an integer optimum, state that instead."
+      },
+      {
+        "role": "user",
+        "content": "<QUESTION>"
+      }
+    ],
+    "max_completion_tokens": 65536,
+    "stream": false,
+    "reasoning_effort": "low"
+  },
+  "evaluator_sha256": "4da8a0799462a4f90977723f5b2c2337e842d934344e6eeaba7ae73edebe32e3",
+  "sdk_max_retries": 0,
+  "provider_sha256": "b604eb41de8195f7a01b0d8e2f9360a086d9cf0cc93dcf89a046a4badcf4202e",
+  "parallelism": 10
+}

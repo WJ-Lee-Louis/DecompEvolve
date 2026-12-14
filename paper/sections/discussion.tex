@@ -1,4 +1,28 @@
 \section{Discussion}\label{sec:discussion}
 
-% Sources: reports/WJ/261127_합성문항_품질검토.md, reports/WJ/261128_DecompEvolve_조정필요성분석.html
-\todo{Synthetic item quality, failure cases, limitations.}
+% Sources: results/luxia/luxia-261213-g51low-400b/ (see sections/results.tex), sections/results.tex
+
+\paragraph{The first gain is commitment, not modeling.}
+The output contract allows the solver to state that no integer optimum can be justified, and with low reasoning effort the seed instruction used this option on about a third of the validation problems and on seven of its ten failed test problems.
+Both searches removed most abstentions in their first accepted child, and abstentions account for most of each method's gain over the seed on the test set.
+In \method{} this first step did not need a diagnosis: an abstention has no wrong number to analyze, the program labels it without a model call, and the mutation still produced the decisive rule (``always produce a final numeric result'').
+For this solver and contract, the part of the improvement that is specific to \method{} comes after this step, in the second and third generations and in the smaller number of test regressions.
+
+\paragraph{Conditional checks versus problem-type catalogs.}
+The two methods produced instructions of different form.
+\method{}'s mutation prompt asks for the smallest conditional edit and forbids conventions inferred from minibatch frequency, and every check in its final instruction states when it applies.
+\gepa{}'s default reflection prompt has no such constraint, and its instructions accumulated sections for the problem types it had failed on, together with statements about what the grader expects.
+On the test set, the catalog instruction lost three problems that the five-word seed solved, and the conditional instruction lost one.
+A single run cannot establish that the form of the instruction causes this difference, but the pattern is consistent with the motivation of \S\ref{sec:method:reflection}: rules written for one training problem can misfire on problems that resemble it only on the surface.
+
+\paragraph{Evolved instructions can hide the evidence that diagnosis needs.}
+\#10 restricted the output to the answer line, and its descendants inherited the restriction.
+Because the gateway hides reasoning tokens, failures under these instructions contain no visible work, and the program can only label them \emph{unknown}.
+Over the run, 19 of 27 failures reached diagnosis without evidence.
+The mutation then worked from the problem text alone; in the case of \#11 it still produced checks that matched the failed problems, but without a grounded diagnosis there is no quoted discrepancy to keep such checks honest.
+A harness could prevent this loop by fixing a short, required work section in the output contract, which the mutation cannot remove, or by passing a summary of the hidden reasoning to diagnosis.
+
+\paragraph{Budget allocation.}
+With the rollout budget fixed, a method whose proposals pass the minibatch test more often spends more of the budget on validation.
+\method{} accepted 12 of 18 proposals and used 260 of 380 counted rollouts on $\Dval$, so it ran 23 iterations against 42 for \gepa{}.
+Under a larger budget, or with a cheaper screen before full validation, the higher acceptance rate would translate into more generations rather than fewer iterations.

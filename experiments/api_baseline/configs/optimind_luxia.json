@@ -1,0 +1,11 @@
+{
+  "dataset": "industryor_optimind",
+  "provider": "luxia",
+  "model": "gpt-5.1",
+  "reasoning_effort": "low",
+  "max_output_tokens": 65536,
+  "timeout_seconds": 900,
+  "planning_input_tokens": 1000,
+  "planning_output_tokens": 4000,
+  "prompt_file": "experiments/api_baseline/prompts/optimind_baseline.txt"
+}

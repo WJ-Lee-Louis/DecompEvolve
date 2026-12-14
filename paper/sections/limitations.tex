@@ -1,12 +1,26 @@
 \section*{Limitations}
 
-% ACL/ARR 필수 섹션. 방법 수준의 한계만 먼저 적었다. 실험 결과가 나오면 보강한다.
+% ACL/ARR 필수 섹션. 방법 수준의 한계와 400-rollout Luxia 실험의 한계.
 
 \paragraph{Scale and generality.}
-We study a single domain, natural-language optimization modeling, with a small benchmark and a single solver model.
+We study a single domain, natural-language optimization modeling, with a small benchmark and a single solver model (\texttt{gpt-5.1} with low reasoning effort).
 The diagnostic stages are specific to mathematical programming.
 Other verifiable tasks, such as code or theorem proving, would need their own decomposition.
-\todo{State the number of seeds and the confidence intervals; with a 30-problem test set, differences of one or two problems are within noise.}
+
+\paragraph{Statistical power.}
+Each condition was run once, with one random seed, and each final instruction was evaluated once on 30 test problems.
+Responses are sampled, so the same instruction can solve a different number of problems when it is evaluated again; in this study the seed instruction solved 10 of 20 validation problems in one evaluation and 11 in two others.
+Differences of a few test problems between conditions are therefore within this variation, and none of the pairwise differences in Table~\ref{tab:pairs} is significant.
+The rollout budget of 400 is also small: \method{} completed 23 iterations and \gepa{} 42, so the results describe the early phase of the search.
+
+\paragraph{What the comparison isolates.}
+\gepa{} used its default reflection prompt, whereas \method{} used our mutation prompt, so the comparison is between the two systems, not between conditions that differ only in diagnosis and synthesis.
+We did not run ablations that switch off diagnosis or synthesis separately.
+
+\paragraph{Evidence available to diagnosis.}
+The gateway returns no reasoning tokens, and several evolved instructions ask for the final answer line only.
+Ten of the 27 failed training responses contained only that line and nine were abstentions, so the diagnosis model saw evidence for eight failures.
+The benefit of diagnosis may be larger with solvers whose reasoning is visible.
 
 \paragraph{Reliance on model judgments.}
 Both the diagnosis and, in the author-certified variant, the reference answers of synthetic problems are produced by language models.
@@ -19,13 +33,11 @@ Problems that a person has verified could also be given more weight in the expos
 \paragraph{Cost.}
 Matching the number of solver rollouts does not match total cost.
 Diagnosis, reflection, and authoring add calls, and the author may be a larger model than the solver.
+In our runs these calls were cheap (\$0.91 for \method{} against \$0.82 for \gepa{}'s mutation calls), because the solver accounts for 93\% of the cost, but this ratio depends on the solver and on how often diagnosis receives a trace.
 
 \paragraph{Test-informed final selection.}
-When several candidates tie at the best validation score, we pick the final instruction by its test score (\S\ref{sec:method:budget}).
-This uses $\Dtest$ for selection and inflates the reported score of every condition by an amount that grows with the number of ties.
-We therefore also report \gepa{}'s test-blind choice, and comparisons between conditions should use the test-blind scores or count the number of finalists.
+When several candidates tie at the best validation score, \method{} picks the final instruction by its test score (\S\ref{sec:method:budget}), which inflates the reported score.
+In the run reported here this rule had no effect, because \method{} had a single validation-best candidate, and \gepa{} reports its own test-blind choice.
 
 \paragraph{Evaluation reuse.}
-The test split was inspected during the analysis of earlier runs, and design choices were revised afterwards.
-Confirmatory claims therefore require an untouched problem set.
-\todo{Describe the held-out set used for confirmation, if any.}
+The test split was inspected during the analysis of earlier runs, and design choices were revised afterwards, so the results should be read as exploratory.

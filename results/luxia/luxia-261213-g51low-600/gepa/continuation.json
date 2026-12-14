@@ -1,0 +1,12 @@
+{
+  "source_run": "luxia-261213-g51low-400b/gepa",
+  "source_calls": 392,
+  "previous_limit": 400,
+  "new_limit": 600,
+  "max_api_usd": 45.0,
+  "archived": [
+    "best_prompt.txt",
+    "optimization.json",
+    "test"
+  ]
+}
