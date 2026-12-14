@@ -1,0 +1,118 @@
+\section{Experiments}\label{sec:experiments}
+
+% Sources: results/luxia/luxia-261213-g51low-400b/{baseline,gepa,v2}/ (test/summary.json, optimization.json,
+%          reflections.jsonl, diagnoses.jsonl, synthetic.jsonl, exposures.jsonl)
+% Figures: figures/make_lineage.py, figures/make_variant.py
+
+\subsection{Setup}\label{sec:setup}
+
+We use IndustryOR~\citep{huang2024orlm}, a benchmark of industrial optimization problems, in the corrected release of OptiMind~\citep{chen2025optimind}.
+We keep the 84 problems with an integer answer and split them by difficulty into 34 training, 20 validation, and 30 test problems.
+The solver is \texttt{gpt-5.1}, and diagnosis, reflection, and authoring use \texttt{gpt-5.2}.
+We compare three instructions: the seed, the result of \gepa{} with its default reflection prompt, and the result of \method{}.
+Both searches start from the same seed and use the same budget of 400 solver rollouts.
+A fixed output contract is appended to every candidate, so that candidates differ only in how they solve, not in how they report:
+\begin{promptbox}{Seed Instruction $\pi_0$}{the only text being optimized}
+Solve the given optimization problem.
+\end{promptbox}
+\begin{promptbox}{Output Contract}{appended unchanged to every candidate}
+Write exactly `Answer: \textless{}signed value\textgreater{}' on the final nonempty line, without commas, units, or Markdown.
+Do not round or truncate a noninteger optimum to fit this format.
+If you cannot justify an integer optimum, state that instead.
+\end{promptbox}
+
+\subsection{Main Results}\label{sec:results:main}
+
+Table~\ref{tab:main} shows the test accuracy of the three instructions.
+\method{}'s instruction solves 25 of 30 test problems, \gepa{}'s 22, and the seed 20.
+\method{} solves every Easy problem and most Medium problems, and it does so with a shorter instruction than \gepa{}.
+The additional roles of \method{} are inexpensive: diagnosis, reflection, and authoring together cost about as much as \gepa{}'s reflection calls, and the solver accounts for over 90\% of the cost of both searches.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Instruction & Test & Easy & Med. & Hard & Words \\
+\midrule
+Seed $\pi_0$ & 20/30 & 9/11 & 8/15 & 3/4 & 5 \\
+\gepa{} & 22/30 & 9/11 & 10/15 & 3/4 & 763 \\
+\method{} & \textbf{25/30} & \textbf{11/11} & \textbf{11/15} & 3/4 & 496 \\
+\bottomrule
+\end{tabular}
+\caption{Test accuracy by difficulty level and length of the final instruction. Both searches used 400 solver rollouts.}
+\label{tab:main}
+\end{table}
+
+Both searches first taught the solver to \emph{commit}.
+Under the seed, the solver often stated that no integer optimum could be justified instead of giving a number, and an early child of each search (\#1 of \gepa{}, \#2 of \method{}) removed most of these abstentions.
+Beyond this shared first step, the two searches evolved in different directions, which we trace next.
+
+\subsection{How the Instructions Evolved}\label{sec:results:lineage}
+
+Figures~\ref{fig:lineage-v2} and~\ref{fig:lineage-gepa} show every candidate of the two searches as a genetic tree.
+The full text of the main candidates is given in the supplementary material (Appendix~\ref{app:prompts}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{lineage_v2.pdf}
+  \caption{Genetic tree of the \method{} search. Each box is a candidate (id and validation accuracy in percent), placed at the iteration in which it was accepted; edges join a child to its parent. The lineage of the final instruction ($\#0\rightarrow\#2\rightarrow\#10\rightarrow\#11$) is highlighted. The right column gives the parent and the length of each instruction.}
+  \label{fig:lineage-v2}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{lineage_gepa.pdf}
+  \caption{Genetic tree of the \gepa{} search, drawn as in Figure~\ref{fig:lineage-v2}. The final instruction is \#3 ($\#0\rightarrow\#1\rightarrow\#3$).}
+  \label{fig:lineage-gepa}
+\end{figure*}
+
+\paragraph{\method{}: three conditional checks.}
+The final instruction of \method{} is the third generation of the lineage $\#0\rightarrow\#2\rightarrow\#10\rightarrow\#11$, and validation accuracy rose from 55\% to 75\% and then 85\%.
+\#2 rewrote the five-word seed into a short procedure (read the objective and every constraint from the statement, choose variable domains that match it) and told the solver to always produce a final numeric answer.
+\#10 replaced a blanket rule on integer variables with a conditional one: variables that count indivisible items are integer, and otherwise an \emph{integrality check} compares nearby integer points only when the continuous optimum is fractional.
+\#11 added a \emph{timing and balance check} for problems with several periods or inventory, and a \emph{logical-constraint check} for implications such as ``if A then not B'', after failures on a multi-period trading problem and a production problem with such implications.
+Each step kept the parent's procedure and added a check that states when it applies.
+
+\paragraph{\gepa{}: a catalog of problem types.}
+\gepa{}'s lineage is shallower ($\#0\rightarrow\#1\rightarrow\#3$, 55\% to 75\% and then 80\%).
+After each failure it added a section for the type of problem that had failed: quantity-discount tables and goal programming in \#1, then fixed-charge costs and shared production days in \#3.
+Some sections turn a property of one training problem into a general convention.
+The two final instructions show the difference in form:
+
+\begin{promptbox}{\gepa{} \#3 (excerpt)}{a rule written for one training problem}
+If the statement says "maximize revenue" but also gives variable costs and activation costs, the grader often intends "maximize net profit" (revenue - costs). Use the wording + context; if costs are provided, they usually matter.
+\end{promptbox}
+\begin{promptbox}{\method{} \#11 (excerpt)}{a check with its condition of application}
+Timing / balance constraints check (apply when the problem involves multiple periods, inventory, cash/funds, deliveries, or "buy now, sell later" rules): after deriving an optimum, recompute the period-by-period feasibility from the stated transitions [\ldots] to confirm the plan satisfies every period constraint as written, and recompute the objective from that feasible plan.
+\end{promptbox}
+
+\noindent
+\gepa{}'s instruction grew to 763 words of problem-type sections, whereas \method{}'s reached 496 words of conditional checks that contain no numbers or answers from training problems.
+On the test set, this difference in form shows up as robustness: \method{}'s instruction keeps the problems that the seed already solved more reliably than \gepa{}'s.
+
+\subsection{Effect of Error Decomposition}\label{sec:results:decomp}
+
+Error decomposition changes what a single failure teaches.
+In the first accepted child of the \method{} search (\#1), the solver had divided all values of an inheritance problem by 1{,}000, found an optimal difference of 1, and reported 1 instead of 1{,}000.
+An answer key shows only $1\neq 1{,}000$; the diagnosis located the error at the requested-quantity stage and quoted the rescaling.
+The child added a precise rule: keep track of any scale factor, convert the objective back to the units of the statement, and recompute the totals in those units.
+Over the run, grounded diagnoses named distinct mechanisms of this kind: a value reported in rescaled units, a conditional constraint ignored by the chosen plan, a supply cap on one input treated as a cap on output, and a fixed cost treated as a constant.
+Each points to one stage of the formulation and comes with a check that can be tested on a new problem, which is what makes variant synthesis possible.
+
+\subsection{Synthesized Variants}\label{sec:results:synthesis}
+
+Every grounded diagnosis on an original problem was turned into an accepted variant, five in total: an inheritance split with rescaled units, the farm problem with a conditional constraint (Figure~\ref{fig:variant}), a blending problem with a substitutable capped input, a production problem with fixed costs, and a second rescaling problem.
+Each keeps the structure of its source and changes the numbers so that the diagnosed mistake leads to a different answer.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{variant_example.pdf}
+  \caption{From a failure to a practice problem. (1)~The solver plants lemons without the apples that $A\geq 3L$ requires. (2)~Error decomposition locates the error at the constraint stage. (3)~The author keeps the structure and changes the numbers (orange), so that repeating the mistake gives a different answer.}
+  \label{fig:variant}
+\end{figure*}
+
+Figure~\ref{fig:variant} follows one variant from its source.
+The farm problem keeps its four crops, the linking constraints, and the rule of at most two fruit types, while the acreage, the profits, and the two ratios change.
+Lemons are still ruled out, and the answer moves from 264{,}000 to 368{,}000, while repeating the original mistake gives 404{,}000.
+Like a drill problem written by a teacher, the variant isolates the diagnosed weakness in a new instance of the same problem type, and its certified answer makes the weakness checkable by the verifier alone.

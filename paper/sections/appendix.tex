@@ -1,79 +1,20 @@
-\section{Settings and Prompts}\label{app:details}
+% Supplementary material: full text of the evolved instructions.
+\twocolumn[{\centering{\Large\bfseries Supplementary Material}\par\vspace{1.5em}}]
 
-% Sources: experiments/decompevolve_v2/policy.py (DIAGNOSE, AUTHOR, MUTATE),
-%          results/luxia/luxia-261213-g51low-400b/v2/manifest.json
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}lr@{}}
-\toprule
-Setting & Value \\
-\midrule
-Rollout budget $B$ & 400 \\
-Minibatch size $b$ & 3 \\
-Max.\ synthetic slot probability $p_{\max}$ & 0.5 \\
-Cooldown $c$ (iterations) & 2 \\
-Authoring token cap per run & 300{,}000 \\
-Early stop (technical failures in a row) & 5 \\
-Parallel solver calls & 10 \\
-Random seed & 42 \\
-\midrule
-Solver & gpt-5.1 (low) \\
-Diagnosis & gpt-5.2 (low) \\
-Mutation & gpt-5.2 (medium) \\
-Author & gpt-5.2 (medium) \\
-\bottomrule
-\end{tabular}
-\caption{Settings of the \method{} run. Every role has a limit of 65{,}536 output tokens and 900\,s per call. \gepa{} uses the same solver, mutation model, budget, and seed.}
-\label{tab:hparams}
-\end{table}
-
-The full diagnosis, authoring, and mutation prompts are in \texttt{experiments/decompevolve\_v2/policy.py} of the code repository.
-
-\section{Instructions on the Lineage of \method{}}\label{app:prompts}
+\section{Evolved Instructions of \method{}}\label{app:prompts}
 
 % Generated text: tables/prompts_v2.tex (python3 paper/figures/make_lineage.py)
-This section gives the full text of the candidates discussed in \S\ref{sec:results:lineage}: the three generations of the final lineage (\#2, \#10, \#11) and the sibling \#6 that was evolved after a synthetic problem.
-The seed \#0 is ``Solve the given optimization problem''.
+This section gives the full text of the candidates on the lineage of \method{}'s final instruction (\#2, \#10, \#11; Figure~\ref{fig:lineage-v2}).
+The seed \#0 is ``Solve the given optimization problem.''
 Non-ASCII typography (curly quotes, dashes, $\geq$) is rendered in ASCII; the wording is unchanged.
 
 \input{tables/prompts_v2}
 
-\section{Lineage and Instruction Evolution of \gepa{}}\label{app:gepa}
-
-% Sources: results/luxia/luxia-261213-g51low-400b/gepa/ (optimization.json, optimizer/run_log.txt, reflections.jsonl)
-Figure~\ref{fig:lineage-gepa} shows the ten candidates of the \gepa{} run.
-\gepa{} uses its default reflection prompt, which receives the parent instruction and, for each minibatch problem, the problem, the response, and feedback with the score, the parsed answer, and the reference value.
-There is no diagnosis, and minibatches contain only original training problems.
-
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{lineage_gepa.pdf}
-  \caption{Lineage of the \gepa{} run, drawn as in Figure~\ref{fig:lineage-v2}. The final instruction is \gepa{}'s test-blind choice, the earliest of the three candidates with 80\% validation accuracy (\#3, \#5, \#9).}
-  \label{fig:lineage-gepa}
-\end{figure*}
-
-\paragraph{Generation 1 (\#1, 55\%$\rightarrow$75\%).}
-At iteration 2 the seed failed two of three minibatch problems with wrong numbers: a three-product production problem (715 against 712) and a motorcycle production problem (0 against 272).
-The child turned the five-word seed into a 448-word instruction with general requirements (extract variables, constraints, and the objective; assume integer variables for countable items unless fractions are allowed; compute the true optimum) and two domain sections, one on quantity-discount profit tables and one on preemptive goal programming.
-It newly solved four validation problems, lost none, and reduced validation abstentions from six to one.
-
-\paragraph{Generation 2 (\#3, 75\%$\rightarrow$80\%).}
-At iteration 15, \#1 failed a clothing-factory problem in which each product requires renting special equipment (21{,}500 against 24{,}000) and a three-product problem with daily production quotas and a shared number of production days (369{,}000 against 270{,}290).
-The child added a section for each failure: fixed activation costs modeled with binary variables and charged only when a product is made, and a coupling constraint $\sum_i x_i/q_i \le D$ for daily quotas $q_i$ and $D$ days.
-It also added an interpretation rule that, when costs are given, the grader ``often intends `maximize net profit'\,''.
-\#3 (763 words) solved one validation problem in addition to \#1's.
-It is the final instruction of the run and solved 22 of 30 test problems.
-
-\paragraph{Later candidates.}
-The remaining seven children each added or rewrote domain sections after one failure.
-\#2 added multi-period inventory and cash flow and logical product-type constraints (75\%).
-\#5 added a section on cyclic shift scheduling (80\%), and its child \#9 kept that section in a shorter instruction (80\%).
-\#8 distinguished bulk from incremental discounts and inventory holding costs, and at 798 words is the longest candidate (65\%).
-No candidate after \#3 exceeded 80\%. Of the three candidates at 80\%, \#5 and \#9 solve the same validation problems, and \#3 differs from them in one.
-Across the run the instruction grew by accumulating sections keyed to problem types seen in training, in contrast to the conditional checks of \method{} (\S\ref{sec:results:gepa}).
-
-\subsection{Full Text of the \gepa{} Lineage}
+\section{Evolved Instructions of \gepa{}}\label{app:gepa}
 
 % Generated text: tables/prompts_gepa.tex (python3 paper/figures/make_lineage.py)
+This section gives the full text of the two candidates on the lineage of \gepa{}'s final instruction (Figure~\ref{fig:lineage-gepa}).
+\#1 turned the seed into general requirements and two sections, on quantity-discount tables and on goal programming.
+\#3 added sections on fixed activation costs and on shared production days, together with rules about what the grader ``often intends''.
+
 \input{tables/prompts_gepa}

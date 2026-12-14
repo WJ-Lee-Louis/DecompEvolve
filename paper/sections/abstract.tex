@@ -1,13 +1,9 @@
-% Sources: reports/WJ/GEPA와_DecompEvolve.html, sections/introduction.tex
-Reflective prompt optimizers such as GEPA improve a frozen language model by revising its instruction from execution traces and verifier scores.
-On tasks with a single verifiable answer, the verifier says only whether an answer is correct, and minibatches are drawn from a fixed training set.
-As a result, the reflection model must guess why a solution failed, and a revision is tested on the same weakness only when a similar problem happens to be sampled again.
-We propose DecompEvolve, which adds two components to the GEPA loop.
-First, a diagnosis step compares each failed solution with the problem.
-It reports the earliest evidenced discrepancy, its mechanism, and a reusable check, and it abstains when the evidence is insufficient.
-Second, a stronger author model turns reproducible diagnoses into new training problems of the same structure and scale, in which repeating the diagnosed mistake changes the optimal value, and certifies their answers by solving them.
-An exposure policy places these problems in later minibatches by replacing one slot, so the rollout budget is unchanged.
-On natural-language optimization modeling (OptiMind-corrected IndustryOR), we compare the seed instruction, GEPA, and DecompEvolve under a matched budget of 400 solver rollouts, with \texttt{gpt-5.1} as the solver and \texttt{gpt-5.2} for the other roles.
-DecompEvolve's instruction solves 25 of 30 test problems, against 22 for GEPA and 20 for the seed instruction, in single runs whose differences are not statistically significant.
-Tracing its lineage shows that the final instruction arose in three conditional edits: always committing to a numeric answer instead of abstaining, treating integrality as a check for count variables, and verifying multi-period and logical constraints, whereas GEPA's instruction grew into a catalog of problem types.
-Diagnoses also produced five author-certified variants, which re-entered later training minibatches nine times.
+% Sources: sections/introduction.tex, sections/experiments.tex
+Self-evolving agents improve a frozen language model by rewriting the context it reads, and reflective prompt optimizers such as GEPA do so by revising an instruction from execution traces and verifier scores.
+When the verifier reports only whether a final answer is correct, however, the optimizer has to guess why a solution failed, and it meets the same kind of problem again only by chance.
+We propose DecompEvolve, inspired by how students raise their scores: they find out which step of their solution went wrong, and then practice many problems of the type they keep missing.
+DecompEvolve adds two steps to the GEPA loop.
+\emph{Error decomposition} breaks a failed solution into the stages of a formulation, from the requested quantity to the final arithmetic, and reports the first stage at which the solution departs from the problem, together with evidence and a reusable check.
+\emph{Variant synthesis} turns such a diagnosis into a new practice problem of the same type with new numbers, chosen so that repeating the mistake changes the answer, and mixes it into later training minibatches without changing the rollout budget.
+On natural-language optimization modeling (IndustryOR), DecompEvolve's instruction solves 25 of 30 test problems, against 22 for GEPA and 20 for the seed instruction.
+Its instruction evolved through three conditional checks, each stating when it applies, whereas GEPA's instruction grew into a catalog of problem types.

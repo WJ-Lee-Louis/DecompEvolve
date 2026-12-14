@@ -1,12 +1,9 @@
 \section{Conclusion}\label{sec:conclusion}
 
-% Sources: sections/results.tex, sections/discussion.tex
+% Sources: sections/experiments.tex, sections/discussion.tex
 
-We presented \method{}, which adds evidence-grounded failure diagnosis and failure-guided synthesis of practice problems to the \gepa{} loop without changing its rollout budget.
-On OptiMind-corrected IndustryOR with \texttt{gpt-5.1} as the solver and a budget of 400 rollouts, \method{}'s instruction solved 25 of 30 test problems, against 22 for \gepa{} and 20 for the seed instruction, in single runs whose differences are not statistically significant.
-Tracing every candidate to the evidence that produced it showed how the instruction evolved.
-The final instruction arose in three conditional edits on original training problems: committing to a numeric answer, treating integrality as a check for count variables, and verifying multi-period and logical constraints.
-\gepa{}'s instruction instead accumulated sections for individual problem types.
-Diagnoses also produced five author-certified variants, which re-entered training minibatches nine times, and a failed variant was diagnosed with the same mechanism as its source.
-
-Future work should run several seeds, add ablations that switch off diagnosis, synthesis, and the mutation prompt separately, test whether a revision fixes its targeted weakness on new variants that the search never saw, and keep a required work section in the output contract so that diagnosis has evidence.
+We presented \method{}, which brings two study habits into reflective prompt optimization: decomposing a failed solution to find the stage that went wrong, and practicing variants of the weak problem type.
+Both steps are added to the \gepa{} loop without changing its search or its rollout budget.
+On optimization modeling with IndustryOR, \method{}'s instruction solved 25 of 30 test problems, against 22 for \gepa{} and 20 for the seed instruction.
+Its genetic tree shows an instruction refined through three conditional checks, while \gepa{}'s grew into a catalog of problem types, and its diagnoses were turned into variants of the same problem types.
+Natural next steps are to apply the same idea to other multi-stage reasoning tasks with verifiable answers, and to run longer searches in which the practice pool can grow.

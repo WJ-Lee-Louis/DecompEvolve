@@ -17,6 +17,18 @@
 \usepackage{booktabs}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage[most]{tcolorbox}
+
+% 프롬프트 원문 박스: 어두운 제목 띠 + 연한 파란 본문. #1 제목, #2 부가 정보(비워도 됨).
+\definecolor{promptframe}{HTML}{3B3B3B}
+\definecolor{promptback}{HTML}{EAF0FB}
+\newtcolorbox{promptbox}[2]{enhanced, breakable,
+  colback=promptback, colframe=promptframe, coltitle=white,
+  boxrule=0.6pt, arc=1.2mm, left=5pt, right=5pt, top=4pt, bottom=4pt,
+  toptitle=1.5pt, bottomtitle=1.5pt,
+  fonttitle=\bfseries\small, title={#1\par{\normalfont\scriptsize #2}},
+  fontupper=\footnotesize, before upper={\setlength{\parskip}{3pt}},
+  drop shadow=black!45, before skip=8pt, after skip=10pt}
 
 \graphicspath{{figures/}}
 
@@ -31,10 +43,27 @@
 \newcommand{\Dtest}{\mathcal{D}_{\text{test}}}
 \newcommand{\Dsyn}{\mathcal{S}}
 
-\title{DecompEvolve: Failure-Guided Subproblem Synthesis for\\Self-Evolving Prompt Optimization Agents}
+\setlength\titlebox{6.8cm}
 
-% 저자·소속은 비워 둔다(사용자가 직접 기입).
-\author{}
+\title{DecompEvolve: Error Decomposition and Variant Synthesis\\for Self-Evolving Prompt Optimization}
+
+\author{Woojin Lee \\
+  Department of Data Science \\
+  Hanyang University, Seoul \\
+  \texttt{woojin716@hanyang.ac.kr} \\\And
+  Donggyu Lee \\
+  Department of Industrial Engineering \\
+  Hanyang University, Seoul \\
+  \texttt{s060321@hanyang.ac.kr} \\\AND
+  Seobin Yun \\
+  Department of Urban Planning \\
+  and Engineering \\
+  Hanyang University, Seoul \\
+  \texttt{sviny04@hanyang.ac.kr} \\\And
+  Kichun Lee\thanks{\ \ Corresponding author.} \\
+  Department of Industrial Engineering \\
+  Hanyang University, Seoul \\
+  \texttt{skylee@hanyang.ac.kr}}
 
 \begin{document}
 \maketitle
@@ -46,16 +75,14 @@
 \input{sections/introduction}
 \input{sections/related_work}
 \input{sections/method}
-\input{sections/experimental_setup}
-\input{sections/results}
+\input{sections/experiments}
 \input{sections/discussion}
 \input{sections/conclusion}
 
-% ACL/ARR 필수 섹션. 페이지 제한에 포함되지 않으며, 없으면 심사 없이 탈락한다.
-\input{sections/limitations}
-
 \bibliography{references}
 
+% Supplementary material starts on a new page after the references.
+\clearpage
 \appendix
 \input{sections/appendix}
 

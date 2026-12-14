@@ -1,279 +1,98 @@
 \section{Method}\label{sec:method}
 
-% Sources (V2 기준, 2026-12-12 코드로 확인):
-%   experiments/decompevolve_v2/optimize.py    — 실행 사양, 예산, 조건, 조기 종료, 최종 선택
-%   experiments/decompevolve_v2/policy.py      — DIAGNOSE / AUTHOR / MUTATE 프롬프트, 진단 상태, Sampler
-%   experiments/decompevolve_v2/measurement.py — 사후 짝지은 전이 평가
-%   experiments/decompevolve_v2/compare.py     — 조건 간 짝지은 비교(McNemar), 노출 funnel
-%   experiments/api_baseline/evaluation.py, prompts/optimind_baseline.txt — seed 지침과 답안 계약
-%   reports/WJ/261128_DecompEvolve_v2.html (2026-12-11 수정본)
-% 이전 버전(V1)의 설계 이력은 다루지 않는다.
+% Sources (V2, checked against the code on 2026-12-12):
+%   experiments/decompevolve_v2/optimize.py, policy.py (DIAGNOSE / AUTHOR / MUTATE prompts, Sampler)
+%   reports/WJ/261128_DecompEvolve_v2.html
 
-\method{} keeps the search procedure of \gepa{} and changes two of its inputs: the feedback given to the reflection model (\S\ref{sec:method:diagnosis}--\ref{sec:method:reflection}) and the minibatches on which candidates are compared (\S\ref{sec:method:synthesis}--\ref{sec:method:exposure}).
-In terms of the study strategy in \S\ref{sec:intro}, the diagnosis grades the written solution against a stage-wise rubric, and synthesis together with exposure gives repeated practice on the weak problem type.
-The method does not fix which model plays which role.
-In the basic design, solving, diagnosis, and reflection use the same frozen small model, so the model grades and revises its own work, and only authoring uses a stronger model, which plays the role of the teacher who writes practice problems.
-In our experiments the solver is \texttt{gpt-5.1} and the other three roles use \texttt{gpt-5.2} (\S\ref{sec:setup:models}).
-Algorithm~\ref{alg:decompevolve} summarizes one run, and Figure~\ref{fig:overview} shows the data flow.
+\method{} keeps the search procedure of \gepa{} and changes two of its inputs: the feedback that the reflection model receives on a failure (\S\ref{sec:method:decomp}--\ref{sec:method:reflection}), and the problems on which candidates practice (\S\ref{sec:method:synthesis}--\ref{sec:method:exposure}).
+Figure~\ref{fig:overview} shows both additions on top of one \gepa{} iteration.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{overview.pdf}
-  \caption{Overview of \method{} on the cyclic staffing example of \S\ref{sec:method:diagnosis}. Top: one \gepa{} iteration, unchanged. Bottom: the two added paths start from the same diagnosis but act on different time scales. The diagnosis joins the reflection input of the current iteration; if it is grounded and modelable, the author writes a variant with the same structure and certifies its answer, and the variant can replace its source's slot in a later minibatch (Eq.~\ref{eq:exposure}). Synthetic problems never enter validation or test.}
+  \caption{Overview of \method{}. Top: one iteration of \gepa{}, unchanged. Bottom: the two steps that \method{} adds. (A)~Error decomposition finds the stage at which a failed solution went wrong, and its diagnosis joins the reflection input of the same iteration. (B)~If the diagnosis is grounded, variant synthesis writes a problem of the same type with new numbers. (C)~Variants are kept in a practice pool and later replace one slot of a minibatch, so the rollout budget is unchanged. Variants never enter validation or test.}
   \label{fig:overview}
 \end{figure*}
 
-\subsection{Problem Setup}\label{sec:method:setup}
-
-Each example $x=(q,y^\star)$ consists of a natural-language optimization problem $q$ and a reference optimal objective value $y^\star\in\mathbb{Z}$.
-A frozen solver model $M_s$ receives a system instruction and the problem $q$ as the user message, and returns a public solution $r$.
-The solver has no tool access and must formulate and solve the program by its own reasoning.
-
-\paragraph{Instruction and output contract.}
-The system instruction has two parts.
-The first is the \emph{solving instruction} $\pi$, the only text being optimized.
-The second is a fixed \emph{output contract} $\kappa$ that is appended unchanged to every candidate:
-\begin{quote}\small
-Write exactly `Answer: <signed value>' on the final nonempty line, without commas, units, or Markdown.
-Do not round or truncate a noninteger optimum to fit this format.
-If you cannot justify an integer optimum, state that instead.
-\end{quote}
-The seed instruction is the single sentence $\pi_0=$ ``Solve the given optimization problem.''
-Fixing $\kappa$ keeps the grading format out of the search, so that candidates differ only in how they solve, not in how they report.
-The contract also forbids rounding a non-integer optimum to fit the integer format, because a rounded answer could match an integer label by accident.
-
-\paragraph{Verifier.}
-A deterministic program parses the last nonempty line of $r$ as \texttt{Answer:} followed by a signed integer, and returns $\mu(r,y^\star)=\mathbb{1}[\hat y(r)=y^\star]$.
-It also records a status that distinguishes a parsed but incorrect answer from a format violation or an execution failure (time or token limit).
-The data are split into $\Dtrain$, which provides feedback and is the only source of synthesis, $\Dval$, which ranks candidates, and $\Dtest$, which is used only after the search ends.
-The goal is an instruction $\pi$ with high accuracy on $\Dtest$, found within a budget of $B$ solver rollouts on training, synthetic, and validation problems.
-
 \subsection{Background: Reflective Prompt Evolution}\label{sec:method:gepa}
 
-\gepa{}~\citep{agrawal2026gepa} maintains a candidate pool $\mathcal{P}$, initialized with the seed instruction $\pi_0$.
-For each candidate it stores the per-instance validation scores $V[\pi,j]$.
-Each iteration proceeds as follows.
-\begin{enumerate}
-  \item \textbf{Parent selection.} For each validation instance $j$, let $F_j$ be the set of candidates that attain the best score on $j$. After dominated candidates are removed, a parent $\pi_p$ is sampled with probability proportional to the number of sets $F_j$ that contain it. This keeps candidates that are best on different instances.
-  \item \textbf{Minibatch evaluation.} A minibatch $\mathcal{B}$ of $b$ training problems is drawn and solved with $\pi_p$, which yields traces $R$ and scores $s$. If $\sum s=b$, the iteration ends.
-  \item \textbf{Reflective mutation.} A reflection model reads $\pi_p$, the problems, traces, scores, and references, and proposes a child $\pi_c$.
-  \item \textbf{Acceptance.} The child solves the \emph{same} minibatch. It is accepted only if its total score is strictly higher than the parent's. An accepted child is evaluated on all of $\Dval$ and added to $\mathcal{P}$ together with its parent link.
-\end{enumerate}
-In our setting $b=3$.
-The minibatch contains one Easy, one Medium, and one Hard training problem, each drawn from a per-level deck that is reshuffled after every pass.
-Merge (crossover) is disabled, so every candidate has exactly one parent.
+Each example $x=(q,y^\star)$ is a word problem $q$ with a reference optimal value $y^\star$.
+A frozen solver model receives an instruction $\pi$ and the problem, and returns a written solution $r$; a verifier checks whether its final answer equals $y^\star$.
+The goal is an instruction with high accuracy on unseen problems.
 
-The reflection model sees whether each answer was correct and what the reference value was.
-It does not see where the solution went wrong.
-The minibatch is always drawn from the same fixed $\Dtrain$.
-\method{} changes these two inputs.
+\gepa{}~\citep{agrawal2026gepa} keeps a pool $\mathcal{P}$ of candidate instructions, starting from a seed $\pi_0$, together with their scores on a validation set $\Dval$.
+Each iteration (top of Figure~\ref{fig:overview}) samples a parent $\pi_p$ among the candidates that are best on some validation problem, and solves a minibatch of $b=3$ training problems with it.
+A reflection model reads the parent, the problems, the solutions, and whether each was correct, and proposes a child instruction $\pi_c$.
+The child is accepted if it solves more problems of the same minibatch than its parent, and an accepted child is scored on $\Dval$ and added to the pool.
+The reflection model therefore knows \emph{that} a solution failed but not \emph{where}, and every minibatch comes from the same fixed training set.
 
-\subsection{Diagnostic Decomposition}\label{sec:method:diagnosis}
+\subsection{Error Decomposition}\label{sec:method:decomp}
 
-For every training problem that the parent answered incorrectly, the diagnosis model $M_d$ compares the full public solution with the problem statement.
-Failures with a deterministic cause skip this call.
-A format violation or an execution failure keeps its recorded status.
-An incorrect answer with no visible work (only the final line) is labeled \emph{unknown} by the program.
-In that case the program attaches a generic check: give a brief, checkable calculation or constraint check before the final line.
-Diagnosis is applied only to training records, never to validation or test records.
+A teacher who marks a solution does not re-solve the problem; they follow the student's work and stop at the first step that does not match the problem.
+Error decomposition asks a diagnosis model to do the same for each failed training solution.
+It decomposes the solution along the stages of an optimization formulation~\citep{jiang2025llmopt}, extended with what happens before and after formulation, because our solver must also solve the program by its own reasoning:
+(i)~requested quantity, units, and assumptions;
+(ii)~decision variables;
+(iii)~variable domains, such as integrality;
+(iv)~objective;
+(v)~constraints;
+(vi)~feasibility and optimality of the reported solution;
+(vii)~arithmetic.
+The model follows the decisions, constraints, and calculations that the solution actually used, substitutes values or recomputes totals where this helps, and stops at the first stage that explains the wrong answer.
+The stages guide the analysis but are not a closed label set; the model describes the error in its own words.
 
-\paragraph{Stages.}
-The diagnosis follows the stages of an optimization formulation.
-LLMOPT represents a problem by five elements (sets, parameters, variables, objective, constraints), because a solver then computes the optimum~\citep{jiang2025llmopt}.
-Our solver model has no tool access and must also solve the formulated program by its own reasoning.
-We therefore extend the list with what happens before and after formulation:
-(i) requested quantity, units, and assumptions;
-(ii) decision variables and their indexing;
-(iii) variable domains, such as integrality and bounds;
-(iv) objective;
-(v) constraints;
-(vi) feasibility and optimality of the reported solution;
-(vii) arithmetic.
-The model first identifies the requested quantity, units, and assumptions.
-It then follows the decisions, constraints, objective, and calculation that the solution actually used.
-Where helpful, it substitutes the reported choices, recomputes a total, or compares feasible alternatives.
-It analyzes only the step needed to explain the discrepancy and does not re-solve the whole problem.
-It reports the most specific conclusion that the visible work supports, and it uses the reference value only to notice that a disagreement exists.
-If a constraint is missing, the resulting suboptimal plan is a consequence of that omission, so the diagnosis is assigned to the constraint stage.
-The stage names guide the analysis.
-They are not a closed label set: the model describes the error in its own words.
-
-\paragraph{Output.}
-The diagnosis is a JSON object with a status and up to six fields.
-The fields are \emph{stage}, \emph{condition} (the requirement or relationship involved), \emph{evidence} (what the solution did and a concrete comparison that shows the mismatch), \emph{mechanism} (how the mismatch changes the answer), \emph{check} (an actionable check for similar problems), and \emph{modelable} (whether a comparable variant could test the mechanism).
-Evidence may paraphrase, combine steps, or give a short numerical reconciliation.
-The status takes one of four values:
-\begin{itemize}
-  \item \textbf{grounded}: an error that survives into the submitted answer is explained with evidence.
-  \item \textbf{partial}: a specific discrepancy can be shown, but its cause is ambiguous. For example, the reported quantities imply a different total cost from the one stated, but the intermediate steps are missing. The mechanism field then states what remains unresolved. The check must work for every plausible cause. A partial diagnosis is never modelable.
-  \item \textbf{unknown}: the trace supports no discrepancy beyond the wrong final value. The model is told not to substitute a generic arithmetic diagnosis.
-  \item \textbf{label\_conflict}: the requested quantity and the reference value demonstrably conflict. Because this status removes an example from the reflection input, it requires literal quotations, of the condition from the problem and of the evidence from the solution. The program verifies that both spans occur verbatim; otherwise the claim is recorded as unsupported and the example is kept. A confirmed conflict keeps its score but is withheld from the reflection model. A model's assertion or a different final answer is not enough.
-\end{itemize}
-A wrong final number alone never establishes a cause.
+\paragraph{Diagnosis.}
+The output names the \emph{stage}, the \emph{evidence} (what the solution did and a concrete comparison that shows the mismatch), the \emph{mechanism} (how the mismatch changes the answer), and a \emph{check} that would catch the same error in other problems.
+A diagnosis is \emph{grounded} when the evidence explains the wrong answer, and \emph{partial} when a discrepancy is visible but its cause is not.
+When the solution shows no work beyond the final answer, the program labels the failure \emph{unknown} without calling the model.
+A wrong number alone never establishes a cause, because an unsupported diagnosis would mislead the reflection model.
 
 \paragraph{Example.}
-Consider a cyclic staffing problem.
-A day has four periods $A$--$D$, each employee works two consecutive periods, and the schedule repeats daily, so the first period is covered by employees who start in $A$ and by those who started in $D$ the day before.
-The correct first-period constraint is $x_A+x_D\geq 4$.
-Suppose the solver writes ``to meet the first-period demand, $x_A\geq 4$'' and answers 25 instead of 16.
-The verifier reports only $25\neq 16$.
-The diagnosis is \emph{grounded} at the constraint stage.
-It explains that the coverage sum for the first period omits the employees who wrap around from the previous cycle.
-It proposes the check ``when an activity spans several periods of a repeating schedule, mark the periods each start covers, including those that continue into the first period of the next cycle''.
-This is narrower than ``constraint error'' and can be tested on a new problem, so it is modelable.
-If the reported staffing plan instead implied a different cost from the total stated, but the solution never showed how the total was computed, the diagnosis would be \emph{partial}.
-Its check would then be to recompute the total cost from the staffing levels and unit costs.
-A grounded diagnosis from our run (\S\ref{sec:results:diagnosis}) has the same form.
-In a farm-planning training problem, apple acreage $A$ must be at least three times lemon acreage $L$, and at most two fruit types may be grown.
-The solver proposed 80 acres of oranges and 40 of lemons with a profit of 296{,}000.
-The diagnosis quoted the plan ($A=0$, $L=40$), showed that it violates $A\geq 3L$ because $0\geq 120$ is false, and explained that enforcing the constraint rules out lemons in any plan with at most two types.
-Its check was to test each proposed crop mix against every linking constraint, in particular when one side of the constraint is zero and the other is positive.
-This diagnosis was the source of synthetic problem $-2$ (Table~\ref{tab:synthetic}).
+In a farm-planning problem (Figure~\ref{fig:variant}), apple acreage $A$ must be at least three times lemon acreage $L$, oranges must equal twice the lemons whenever lemons are grown, and at most two fruit types may be planted.
+The solver planted 80 acres of oranges and 40 of lemons and reported a profit of 296{,}000; the reference is 264{,}000.
+The verifier reports only $296{,}000\neq 264{,}000$.
+The diagnosis locates the error at the constraint stage: the plan has $A=0$ and $L=40$, which violates $A\geq 3L$ since $0\geq 120$ is false.
+Because lemons require both apples and oranges, any plan with lemons uses three types, so no lemons can be planted.
+Its check is to test each crop mix against every linking constraint, in particular when one side of the constraint is zero and the other is positive.
 
-\subsection{Diagnosis-Conditioned Reflection}\label{sec:method:reflection}
+\subsection{Diagnosis-Guided Reflection}\label{sec:method:reflection}
 
-The reflection input of \gepa{} (problem, trace, score, reference) is extended with the diagnosis of each failed example.
-Correctly solved problems in the minibatch remain in the input without a diagnosis, so that the reflection model can see which parts of the parent's strategy already work and should be preserved.
-In the basic design the reflection model is the same small model as the solver; in our experiments it is \texttt{gpt-5.2}.
-The mutation prompt asks it to use the reported discrepancy and check to propose a concrete instruction that transfers, favoring the \emph{smallest conditional edit}: a check together with the circumstances in which it applies.
-For example, ``if the schedule repeats and an activity covers several periods, mark the periods each start covers before writing the demand constraints'' applies only to cyclic schedules.
-An unconditional rule such as ``always maximize profit'', learned from three profit problems, would hurt on cost-minimization problems.
-The prompt also states the following constraints.
-\begin{itemize}
-  \item Do not copy problem-specific constants or answers.
-  \item For a partial diagnosis, use only the supported comparison or recomputation, and never turn an unresolved cause into a rule.
-  \item Do not infer an objective direction, the requested quantity, integrality, or another dataset-wide convention from how often it appears in the minibatch or from ambiguous labels.
-  \item Keep useful parent instructions and the output contract.
-  \item Do not turn a local check into a requirement to enumerate every candidate, display every constraint, or repeat all arithmetic.
-\end{itemize}
-These constraints target generic advice, rules induced from minibatch coincidences, and the growth of prompts that overfit the training distribution~\citep{fu2026textreg}.
-The diagnosis is advisory.
-It is not inserted into the child verbatim, and the child is still accepted or rejected by the same minibatch test as in \gepa{}.
+The diagnosis of each failed problem is added to the reflection input; correctly solved problems stay in the input so that the reflection model sees what already works.
+The mutation prompt asks for the \emph{smallest conditional edit}: a check together with the circumstances in which it applies.
+For example, ``when a constraint links two crops, test plans in which one of them is zero'' applies only where it is needed, whereas an unconditional rule such as ``always maximize profit'', learned from three profit problems, would hurt on cost-minimization problems.
+The prompt also asks the model not to copy problem-specific numbers, not to infer conventions from how often something appears in the minibatch, and to keep the useful parts of the parent.
+These guards target generic advice and the overfitting growth of prompts~\citep{fu2026textreg}.
+The child is still accepted or rejected by the same minibatch test as in \gepa{}.
 
-\subsection{Failure-Guided Subproblem Synthesis}\label{sec:method:synthesis}
+\subsection{Variant Synthesis}\label{sec:method:synthesis}
 
-A diagnosis explains one failure.
-A new problem that contains the same pitfall shows whether a revised instruction prevents it.
-\method{} therefore converts some diagnoses into training problems.
+A diagnosis explains one failure; a new problem with the same pitfall shows whether a revised instruction has learned to avoid it.
+When a diagnosis of an original training problem is grounded and specific enough to reproduce, an author model writes a \emph{variant} of that problem.
+Like a teacher preparing a drill sheet, the author keeps the problem type, its structure, its variable domains, and its scale, and changes the numbers.
+It must not simplify the problem into a toy, because simplification can remove the very interaction that caused the error.
 
-\paragraph{What a subproblem is.}
-We use \emph{subproblem} for a training problem built around one diagnosed weakness.
-Taken literally, the term would suggest drills for the sub-skills involved; for a reversed inequality, these would be: translate ``at least~4'' into ``$\geq 4$'', repair a given formulation, or decide whether a given point is feasible.
-Such drills have checkable answers, but they do not share the output contract of the benchmark (a single optimal value), and they remove the context in which the mistake occurred.
-We therefore synthesize complete optimization problems in which the diagnosed weakness is the decisive step.
-
-\paragraph{Eligibility.}
-A diagnosis can seed synthesis only if it is \emph{grounded} and \emph{modelable}, and only if it comes from an original training problem.
-Failures on synthetic problems still inform reflection, but they never seed further synthesis.
-This prevents a recursive drift away from the original distribution.
-Each (source problem, observed solution) pair is attempted at most once, and at most one authoring attempt is made per iteration.
-Only training problems are used as sources, so validation and test problems never reach the author.
-Synthesis and instruction acceptance are independent decisions.
-A rejected child still leaves its parent's diagnosis available for synthesis, and a useful diagnosis that no comparable problem can test still informs reflection.
-
-\paragraph{Authoring.}
-An author model $M_a$, which is stronger than the solver, receives the source problem, its difficulty level, the diagnosis, the parent's public solution, and the reference value.
-In a single call it writes a new, self-contained variant that targets the evidenced mistake.
-The variant must preserve the source's problem family, objective and requested quantity, index structure, interactions, variable domains, reasoning burden, and comparable scale.
-It must change meaningful instance data and choose the variables and constraints that the source requires.
-The author is told not to reduce the source to a toy problem, because simplification can remove the very interaction that caused the error, such as an inventory balance across periods or a shift that wraps around midnight.
-The variant asks for one signed integer optimal value, in the source's language, and must not reveal the diagnosis or the answer.
-In the staffing example, the author keeps the four cyclic periods, the two-period shifts, integer staffing, and cost minimization, but changes the demands to $(6,2,4,5)$.
-The new optimum, 22 with staffing $(0,2,2,6)$, again requires the wrap-around coverage.
-
-\paragraph{Discriminativeness and answer certification.}
-Let $T_e$ denote the transformation that applies the diagnosed mistake $e$ to a problem $P$, and let $z^\star(\cdot)$ be the optimal objective value.
-A variant is useful only if its reference answer is correct and it is \emph{discriminative}:
+A variant is useful only if its answer is correct and it is \emph{discriminative}.
+Let $T_e$ apply the diagnosed mistake $e$ to a problem $P$, and let $z^\star(\cdot)$ be the optimal value.
+The author chooses the numbers so that
 \begin{equation}
-  z^\star(P)\in\mathbb{Z} \quad\text{and}\quad z^\star(P)\neq z^\star\!\big(T_e(P)\big).
+  z^\star(P)\neq z^\star\!\big(T_e(P)\big),
   \label{eq:discriminative}
 \end{equation}
-If $z^\star(P) = z^\star(T_e(P))$, a model that repeats the mistake still receives full credit, and the problem gives the optimizer no information about the weakness.
-The author is asked to choose the data so that repeating the diagnosed mistake changes the answer.
-It must then solve its own final wording, checking feasibility, optimality, the requested quantity, and integrality.
-It returns only the question and its integer answer, or a reason for declining if the source is ambiguous, the output contract prevents a faithful variant, or it cannot establish the answer.
-The program rejects a declined request, a non-integer answer, and a question whose whitespace- and case-normalized text duplicates an existing problem.
-The mathematical correctness of the answer therefore rests on the author's own solution, and no external solver is called.
-This makes it possible to synthesize problems of any structure the source has, at the cost of a weaker guarantee than exact computation.
-When the author and the solver come from the same model family, they may also share blind spots, and the author may confirm a wrong answer that the solver then also gives.
+so that a solver repeating the mistake gets a wrong answer and a correct score means the mistake was avoided.
+The author then solves its own final wording to certify the answer, and the program rejects duplicates and non-integer answers.
+In the farm example (Figure~\ref{fig:variant}), the variant changes the farm to 160 acres, the profits, and the ratios to $A\geq 4L$ and $O=3L$.
+Its answer is 368{,}000 with oranges only, while repeating the mistake gives 404{,}000.
+Only original training problems seed variants, so the practice pool cannot drift away from the original data.
 
-The solver model sees only the problem text and the current instruction.
-The reference answer stays in the synthesis log.
-A score on a variant is interpreted with care.
-A wrong answer equal to $z^\star(T_e(P))$ suggests, but does not prove, that the mistake was repeated, because other errors can produce the same value.
-Its solution is therefore diagnosed again like any other failure.
+\subsection{Practice Schedule}\label{sec:method:exposure}
 
-\subsection{Exposure Policy}\label{sec:method:exposure}
-
-Accepted variants join a synthetic pool $\Dsyn$ that persists for the rest of the run.
-Each minibatch starts as $b$ original problems, one per difficulty level.
-At most one slot is then replaced by a synthetic problem, which inherits the difficulty level of its source and takes that slot.
-For example, a Medium variant turns the batch into an original Easy, a synthetic Medium, and an original Hard problem.
-At iteration $t$, let $k_t$ be the number of distinct \emph{sources} with at least one variant that was not drawn in the previous $c$ iterations.
-A replacement occurs with probability
+Accepted variants join a practice pool $\Dsyn$ for the rest of the run.
+Each minibatch starts with one Easy, one Medium, and one Hard original problem, and with probability $p_t$ a variant replaces the slot of its source's difficulty level.
+With $k_t$ the number of source problems that have variants available and $N$ the number of original training problems,
 \begin{equation}
   p_t=\min\!\Big(p_{\max},\ \frac{b\,k_t}{N+k_t}\Big),
   \label{eq:exposure}
 \end{equation}
-where $N=|\Dtrain|$.
-The second term is the expected number of synthetic problems in a uniform draw of $b$ items from a pool that contains the $N$ originals and one item per source.
-Synthetic problems are therefore exposed about as often as original problems, and the cap $p_{\max}$ bounds the fraction of iterations whose minibatch is altered.
-When a replacement occurs, a source is chosen uniformly and then one of its eligible variants is chosen uniformly.
-Counting sources rather than variants means that a source with many variants cannot dominate the batches.
-The cooldown $c$ prevents the same problem from reappearing in consecutive iterations.
-We use $p_{\max}=0.5$ and $c=2$.
-With one source and $N=34$, $p_t=3/35\approx 8.6\%$.
-The parent solves the synthetic problem with its current instruction.
-If a child is proposed, the child solves it too, so the problem takes part in the strict acceptance test of \S\ref{sec:method:gepa}.
-
-\subsection{Budget, Stopping, and Final Selection}\label{sec:method:budget}
-
-\paragraph{Rollout budget.}
-All solver rollouts on training, synthetic, and validation problems count against the budget $B$.
-Each synthetic slot \emph{replaces} an original problem, so synthesis does not change the number of rollouts per iteration.
-Evaluating the seed on $\Dval$ costs $|\Dval|$ rollouts.
-A full iteration costs at most $b$ parent rollouts, $b$ child rollouts, and $|\Dval|$ validation rollouts, that is, $2b+|\Dval|=26$ in our setting.
-A new iteration starts only if this worst case still fits within $B$, so the actual usage can be slightly below $B$.
-Diagnosis, mutation, and authoring calls are not rollouts.
-They are logged separately with their token usage, and authoring has its own token cap.
-Under a matched $B$, conditions are therefore exactly matched in the number of solver calls, and the cost of diagnosis and synthesis is reported separately.
-Final test evaluation is outside $B$.
-
-\paragraph{Stopping.}
-The search also stops early if one role fails technically (time or token limit, malformed output) five times in a row, or if an optional dollar allowance can no longer cover one more iteration and the final test evaluation.
-It continues even if no variant is accepted or exposed.
-
-\paragraph{Final selection.}
-\gepa{} returns the candidate with the highest mean validation score, breaking ties in favor of the earliest candidate.
-With $|\Dval|=20$, ties at the top are common, and tied candidates often solve different validation problems.
-We therefore evaluate \emph{every} candidate tied at the best validation score on $\Dtest$ and report all of them.
-The final instruction is the finalist with the most correct test answers, with ties again broken by the earliest candidate.
-Because this tie-break uses $\Dtest$, we also report the test score of \gepa{}'s own choice (the earliest validation-best candidate), and treat that score as the test-blind result.
-
-\begin{algorithm}[t]
-\caption{\method{} (one run, persistent exposure)}\label{alg:decompevolve}
-\small
-\begin{algorithmic}[1]
-\Require seed $\pi_0$; contract $\kappa$; $\Dtrain$, $\Dval$; budget $B$; $b=3$
-\State $\mathcal{P}\gets\{\pi_0\}$; evaluate $\pi_0\oplus\kappa$ on $\Dval$; $\Dsyn\gets\emptyset$; $\mathcal{E}\gets\emptyset$ \Comment{$\mathcal{E}$: eligible diagnoses}
-\While{rollouts used $+\,(2b+|\Dval|)\le B$ \textbf{and} no early stop}
-  \State $\pi_p\gets$ \textsc{ParetoSample}$(\mathcal{P},V)$
-  \State $\mathcal{B}\gets$ one original problem per difficulty level from $\Dtrain$
-  \If{an untried $e\in\mathcal{E}$ exists} \Comment{at most one attempt}
-    \State $P\gets$ \textsc{Author}$(e)$; \textbf{if} accepted \textbf{then} $\Dsyn\gets\Dsyn\cup\{P\}$
-  \EndIf
-  \State with probability $p_t$ (Eq.~\ref{eq:exposure}), replace the matching-difficulty slot of $\mathcal{B}$ with a draw from $\Dsyn$
-  \State $(R,s)\gets$ \textsc{SolveAndGrade}$(\pi_p\oplus\kappa,\mathcal{B})$
-  \If{$\sum s=b$} \textbf{continue} \EndIf
-  \State $D\gets$ \textsc{Diagnose}$(R)$ for failed items \Comment{\S\ref{sec:method:diagnosis}}
-  \State $\mathcal{E}\gets\mathcal{E}\cup\{d\in D:\ d$ grounded, modelable, original source$\}$
-  \State $\pi_c\gets$ \textsc{Reflect}$(\pi_p,R,s,D)$ \Comment{conflicts withheld}
-  \State $(\cdot,s')\gets$ \textsc{SolveAndGrade}$(\pi_c\oplus\kappa,\mathcal{B})$
-  \If{$\sum s'>\sum s$}
-    \State evaluate $\pi_c\oplus\kappa$ on $\Dval$; $\mathcal{P}\gets\mathcal{P}\cup\{\pi_c\}$
-  \EndIf
-\EndWhile
-\State $\mathcal{F}\gets\{\pi\in\mathcal{P}:\ \overline{V}[\pi]=\max_{\pi'}\overline{V}[\pi']\}$; evaluate each $\pi\in\mathcal{F}$ on $\Dtest$
-\State \Return all of $\mathcal{F}$ with test scores; select the best on test, ties to the earliest
-\end{algorithmic}
-\end{algorithm}
+which is the chance of drawing a variant if the variants were mixed into the training pool, one per source; $p_{\max}=0.5$ caps it.
+Weak problem types therefore come back regularly while most of every minibatch stays original.
+Since a variant \emph{replaces} a problem, the number of solver rollouts per iteration does not change.

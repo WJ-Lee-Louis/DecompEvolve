@@ -7,8 +7,7 @@ paper/figures/lineage_{v2,gepa}.{svg,pdf}.
 
 x is the GEPA iteration at which a candidate was accepted, each row is one candidate in
 depth-first order, and an edge joins a candidate to its parent. The lineage of the final
-instruction is drawn in the accent colour. For DecompEvolve, a candidate whose minibatch
-contained a synthetic problem has a dashed outline and the synthetic problem's id.
+instruction is drawn in the accent colour.
 """
 
 from __future__ import annotations
@@ -48,7 +47,7 @@ def candidates(run: Path):
             "parent": parent[0], "iteration": iteration,
             "val": result["val_aggregate_scores"][i],
             "words": len(cand["instructions"].split()),
-            "synthetic": pool.get(iteration) if i else None,
+            "synthetic": None,  # minibatch composition is not marked
         })
     return nodes, result["best_idx"]
 
@@ -174,17 +173,18 @@ def write_prompts(run: Path, arm: str, ids, out: Path):
     for i in ids:
         node = nodes[i]
         parent = "--" if node["parent"] is None else f"\\#{node['parent']}"
+        label = {"v2": r"\method{}", "gepa": r"\gepa{}"}[arm]
         blocks.append(
-            rf"\paragraph{{Candidate \#{i}}} (parent {parent}, accepted at iteration {node['iteration']}, "
-            rf"validation {round(node['val'] * 100)}\%, {node['words']} words)" + "\n"
-            + r"\begin{quote}\footnotesize" + "\n"
-            + latex_text(result["candidates"][i]["instructions"]) + "\n" + r"\end{quote}"
+            rf"\begin{{promptbox}}{{{label} Candidate \#{i}}}"
+            rf"{{parent {parent} $\cdot$ iteration {node['iteration']} $\cdot$ "
+            rf"validation {round(node['val'] * 100)}\% $\cdot$ {node['words']} words}}" + "\n"
+            + latex_text(result["candidates"][i]["instructions"]) + "\n" + r"\end{promptbox}"
         )
     out.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
     print("wrote", out)
 
 
-LISTED = {"v2": (2, 6, 10, 11), "gepa": (1, 3)}
+LISTED = {"v2": (2, 10, 11), "gepa": (1, 3)}
 
 
 def main():
